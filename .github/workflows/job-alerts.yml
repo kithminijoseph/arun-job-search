@@ -15,6 +15,10 @@ on:
         description: "Test: push the current best matches to the phone (saves nothing)"
         type: boolean
         default: false
+      check_companies:
+        description: "Check every careers site once and write company-check.md (no alerts)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write   # save seen.json back to the repo
@@ -27,7 +31,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
@@ -45,6 +49,7 @@ jobs:
           ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
           REED_API_KEY: ${{ secrets.REED_API_KEY }}     # job board (optional)
           TEST_PUSH: ${{ inputs.test_push }}
+          CHECK_COMPANIES: ${{ inputs.check_companies }}
         run: python monitor.py
 
       - name: Save seen jobs
@@ -53,6 +58,7 @@ jobs:
           git config user.name "job-alerts-bot"
           git config user.email "job-alerts-bot@users.noreply.github.com"
           git add seen.json
+          if [ -f company-check.md ]; then git add company-check.md; fi
           git diff --cached --quiet || git commit -m "Update seen jobs"
           git pull --rebase --quiet
           git push
