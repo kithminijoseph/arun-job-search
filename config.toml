@@ -13,7 +13,7 @@
 [filters]
 # Search terms sent to each careers site (their search is fuzzy, so the title
 # filters below do the real filtering).
-search_terms = [".NET", "C#", "Software Engineer", "Software Developer", "Full Stack"]
+search_terms = ["Software Engineer", "Developer", ".NET"]
 # Search terms for the job boards (each term costs one API call per board per run).
 board_search_terms = [".NET developer", "C# developer", "C# software engineer", "full stack developer"]
 
@@ -59,7 +59,7 @@ max_age_days = 3
 
 # Pages of results to read per search term (Workday: 20 jobs/page, Oracle: 25).
 # Oracle sites read newest-first and stop by themselves once jobs are older than max_age_days.
-max_pages = 5
+max_pages = 3
 
 [notify]
 # How many of the best-fitting new jobs to push to the phone each run (all of them go in the GitHub issue).
@@ -77,8 +77,8 @@ min_fit = "Possible"
 min_salary = 50000
 # Job-board jobs must be with an employer on the gov.uk Skilled Worker sponsor register.
 require_sponsor_licence = true
-# Also check the companies listed under [[companies]] against the register (they're big known sponsors, so off).
-check_all_employers = false
+# Also look up the companies under [[companies]] on the register. They're never skipped for it, only noted.
+check_all_employers = true
 # Skip job-board ads posted by recruitment agencies (the real employer is hidden, so it can't be checked).
 skip_agencies = true
 agency_patterns = [
@@ -91,6 +91,9 @@ agency_patterns = [
   'sanderson', 'mortimer spinks', 'pertemps', 'owen daniels', 'digital waffle', 'ioassociates',
   'stott and may', 'stott & may', 'empiric', 'mason frank', 'franklin fitch', 'jonathan lee', 'kinetic plus', 'cathcart',
 ]
+# Jobs with no pay in the ad get an estimate of what similar roles at that employer pay
+# (from Adzuna's salary data, so it needs the Adzuna keys). Skip if even that estimate tops out below:
+estimate_skip_below = 45000
 # When a job board shows a company under a different name from the register, map it here:
 # "name on the job board" = "name on the register".
 [visa.sponsor_aliases]
@@ -213,6 +216,721 @@ host = "wd3.myworkdaysite.com"
 tenant = "takeaway"
 site = "JET-ECS-R"
 job_url_base = "https://wd3.myworkdaysite.com/recruiting/takeaway/JET-ECS-R"
+
+# ---------------------------------------------------------------------------
+# More London employers that hire software engineers and sponsor visas. Only the
+# Workday name (tenants) or job-board name (slugs) is given: the exact careers feed is
+# found automatically on the first run and remembered. Run the workflow with
+# "Check every careers site" ticked to see which work (written to company-check.md).
+# ---------------------------------------------------------------------------
+
+[[companies]]
+name = "HSBC"
+sector = "Banking"
+type = "workday"
+tenants = ["hsbc"]
+
+[[companies]]
+name = "NatWest Group"
+sector = "Banking"
+type = "workday"
+tenants = ["natwestgroup", "rbs", "natwest"]
+
+[[companies]]
+name = "Santander UK"
+sector = "Banking"
+type = "workday"
+tenants = ["santanderuk", "santander"]
+
+[[companies]]
+name = "Standard Chartered"
+sector = "Banking"
+type = "workday"
+tenants = ["scb", "standardchartered"]
+
+[[companies]]
+name = "Morgan Stanley"
+sector = "Banking"
+type = "workday"
+tenants = ["ms", "morganstanley"]
+
+[[companies]]
+name = "Citi"
+sector = "Banking"
+type = "workday"
+tenants = ["citi"]
+
+[[companies]]
+name = "Deutsche Bank"
+sector = "Banking"
+type = "workday"
+tenants = ["db", "deutschebank"]
+
+[[companies]]
+name = "UBS"
+sector = "Banking"
+type = "workday"
+tenants = ["ubs"]
+
+[[companies]]
+name = "Nomura"
+sector = "Banking"
+type = "workday"
+tenants = ["nomura"]
+
+[[companies]]
+name = "Bank of America"
+sector = "Banking"
+type = "workday"
+tenants = ["ghr", "bankofamerica"]
+
+[[companies]]
+name = "Jefferies"
+sector = "Banking"
+type = "workday"
+tenants = ["jefferies"]
+
+[[companies]]
+name = "Macquarie"
+sector = "Banking"
+type = "workday"
+tenants = ["mq", "macquarie"]
+
+[[companies]]
+name = "Bank of England"
+sector = "Banking"
+type = "workday"
+tenants = ["bankofengland", "boe"]
+
+[[companies]]
+name = "Nationwide"
+sector = "Banking"
+type = "workday"
+tenants = ["nationwide", "nbs"]
+
+[[companies]]
+name = "Capital One UK"
+sector = "Banking"
+type = "workday"
+tenants = ["capitalone"]
+
+[[companies]]
+name = "BlackRock"
+sector = "Asset management"
+type = "workday"
+tenants = ["blackrock"]
+
+[[companies]]
+name = "State Street"
+sector = "Asset management"
+type = "workday"
+tenants = ["statestreet"]
+
+[[companies]]
+name = "Northern Trust"
+sector = "Asset management"
+type = "workday"
+tenants = ["ntrs"]
+
+[[companies]]
+name = "Fidelity International"
+sector = "Asset management"
+type = "workday"
+tenants = ["fil", "fidelityinternational"]
+
+[[companies]]
+name = "Schroders"
+sector = "Asset management"
+type = "workday"
+tenants = ["schroders"]
+
+[[companies]]
+name = "Man Group"
+sector = "Asset management"
+type = "workday"
+tenants = ["man", "mangroup"]
+
+[[companies]]
+name = "M&G"
+sector = "Asset management"
+type = "workday"
+tenants = ["mandg", "mandgplc"]
+
+[[companies]]
+name = "abrdn"
+sector = "Asset management"
+type = "workday"
+tenants = ["abrdn"]
+
+[[companies]]
+name = "Aviva"
+sector = "Insurance"
+type = "workday"
+tenants = ["aviva"]
+
+[[companies]]
+name = "Legal & General"
+sector = "Insurance"
+type = "workday"
+tenants = ["landg", "legalandgeneral"]
+
+[[companies]]
+name = "WTW"
+sector = "Insurance"
+type = "workday"
+tenants = ["wtw", "willistowerswatson"]
+
+[[companies]]
+name = "Marsh McLennan"
+sector = "Insurance"
+type = "workday"
+tenants = ["mmc", "marshmclennan"]
+
+[[companies]]
+name = "Aon"
+sector = "Insurance"
+type = "workday"
+tenants = ["aon"]
+
+[[companies]]
+name = "Bupa"
+sector = "Insurance"
+type = "workday"
+tenants = ["bupa"]
+
+[[companies]]
+name = "Mastercard"
+sector = "Payments"
+type = "workday"
+tenants = ["mastercard"]
+
+[[companies]]
+name = "PayPal"
+sector = "Payments"
+type = "workday"
+tenants = ["paypal"]
+
+[[companies]]
+name = "S&P Global"
+sector = "Financial data"
+type = "workday"
+tenants = ["spgi"]
+
+[[companies]]
+name = "Moody's"
+sector = "Financial data"
+type = "workday"
+tenants = ["moodys"]
+
+[[companies]]
+name = "Equifax"
+sector = "Financial data"
+type = "workday"
+tenants = ["equifax"]
+
+[[companies]]
+name = "Thomson Reuters"
+sector = "Financial data"
+type = "workday"
+tenants = ["thomsonreuters"]
+
+[[companies]]
+name = "ICE"
+sector = "Financial data"
+type = "workday"
+tenants = ["ice", "intercontinentalexchange"]
+
+[[companies]]
+name = "Euroclear"
+sector = "Financial data"
+type = "workday"
+tenants = ["euroclear"]
+
+[[companies]]
+name = "RELX"
+sector = "Tech"
+type = "workday"
+tenants = ["relx"]
+
+[[companies]]
+name = "Pearson"
+sector = "Tech"
+type = "workday"
+tenants = ["pearson"]
+
+[[companies]]
+name = "Salesforce"
+sector = "Tech"
+type = "workday"
+tenants = ["salesforce"]
+
+[[companies]]
+name = "Adobe"
+sector = "Tech"
+type = "workday"
+tenants = ["adobe"]
+
+[[companies]]
+name = "NVIDIA"
+sector = "Tech"
+type = "workday"
+tenants = ["nvidia"]
+
+[[companies]]
+name = "Workday"
+sector = "Tech"
+type = "workday"
+tenants = ["workday"]
+
+[[companies]]
+name = "Expedia"
+sector = "Tech"
+type = "workday"
+tenants = ["expedia"]
+
+[[companies]]
+name = "Sky"
+sector = "Tech"
+type = "workday"
+tenants = ["sky", "comcast"]
+
+[[companies]]
+name = "Arm"
+sector = "Tech"
+type = "workday"
+tenants = ["arm"]
+
+[[companies]]
+name = "Autodesk"
+sector = "Tech"
+type = "workday"
+tenants = ["autodesk"]
+
+[[companies]]
+name = "Dell"
+sector = "Tech"
+type = "workday"
+tenants = ["dell"]
+
+[[companies]]
+name = "HP"
+sector = "Tech"
+type = "workday"
+tenants = ["hp"]
+
+[[companies]]
+name = "Disney"
+sector = "Media"
+type = "workday"
+tenants = ["disney"]
+
+[[companies]]
+name = "Warner Bros. Discovery"
+sector = "Media"
+type = "workday"
+tenants = ["warnerbros"]
+
+[[companies]]
+name = "Sony Interactive"
+sector = "Media"
+type = "workday"
+tenants = ["sonyglobal", "sie"]
+
+[[companies]]
+name = "Sage"
+sector = "Tech"
+type = "workday"
+tenants = ["sage"]
+
+[[companies]]
+name = "Ocado"
+sector = "Retail tech"
+type = "workday"
+tenants = ["ocado", "ocadogroup"]
+
+[[companies]]
+name = "Sainsbury's"
+sector = "Retail tech"
+type = "workday"
+tenants = ["sainsburys"]
+
+[[companies]]
+name = "Tesco"
+sector = "Retail tech"
+type = "workday"
+tenants = ["tesco"]
+
+[[companies]]
+name = "ASOS"
+sector = "Retail tech"
+type = "workday"
+tenants = ["asos"]
+
+[[companies]]
+name = "Marks & Spencer"
+sector = "Retail tech"
+type = "workday"
+tenants = ["mands", "marksandspencer"]
+
+[[companies]]
+name = "Kingfisher"
+sector = "Retail tech"
+type = "workday"
+tenants = ["kingfisher"]
+
+[[companies]]
+name = "Burberry"
+sector = "Retail tech"
+type = "workday"
+tenants = ["burberry"]
+
+[[companies]]
+name = "GSK"
+sector = "Healthcare"
+type = "workday"
+tenants = ["gsk"]
+
+[[companies]]
+name = "AstraZeneca"
+sector = "Healthcare"
+type = "workday"
+tenants = ["astrazeneca"]
+
+[[companies]]
+name = "Accenture"
+sector = "Consulting"
+type = "workday"
+tenants = ["accenture"]
+pod = "wd103"
+
+[[companies]]
+name = "PwC"
+sector = "Consulting"
+type = "workday"
+tenants = ["pwc"]
+
+[[companies]]
+name = "KPMG"
+sector = "Consulting"
+type = "workday"
+tenants = ["kpmg", "kpmguk"]
+
+[[companies]]
+name = "Cognizant"
+sector = "Consulting"
+type = "workday"
+tenants = ["cognizant"]
+
+[[companies]]
+name = "NTT DATA"
+sector = "Consulting"
+type = "workday"
+tenants = ["nttdata"]
+
+[[companies]]
+name = "Amazon"
+sector = "Tech"
+type = "amazon"
+
+[[companies]]
+name = "Visa"
+sector = "Payments"
+type = "smartrecruiters"
+board = "Visa"
+
+[[companies]]
+name = "Experian"
+sector = "Financial data"
+type = "smartrecruiters"
+board = "Experian"
+
+[[companies]]
+name = "Monzo"
+sector = "Fintech"
+type = "auto"
+slugs = ["monzo"]
+
+[[companies]]
+name = "Wise"
+sector = "Fintech"
+type = "auto"
+slugs = ["transferwise", "wise"]
+
+[[companies]]
+name = "Starling Bank"
+sector = "Fintech"
+type = "auto"
+slugs = ["starlingbank", "starling"]
+
+[[companies]]
+name = "GoCardless"
+sector = "Fintech"
+type = "auto"
+slugs = ["gocardless"]
+
+[[companies]]
+name = "Checkout.com"
+sector = "Fintech"
+type = "auto"
+slugs = ["checkoutcom", "checkout"]
+
+[[companies]]
+name = "Stripe"
+sector = "Fintech"
+type = "auto"
+slugs = ["stripe"]
+
+[[companies]]
+name = "Thought Machine"
+sector = "Fintech"
+type = "auto"
+slugs = ["thoughtmachine"]
+
+[[companies]]
+name = "Zopa"
+sector = "Fintech"
+type = "auto"
+slugs = ["zopa"]
+
+[[companies]]
+name = "OakNorth"
+sector = "Fintech"
+type = "auto"
+slugs = ["oaknorth"]
+
+[[companies]]
+name = "ClearScore"
+sector = "Fintech"
+type = "auto"
+slugs = ["clearscore"]
+
+[[companies]]
+name = "Marshmallow"
+sector = "Fintech"
+type = "auto"
+slugs = ["marshmallow"]
+
+[[companies]]
+name = "Cleo"
+sector = "Fintech"
+type = "auto"
+slugs = ["cleo", "meetcleo"]
+
+[[companies]]
+name = "Moneybox"
+sector = "Fintech"
+type = "auto"
+slugs = ["moneybox"]
+
+[[companies]]
+name = "Tide"
+sector = "Fintech"
+type = "auto"
+slugs = ["tide"]
+
+[[companies]]
+name = "Lendable"
+sector = "Fintech"
+type = "auto"
+slugs = ["lendable"]
+
+[[companies]]
+name = "Ebury"
+sector = "Fintech"
+type = "auto"
+slugs = ["ebury"]
+
+[[companies]]
+name = "Funding Circle"
+sector = "Fintech"
+type = "auto"
+slugs = ["fundingcircle"]
+
+[[companies]]
+name = "Curve"
+sector = "Fintech"
+type = "auto"
+slugs = ["curve"]
+
+[[companies]]
+name = "Freetrade"
+sector = "Fintech"
+type = "auto"
+slugs = ["freetrade"]
+
+[[companies]]
+name = "Primer"
+sector = "Fintech"
+type = "auto"
+slugs = ["primer"]
+
+[[companies]]
+name = "TrueLayer"
+sector = "Fintech"
+type = "auto"
+slugs = ["truelayer"]
+
+[[companies]]
+name = "ClearBank"
+sector = "Fintech"
+type = "auto"
+slugs = ["clearbank"]
+
+[[companies]]
+name = "Paddle"
+sector = "Fintech"
+type = "auto"
+slugs = ["paddle"]
+
+[[companies]]
+name = "Marshall Wace"
+sector = "Asset management"
+type = "auto"
+slugs = ["marshallwace"]
+
+[[companies]]
+name = "Deliveroo"
+sector = "Tech"
+type = "auto"
+slugs = ["deliveroo"]
+
+[[companies]]
+name = "Skyscanner"
+sector = "Tech"
+type = "auto"
+slugs = ["skyscanner"]
+
+[[companies]]
+name = "Trainline"
+sector = "Tech"
+type = "auto"
+slugs = ["trainline"]
+
+[[companies]]
+name = "Cloudflare"
+sector = "Tech"
+type = "auto"
+slugs = ["cloudflare"]
+
+[[companies]]
+name = "Datadog"
+sector = "Tech"
+type = "auto"
+slugs = ["datadog"]
+
+[[companies]]
+name = "MongoDB"
+sector = "Tech"
+type = "auto"
+slugs = ["mongodb"]
+
+[[companies]]
+name = "Elastic"
+sector = "Tech"
+type = "auto"
+slugs = ["elastic"]
+
+[[companies]]
+name = "Twilio"
+sector = "Tech"
+type = "auto"
+slugs = ["twilio"]
+
+[[companies]]
+name = "Airbnb"
+sector = "Tech"
+type = "auto"
+slugs = ["airbnb"]
+
+[[companies]]
+name = "Spotify"
+sector = "Tech"
+type = "auto"
+slugs = ["spotify"]
+
+[[companies]]
+name = "Palantir"
+sector = "Tech"
+type = "auto"
+slugs = ["palantir"]
+
+[[companies]]
+name = "Octopus Energy"
+sector = "Energy tech"
+type = "auto"
+slugs = ["octopusenergy", "octopus"]
+
+[[companies]]
+name = "Kraken Technologies"
+sector = "Energy tech"
+type = "auto"
+slugs = ["kraken", "krakentechnologies"]
+
+[[companies]]
+name = "Synthesia"
+sector = "Tech"
+type = "auto"
+slugs = ["synthesia"]
+
+[[companies]]
+name = "Multiverse"
+sector = "Tech"
+type = "auto"
+slugs = ["multiverse"]
+
+[[companies]]
+name = "Google DeepMind"
+sector = "Tech"
+type = "auto"
+slugs = ["deepmind"]
+
+[[companies]]
+name = "Wayve"
+sector = "Tech"
+type = "auto"
+slugs = ["wayve"]
+
+[[companies]]
+name = "Snyk"
+sector = "Tech"
+type = "auto"
+slugs = ["snyk"]
+
+[[companies]]
+name = "Onfido"
+sector = "Tech"
+type = "auto"
+slugs = ["onfido"]
+
+[[companies]]
+name = "Depop"
+sector = "Tech"
+type = "auto"
+slugs = ["depop"]
+
+[[companies]]
+name = "Cera"
+sector = "Healthcare"
+type = "auto"
+slugs = ["cera"]
+
+[[companies]]
+name = "Thoughtworks"
+sector = "Consulting"
+type = "auto"
+slugs = ["thoughtworks"]
+
+[[companies]]
+name = "Softwire"
+sector = "Consulting"
+type = "auto"
+slugs = ["softwire"]
+
+[[companies]]
+name = "Kainos"
+sector = "Consulting"
+type = "auto"
+slugs = ["kainos"]
 
 # ---------------------------------------------------------------------------
 # Job boards: search every employer around London. Each needs a free API key, set as a

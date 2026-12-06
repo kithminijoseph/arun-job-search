@@ -10,6 +10,7 @@ Standard library only, so it runs on GitHub Actions with no installs.
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import base64
 import csv
 import html
@@ -53,6 +54,7 @@ class Job:
     salary_max: int | None = None
     salary_est: bool = False         # the job board estimated the pay; the ad didn't state it
     sponsor: str = ""                # what we know about visa sponsorship, shown in the alert
+    levels_slug: str = ""            # levels.fyi company name, if it isn't just the company name
     from_board: bool = False         # found on a job board (employer must be checked) vs a company's own site
     detail: Callable[[], dict] | None = field(default=None, repr=False)  # lazy description lookup
 
@@ -88,6 +90,30 @@ def http(method: str, url: str, body: dict | None = None, headers: dict | None =
             last_err = e
         time.sleep(3)
     raise last_err  # type: ignore[misc]
+
+
+def final_url(url: str) -> str:
+    """Follow redirects and return where a page ends up (used to find a Workday site's name)."""
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html"})
+    with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
+        return resp.geturl()
+
+
+# Where each company's jobs feed was found (Workday host/site, or which board a slug is on).
+# Saved in seen.json so discovery happens once, not every run.
+DISCOVERED: dict[str, dict] = {}
+FORCE_DISCOVERY = False   # set by --check: ignore earlier failures and try again
+
+
+def discovery_failed_recently(name: str) -> bool:
+    failed = DISCOVERED.get(name, {}).get("failed_at")
+    if FORCE_DISCOVERY or not failed:
+        return False
+    return (datetime.now(timezone.utc) - datetime.fromisoformat(failed)).total_seconds() < 24 * 3600
+
+
+def mark_discovery_failed(name: str) -> None:
+    DISCOVERED[name] = {"failed_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
 
 
 # ------------------------------------------------------------------ Dates
@@ -141,8 +167,47 @@ def workday_location_facets(facets: list, wanted_locs: list[str]) -> dict[str, l
     return picked
 
 
+WORKDAY_PODS = ["wd3", "wd1", "wd5", "wd12", "wd103", "wd10", "wd2", "wd501"]
+
+
+def workday_discover(c: dict) -> tuple[str, str]:
+    """Find host and site from just the tenant: the bare Workday address redirects to the
+    company's main careers site, e.g. hsbc.wd3.myworkdayjobs.com -> /en-US/external."""
+    if c.get("host") and c.get("site"):
+        return c["host"], c["site"]
+    known = DISCOVERED.get(c["name"], {})
+    if known.get("host") and known.get("site"):
+        return known["host"], known["site"]
+    if discovery_failed_recently(c["name"]):
+        raise RuntimeError("no Workday site found (last tried under 24 hours ago)")
+    tenants = c.get("tenants") or [c["tenant"]]
+    pods = [c["pod"]] if c.get("pod") else WORKDAY_PODS
+    for tenant in tenants:
+        for pod in pods:
+            host = c.get("host") or f"{tenant}.{pod}.myworkdayjobs.com"
+            try:
+                url = final_url(f"https://{host}/")
+            except Exception:
+                continue
+            m = re.search(r"//([^/]+\.myworkdayjobs\.com)/(?:[a-z]{2}-[A-Z]{2}/)?([A-Za-z0-9_\-]+)", url)
+            if m and m.group(2).lower() not in ("wday", "login", "community"):
+                found_host, site = m.group(1), c.get("site") or m.group(2)
+                try:   # make sure the jobs feed really answers before trusting it
+                    http("POST", f"https://{found_host}/wday/cxs/{tenant}/{site}/jobs",
+                         {"appliedFacets": {}, "limit": 1, "offset": 0, "searchText": ""})
+                except Exception:
+                    continue
+                DISCOVERED[c["name"]] = {"type": "workday", "host": found_host, "site": site, "tenant": tenant}
+                return found_host, site
+            if c.get("host"):
+                break
+    mark_discovery_failed(c["name"])
+    raise RuntimeError(f"couldn't find a Workday careers site for {tenants}; set host, tenant and site")
+
+
 def fetch_workday(c: dict, f: dict, wanted) -> list[Job]:
-    host, tenant, site = c["host"], c["tenant"], c["site"]
+    host, site = workday_discover(c)
+    tenant = DISCOVERED.get(c["name"], {}).get("tenant") or c.get("tenant") or c["tenants"][0]
     api = f"https://{host}/wday/cxs/{tenant}/{site}"
     url_base = c.get("job_url_base") or f"https://{host}/{site}"
     # Use the site's own location filter when it has one, so pages aren't wasted on other countries.
@@ -260,6 +325,8 @@ def fetch_oracle(c: dict, f: dict, wanted) -> list[Job]:
 
 def fetch_greenhouse(c: dict, f: dict, wanted) -> list[Job]:
     data = http("GET", f"https://boards-api.greenhouse.io/v1/boards/{c['board']}/jobs?content=true")
+    if not isinstance(data, dict) or "jobs" not in data:
+        raise ValueError("not a Greenhouse board")
     out = []
     for j in data.get("jobs", []):
         if not wanted(j.get("title", "")):
@@ -273,6 +340,8 @@ def fetch_greenhouse(c: dict, f: dict, wanted) -> list[Job]:
 
 def fetch_lever(c: dict, f: dict, wanted) -> list[Job]:
     data = http("GET", f"https://api.lever.co/v0/postings/{c['board']}?mode=json")
+    if not isinstance(data, list):
+        raise ValueError("not a Lever board")
     out = []
     for j in data:
         if not wanted(j.get("text", "")):
@@ -288,6 +357,8 @@ def fetch_lever(c: dict, f: dict, wanted) -> list[Job]:
 
 def fetch_ashby(c: dict, f: dict, wanted) -> list[Job]:
     data = http("GET", f"https://api.ashbyhq.com/posting-api/job-board/{c['board']}")
+    if not isinstance(data, dict) or "jobs" not in data:
+        raise ValueError("not an Ashby board")
     out = []
     for j in data.get("jobs", []):
         if not wanted(j.get("title", "")):
@@ -299,6 +370,52 @@ def fetch_ashby(c: dict, f: dict, wanted) -> list[Job]:
         out.append(Job(c["name"], j["id"], j["title"], locs, j.get("jobUrl", ""), posted[:10],
                        age_from_iso(posted), j.get("descriptionPlain", "")))
     return out
+
+
+def fetch_auto(c: dict, f: dict, wanted) -> list[Job]:
+    """For companies whose careers site is Greenhouse, Lever, Ashby or SmartRecruiters but we're not
+    sure which: try each with the given board name(s) and remember the one that works."""
+    known = DISCOVERED.get(c["name"], {})
+    if not known.get("board") and discovery_failed_recently(c["name"]):
+        raise RuntimeError("no job board found (last tried under 24 hours ago)")
+    order = [(known["type"], known["board"])] if known.get("board") else \
+        [(t, slug) for slug in (c.get("slugs") or [c["slug"]]) for t in ("greenhouse", "lever", "ashby", "smartrecruiters")]
+    for kind, slug in order:
+        try:
+            jobs = FETCHERS[kind]({**c, "board": slug}, f, wanted)
+        except urllib.error.HTTPError as e:
+            if e.code in (400, 404):
+                continue
+            raise
+        except (KeyError, TypeError, AttributeError, ValueError):
+            continue
+        if kind == "smartrecruiters" and not jobs and not known:
+            continue   # SmartRecruiters returns an empty list for unknown companies; don't settle on it
+        DISCOVERED[c["name"]] = {"type": kind, "board": slug}
+        return jobs
+    mark_discovery_failed(c["name"])
+    raise RuntimeError(f"no Greenhouse/Lever/Ashby/SmartRecruiters board found for {c.get('slugs') or c.get('slug')}")
+
+
+def fetch_amazon(c: dict, f: dict, wanted) -> list[Job]:
+    """amazon.jobs has a public JSON search behind its own search page."""
+    jobs: dict[str, Job] = {}
+    for term in c.get("search_terms") or ["software development engineer", "software engineer"]:
+        q = {"base_query": term, "loc_query": c.get("location", "London, England, GBR"), "sort": "recent",
+             "result_limit": 50, "offset": 0}
+        data = http("GET", "https://www.amazon.jobs/en/search.json?" + urllib.parse.urlencode(q))
+        for j in (data.get("jobs") if isinstance(data, dict) else None) or []:
+            jid, title = str(j.get("id_icims") or j.get("id")), j.get("title", "")
+            if jid in jobs or not wanted(title):
+                continue
+            try:
+                posted = datetime.strptime(j.get("posted_date", ""), "%B %d, %Y").date().isoformat()
+            except ValueError:
+                posted = ""
+            desc = strip_html(" \n".join(j.get(k) or "" for k in ("description", "basic_qualifications", "preferred_qualifications")))
+            jobs[jid] = Job(c["name"], jid, title, [j.get("normalized_location") or j.get("location", "")],
+                            "https://www.amazon.jobs" + j.get("job_path", ""), posted, age_from_iso(posted), desc)
+    return list(jobs.values())
 
 
 def fetch_smartrecruiters(c: dict, f: dict, wanted) -> list[Job]:
@@ -420,6 +537,7 @@ BOARD_FETCHERS = {"adzuna": fetch_adzuna, "reed": fetch_reed}
 FETCHERS = {
     "workday": fetch_workday, "oracle": fetch_oracle, "greenhouse": fetch_greenhouse,
     "lever": fetch_lever, "ashby": fetch_ashby, "smartrecruiters": fetch_smartrecruiters,
+    "auto": fetch_auto, "amazon": fetch_amazon,
 }
 
 
@@ -495,7 +613,45 @@ def fmt_salary(job: Job) -> str:
     k = lambda n: f"£{round(n / 1000)}k"
     lo, hi = job.salary_min, job.salary_max
     text = k(lo) if hi in (None, lo) else (f"up to {k(hi)}" if lo is None else f"{k(lo)}–{k(hi)}")
-    return text + (" (board's estimate)" if job.salary_est else "")
+    return text + (" (estimate)" if job.salary_est else "")
+
+
+def levels_url(job: Job, slug: str = "") -> str:
+    slug = slug or re.sub(r"[^a-z0-9]+", "-", norm_company(job.company)).strip("-")
+    return f"https://www.levels.fyi/companies/{slug}/salaries/software-engineer/locations/london-metropolitan-area"
+
+
+PAY_CACHE: dict[str, dict] = {}   # "company|title" -> {"lo","hi","n","at"}; saved in seen.json for a week
+
+
+def estimate_pay(job: Job) -> None:
+    """When an ad gives no pay, look up what similar London roles at the same employer pay, using
+    Adzuna's salary data (real listings plus its own estimates). Needs the Adzuna keys; skipped without."""
+    app_id, app_key = os.environ.get("ADZUNA_APP_ID"), os.environ.get("ADZUNA_APP_KEY")
+    if not (app_id and app_key) or job.salary_min or job.salary_max:
+        return
+    role = "software engineer" if not re.search(r"\.net|c#|full[- ]?stack", job.title, re.I) else \
+        (".net developer" if re.search(r"\.net|c#", job.title, re.I) else "full stack developer")
+    key = f"{norm_company(job.company)}|{role}"
+    hit = PAY_CACHE.get(key)
+    fresh = hit and (datetime.now(timezone.utc) - datetime.fromisoformat(hit["at"])).days < 7
+    if not fresh:
+        q = {"app_id": app_id, "app_key": app_key, "what": role, "company": job.company, "where": "London",
+             "results_per_page": 50, "content-type": "application/json"}
+        try:
+            data = http("GET", "https://api.adzuna.com/v1/api/jobs/gb/search/1?" + urllib.parse.urlencode(q))
+        except Exception as e:
+            print(f"  ! pay estimate failed for {job.company}: {e}", file=sys.stderr)
+            return
+        mids = sorted(((_money(r.get("salary_min")) or 0) + (_money(r.get("salary_max")) or _money(r.get("salary_min")) or 0)) / 2
+                      for r in (data.get("results") or []) if _money(r.get("salary_min")))
+        hit = {"n": len(mids), "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+        if len(mids) >= 3:   # too few listings and the number means little
+            q1, q3 = mids[len(mids) // 4], mids[(3 * len(mids)) // 4]
+            hit.update(lo=int(q1), hi=int(q3))
+        PAY_CACHE[key] = hit
+    if hit.get("lo"):
+        job.salary_min, job.salary_max, job.salary_est = hit["lo"], hit["hi"], True
 
 
 # --- Contract roles (can't be sponsored through an agency/umbrella) --------------
@@ -695,7 +851,7 @@ def check_employer_and_pay(job: Job, visa: dict, register: SponsorRegister, stag
             notes.append("ad says visa sponsorship is available")
         if job.from_board or visa.get("check_all_employers"):
             licensed = register.check(job.company)
-            if licensed is False and wording != "yes" and visa.get("require_sponsor_licence", True):
+            if licensed is False and wording != "yes" and job.from_board and visa.get("require_sponsor_licence", True):
                 return "employer not on the Skilled Worker sponsor register"
             notes.append({True: "licensed visa sponsor", False: "not found on the sponsor register",
                           None: "sponsor register unavailable, check the employer"}[licensed])
@@ -739,6 +895,7 @@ def format_markdown(jobs: list[Job], heading: str) -> str:
                 lines.append(f"  - Already on CV: {', '.join(j.skills)}")
             if j.gaps:
                 lines.append(f"  - Could add (if true): {', '.join(j.gaps)}")
+            lines.append(f"  - [Pay on levels.fyi]({levels_url(j, j.levels_slug)})")
         lines.append("")
     return "\n".join(lines)
 
@@ -787,6 +944,7 @@ def notify_ntfy(jobs: list[Job], top: int) -> None:
             actions.append({"action": "http", "label": "✅ Applied: add to tracker", "url": tracker_url,
                             "method": "POST", "headers": {"Content-Type": "application/json"},
                             "body": json.dumps(tracker_payload(j, tracker_key)), "clear": True})
+        actions.append({"action": "view", "label": "💷 Pay (levels.fyi)", "url": levels_url(j, j.levels_slug)})
         lines = [" · ".join(m for m in (j.company, where(j), fmt_salary(j), describe_age(j)) if m), j.why]
         if j.gaps:
             lines.append("Could add: " + ", ".join(j.gaps[:5]))
@@ -830,23 +988,37 @@ def run(config_path: Path, seen_path: Path, dry_run: bool = False, test_push: bo
     now_dt = datetime.now(timezone.utc)
     now = now_dt.isoformat(timespec="seconds")
 
+    DISCOVERED.update(meta.get("discovered", {}))
+    PAY_CACHE.update(meta.get("pay", {}))
     found: list[Job] = []
     failures, attempted = [], 0
+    companies = [c for c in cfg.get("companies", []) if FETCHERS.get(c.get("type", ""))]
     for c in cfg.get("companies", []):
-        fetch = FETCHERS.get(c.get("type", ""))
-        if not fetch:
+        if c not in companies:
             print(f"! {c.get('name')}: unknown type {c.get('type')!r}", file=sys.stderr)
-            continue
-        attempted += 1
-        try:
-            jobs = [j for j in fetch(c, f, wanted) if in_location(j)]
-            for j in jobs:
-                j.sector = c.get("sector", "")
-            print(f"{c['name']}: {len(jobs)} matching title + location")
-            found.extend(jobs)
-        except Exception as e:  # one broken site shouldn't stop the others
-            failures.append(c["name"])
-            print(f"! {c['name']}: {type(e).__name__}: {e}", file=sys.stderr)
+
+    def fetch_company(c):
+        jobs = [j for j in FETCHERS[c["type"]](c, f, wanted) if in_location(j)]
+        for j in jobs:
+            j.sector = c.get("sector", "")
+            j.levels_slug = c.get("levels_slug", "")
+        return jobs
+
+    # Sites are checked ten at a time, so 100+ companies still finish in a few minutes.
+    with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
+        futures = {pool.submit(fetch_company, c): c for c in companies}
+        for fut in concurrent.futures.as_completed(futures):
+            c = futures[fut]
+            attempted += 1
+            try:
+                jobs = fut.result()
+                if jobs:
+                    print(f"{c['name']}: {len(jobs)} matching title + location")
+                found.extend(jobs)
+            except Exception as e:  # one broken site shouldn't stop the others
+                failures.append(c["name"])
+                print(f"! {c['name']}: {type(e).__name__}: {str(e)[:200]}", file=sys.stderr)
+    print(f"Checked {attempted} careers sites ({len(failures)} couldn't be read)")
 
     for b in cfg.get("boards", []):
         name, fetch = b.get("name") or b.get("type", ""), BOARD_FETCHERS.get(b.get("type", ""))
@@ -902,6 +1074,13 @@ def run(config_path: Path, seen_path: Path, dry_run: bool = False, test_push: bo
             reason = check_employer_and_pay(j, visa, register, "ad") or evaluate(j, profile)
             if reason is None and FIT_ORDER[j.fit] > min_rank:
                 reason = f"{j.fit.lower()} fit"
+            if reason is None and j.salary_min is None and j.salary_max is None:
+                estimate_pay(j)       # no pay in the ad: look up what this employer pays for similar roles
+                floor = visa.get("estimate_skip_below")
+                if floor and j.salary_est and j.salary_max is not None and j.salary_max < floor:
+                    reason = f"similar roles there pay about {fmt_salary(j)}"
+                elif j.salary_est:
+                    evaluate(j, profile)  # refresh the "why" text with the pay estimate
         sigs_this_run.add(sig)
         if reason:
             print(f"  skip {j.company}: {j.title} ({reason})")
@@ -924,11 +1103,51 @@ def run(config_path: Path, seen_path: Path, dry_run: bool = False, test_push: bo
             notify_github_issue(alerts, baseline, max_age)
             if not baseline:
                 notify_ntfy(alerts, notify["phone_top"])
+        meta["discovered"] = DISCOVERED
+        meta["pay"] = PAY_CACHE
         seen["_meta"] = meta
         seen_path.write_text(json.dumps(seen, indent=1, sort_keys=True) + "\n")
 
     # Fail the run only if every source failed, so a single outage doesn't spam errors.
     return 1 if failures and len(failures) == attempted else 0
+
+
+def check_companies(config_path: Path, seen_path: Path, report_path: Path) -> int:
+    """Try every company's careers feed once and write a report of which ones work."""
+    global FORCE_DISCOVERY
+    FORCE_DISCOVERY = True
+    cfg = tomllib.loads(config_path.read_text())
+    f = {"max_pages": 1, **cfg["filters"], "search_terms": ["software"]}
+    wanted, in_location = build_filters(f)
+    seen: dict = json.loads(seen_path.read_text()) if seen_path.exists() else {}
+    meta = seen.get("_meta", {})
+    DISCOVERED.update(meta.get("discovered", {}))
+    rows = []
+
+    def probe(c):
+        start = time.time()
+        try:
+            jobs = FETCHERS[c["type"]](c, f, wanted)
+            london = [j for j in jobs if in_location(j)]
+            where_found = DISCOVERED.get(c["name"]) or {k: c[k] for k in ("host", "site", "board") if k in c}
+            return c, "ok", f"{len(jobs)} software titles, {len(london)} in London", where_found, time.time() - start
+        except Exception as e:
+            return c, "FAILED", f"{type(e).__name__}: {str(e)[:150]}", {}, time.time() - start
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
+        rows = list(pool.map(probe, [c for c in cfg.get("companies", []) if c.get("type") in FETCHERS]))
+    ok = sum(r[1] == "ok" for r in rows)
+    lines = [f"# Careers site check, {datetime.now(timezone.utc):%d %b %Y %H:%M} UTC", "",
+             f"{ok} of {len(rows)} working.", "", "| Company | Status | Result | Feed | Seconds |", "|---|---|---|---|---|"]
+    for c, status, result, where_found, secs in sorted(rows, key=lambda r: (r[1] == "ok", r[0]["name"])):
+        feed = ", ".join(f"{k}={v}" for k, v in where_found.items())
+        lines.append(f"| {c['name']} | {status} | {result} | {feed} | {secs:.0f} |")
+    report_path.write_text("\n".join(lines) + "\n")
+    print("\n".join(lines))
+    meta["discovered"] = DISCOVERED
+    seen["_meta"] = meta
+    seen_path.write_text(json.dumps(seen, indent=1, sort_keys=True) + "\n")
+    return 0
 
 
 def main() -> None:
@@ -938,7 +1157,10 @@ def main() -> None:
     ap.add_argument("--dry-run", action="store_true", help="print what would be reported; don't notify or save")
     ap.add_argument("--test-push", action="store_true",
                     help="push the current best matches to the phone even if already seen; saves nothing")
+    ap.add_argument("--check", action="store_true", help="try every careers site once and write company-check.md")
     a = ap.parse_args()
+    if a.check or os.environ.get("CHECK_COMPANIES") == "true":
+        sys.exit(check_companies(Path(a.config), Path(a.seen), Path("company-check.md")))
     sys.exit(run(Path(a.config), Path(a.seen), a.dry_run, a.test_push or os.environ.get("TEST_PUSH") == "true"))
 
 

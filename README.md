@@ -5,7 +5,10 @@ C#/.NET, on a Skilled Worker visa), and pushes the best ones to his phone. Tappi
 **✅ Applied: add to tracker** on a notification adds the job to his Google Sheet tracker.
 
 Two kinds of source:
-- **Company careers sites** (JPMorgan Chase, BNY, LSEG, Lloyds Banking Group, Barclays, Just Eat Takeaway), read directly.
+- **Company careers sites**: about 120 London employers that hire software engineers (banks, asset managers, insurers,
+  big tech, fintechs, consultancies), read directly from their Workday, Oracle, Greenhouse, Lever, Ashby,
+  SmartRecruiters or Amazon jobs feeds. For most only the company's Workday or board name is given; the exact feed is
+  found on the first run and remembered.
 - **Job boards** (Adzuna and Reed), which cover every employer around London. Each needs a free API key.
 
 **Schedule (UK time in winter):** every 30 minutes on weekdays 07:00–19:00, when most jobs are posted, and every 3 hours
@@ -64,6 +67,20 @@ Also: Settings → Actions → General → Workflow permissions → **Read and w
 Actions → **Job alerts → Run workflow**, tick **Test: push the current best matches**, Run.
 Arun's phone should get the current top matches within a minute or two; tapping ✅ adds a row to the tracker.
 A test run saves nothing, so the same jobs can still be reported for real later.
+
+## Phone alerts for more than one person
+Everyone who subscribes to the same topic in the ntfy app gets the same alerts. Arun and anyone helping him can all
+subscribe, and either person's ✅ tap adds the job to the tracker once (the script ignores a second tap).
+
+## Checking which careers sites work
+Actions → Job alerts → Run workflow → tick **Check every careers site** → Run. It tries every company once and
+writes `company-check.md` with what worked. Fix or remove the failed ones in `config.toml`.
+
+## Pay when the ad doesn't say
+Most ads don't list pay. For those, the alert shows what similar London roles at that employer pay, from Adzuna's
+salary data (needs the Adzuna keys), marked "(estimate)". If even that tops out under `estimate_skip_below`, the job
+is skipped. Each alert also has a **💷 Pay (levels.fyi)** button to check the company's real pay bands by level.
+LinkedIn, Indeed, Glassdoor and levels.fyi don't offer a free feed for this, so they aren't read automatically.
 
 ## Changing what it looks for
 All in `config.toml`: search terms, title filters, locations, `max_age_days`, how many go to the phone
