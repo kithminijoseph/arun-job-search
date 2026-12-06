@@ -418,8 +418,12 @@ def fetch_auto(c: dict, f: dict, wanted) -> list[Job]:
     known = DISCOVERED.get(c["name"], {})
     if not known.get("board") and discovery_failed_recently(c["name"]):
         raise RuntimeError("no job board found (last tried under 24 hours ago)")
+    # SmartRecruiters answers "no jobs" for any made-up company name, so it can't be detected: only
+    # Greenhouse, Lever and Ashby are tried (set type = "smartrecruiters" explicitly for those).
+    if known.get("type") == "smartrecruiters":
+        known = {}
     order = [(known["type"], known["board"])] if known.get("board") else \
-        [(t, slug) for slug in (c.get("slugs") or [c["slug"]]) for t in ("greenhouse", "lever", "ashby", "smartrecruiters")]
+        [(t, slug) for slug in (c.get("slugs") or [c["slug"]]) for t in ("greenhouse", "lever", "ashby")]
     for kind, slug in order:
         try:
             jobs = FETCHERS[kind]({**c, "board": slug}, f, wanted)
@@ -429,8 +433,6 @@ def fetch_auto(c: dict, f: dict, wanted) -> list[Job]:
             raise
         except (KeyError, TypeError, AttributeError, ValueError):
             continue
-        if kind == "smartrecruiters" and not jobs and not known:
-            continue   # SmartRecruiters returns an empty list for unknown companies; don't settle on it
         DISCOVERED[c["name"]] = {"type": kind, "board": slug}
         return jobs
     mark_discovery_failed(c["name"])
