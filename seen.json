@@ -94,66 +94,69 @@
  "_meta": {
   "discovered": {
    "ASOS": {
-    "failed_at": "2026-12-06T22:14:59+00:00"
+    "failed_at": "2026-12-06T22:25:44+00:00"
    },
    "Accenture": {
-    "failed_at": "2026-12-06T22:14:59+00:00"
+    "failed_at": "2026-12-06T22:25:44+00:00"
    },
    "Adobe": {
-    "failed_at": "2026-12-06T22:14:57+00:00"
+    "failed_at": "2026-12-06T22:24:32+00:00"
    },
    "Airbnb": {
     "board": "airbnb",
     "type": "greenhouse"
    },
    "Aon": {
-    "failed_at": "2026-12-06T22:14:55+00:00"
+    "failed_at": "2026-12-06T22:23:01+00:00"
    },
    "Arm": {
-    "failed_at": "2026-12-06T22:14:57+00:00"
+    "failed_at": "2026-12-06T22:24:49+00:00"
    },
    "AstraZeneca": {
-    "failed_at": "2026-12-06T22:15:00+00:00"
+    "failed_at": "2026-12-06T22:26:15+00:00"
    },
    "Autodesk": {
-    "failed_at": "2026-12-06T22:14:58+00:00"
+    "failed_at": "2026-12-06T22:24:55+00:00"
    },
    "Aviva": {
-    "failed_at": "2026-12-06T22:14:54+00:00"
+    "failed_at": "2026-12-06T22:22:23+00:00"
    },
    "Bank of America": {
-    "failed_at": "2026-12-06T22:14:53+00:00"
+    "failed_at": "2026-12-06T22:21:40+00:00"
    },
    "Bank of England": {
-    "failed_at": "2026-12-06T22:14:53+00:00"
+    "failed_at": "2026-12-06T22:21:44+00:00"
    },
    "BlackRock": {
-    "failed_at": "2026-12-06T22:14:53+00:00"
+    "failed_at": "2026-12-06T22:21:41+00:00"
    },
    "Bupa": {
-    "failed_at": "2026-12-06T22:14:55+00:00"
+    "failed_at": "2026-12-06T22:23:02+00:00"
    },
    "Burberry": {
-    "failed_at": "2026-12-06T22:14:59+00:00"
+    "failed_at": "2026-12-06T22:26:09+00:00"
    },
    "Capital One UK": {
-    "failed_at": "2026-12-06T22:14:52+00:00"
+    "failed_at": "2026-12-06T22:21:14+00:00"
    },
    "Cera": {
-    "failed_at": "2026-12-06T22:15:04+00:00"
+    "board": "cera",
+    "type": "smartrecruiters"
    },
    "Checkout.com": {
-    "failed_at": "2026-12-06T22:15:01+00:00"
+    "board": "checkoutcom",
+    "type": "smartrecruiters"
    },
    "Citi": {
-    "failed_at": "2026-12-06T22:14:51+00:00"
+    "failed_at": "2026-12-06T22:19:57+00:00"
    },
    "ClearBank": {
     "board": "clearbank",
     "type": "ashby"
    },
    "ClearScore": {
-    "failed_at": "2026-12-06T22:15:01+00:00"
+    "board": "clearscore",
+    "type": "smartrecruiters"
    },
    "Cleo": {
     "board": "cleo",
@@ -164,10 +167,11 @@
     "type": "greenhouse"
    },
    "Cognizant": {
-    "failed_at": "2026-12-06T22:15:00+00:00"
+    "failed_at": "2026-12-06T22:26:25+00:00"
    },
    "Curve": {
-    "failed_at": "2026-12-06T22:15:02+00:00"
+    "board": "curve",
+    "type": "smartrecruiters"
    },
    "Datadog": {
     "board": "datadog",
@@ -178,16 +182,17 @@
     "type": "greenhouse"
    },
    "Dell": {
-    "failed_at": "2026-12-06T22:14:58+00:00"
+    "failed_at": "2026-12-06T22:24:56+00:00"
    },
    "Depop": {
-    "failed_at": "2026-12-06T22:15:03+00:00"
+    "board": "depop",
+    "type": "smartrecruiters"
    },
    "Deutsche Bank": {
-    "failed_at": "2026-12-06T22:14:52+00:00"
+    "failed_at": "2026-12-06T22:20:39+00:00"
    },
    "Disney": {
-    "failed_at": "2026-12-06T22:14:58+00:00"
+    "failed_at": "2026-12-06T22:25:20+00:00"
    },
    "Ebury": {
     "board": "ebury",
@@ -198,16 +203,16 @@
     "type": "greenhouse"
    },
    "Equifax": {
-    "failed_at": "2026-12-06T22:14:56+00:00"
+    "failed_at": "2026-12-06T22:23:47+00:00"
    },
    "Euroclear": {
-    "failed_at": "2026-12-06T22:14:56+00:00"
+    "failed_at": "2026-12-06T22:24:01+00:00"
    },
    "Expedia": {
-    "failed_at": "2026-12-06T22:14:57+00:00"
+    "failed_at": "2026-12-06T22:24:35+00:00"
    },
    "Fidelity International": {
-    "failed_at": "2026-12-06T22:14:55+00:00"
+    "failed_at": "2026-12-06T22:22:40+00:00"
    },
    "Freetrade": {
     "board": "freetrade",
@@ -218,60 +223,63 @@
     "type": "ashby"
    },
    "GSK": {
-    "failed_at": "2026-12-06T22:14:59+00:00"
+    "failed_at": "2026-12-06T22:26:11+00:00"
    },
    "GoCardless": {
     "board": "gocardless",
     "type": "greenhouse"
    },
    "Google DeepMind": {
-    "failed_at": "2026-12-06T22:15:03+00:00"
+    "board": "deepmind",
+    "type": "smartrecruiters"
    },
    "HP": {
-    "failed_at": "2026-12-06T22:14:58+00:00"
+    "failed_at": "2026-12-06T22:25:17+00:00"
    },
    "HSBC": {
-    "failed_at": "2026-12-06T22:14:50+00:00"
+    "failed_at": "2026-12-06T22:19:51+00:00"
    },
    "ICE": {
-    "failed_at": "2026-12-06T22:14:57+00:00"
+    "failed_at": "2026-12-06T22:24:48+00:00"
    },
    "Jefferies": {
-    "failed_at": "2026-12-06T22:14:52+00:00"
+    "failed_at": "2026-12-06T22:21:02+00:00"
    },
    "KPMG": {
-    "failed_at": "2026-12-06T22:15:01+00:00"
+    "failed_at": "2026-12-06T22:26:35+00:00"
    },
    "Kainos": {
-    "failed_at": "2026-12-06T22:15:03+00:00"
+    "board": "kainos",
+    "type": "smartrecruiters"
    },
    "Kingfisher": {
-    "failed_at": "2026-12-06T22:14:59+00:00"
+    "failed_at": "2026-12-06T22:26:08+00:00"
    },
    "Kraken Technologies": {
-    "failed_at": "2026-12-06T22:15:04+00:00"
+    "board": "kraken",
+    "type": "smartrecruiters"
    },
    "Legal & General": {
-    "failed_at": "2026-12-06T22:14:56+00:00"
+    "failed_at": "2026-12-06T22:23:05+00:00"
    },
    "Lendable": {
     "board": "lendable",
     "type": "ashby"
    },
    "M&G": {
-    "failed_at": "2026-12-06T22:14:55+00:00"
+    "failed_at": "2026-12-06T22:23:01+00:00"
    },
    "Macquarie": {
-    "failed_at": "2026-12-06T22:14:53+00:00"
+    "failed_at": "2026-12-06T22:21:43+00:00"
    },
    "Man Group": {
-    "failed_at": "2026-12-06T22:14:55+00:00"
+    "failed_at": "2026-12-06T22:22:59+00:00"
    },
    "Marks & Spencer": {
-    "failed_at": "2026-12-06T22:15:00+00:00"
+    "failed_at": "2026-12-06T22:26:31+00:00"
    },
    "Marsh McLennan": {
-    "failed_at": "2026-12-06T22:14:56+00:00"
+    "failed_at": "2026-12-06T22:23:41+00:00"
    },
    "Marshall Wace": {
     "board": "marshallwace",
@@ -282,7 +290,7 @@
     "type": "ashby"
    },
    "Mastercard": {
-    "failed_at": "2026-12-06T22:14:55+00:00"
+    "failed_at": "2026-12-06T22:23:20+00:00"
    },
    "Moneybox": {
     "board": "moneybox",
@@ -297,45 +305,47 @@
     "type": "greenhouse"
    },
    "Moody's": {
-    "failed_at": "2026-12-06T22:14:56+00:00"
+    "failed_at": "2026-12-06T22:23:46+00:00"
    },
    "Morgan Stanley": {
-    "failed_at": "2026-12-06T22:14:52+00:00"
+    "failed_at": "2026-12-06T22:20:30+00:00"
    },
    "Multiverse": {
     "board": "multiverse",
     "type": "ashby"
    },
    "NTT DATA": {
-    "failed_at": "2026-12-06T22:15:00+00:00"
+    "failed_at": "2026-12-06T22:26:32+00:00"
    },
    "NVIDIA": {
-    "failed_at": "2026-12-06T22:14:57+00:00"
+    "failed_at": "2026-12-06T22:24:34+00:00"
    },
    "NatWest Group": {
-    "failed_at": "2026-12-06T22:14:52+00:00"
+    "failed_at": "2026-12-06T22:21:01+00:00"
    },
    "Nationwide": {
-    "failed_at": "2026-12-06T22:14:53+00:00"
+    "failed_at": "2026-12-06T22:21:47+00:00"
    },
    "Nomura": {
-    "failed_at": "2026-12-06T22:14:51+00:00"
+    "failed_at": "2026-12-06T22:20:32+00:00"
    },
    "Northern Trust": {
-    "failed_at": "2026-12-06T22:14:53+00:00"
+    "failed_at": "2026-12-06T22:21:55+00:00"
    },
    "OakNorth": {
     "board": "oaknorth",
     "type": "ashby"
    },
    "Ocado": {
-    "failed_at": "2026-12-06T22:15:00+00:00"
+    "failed_at": "2026-12-06T22:26:20+00:00"
    },
    "Octopus Energy": {
-    "failed_at": "2026-12-06T22:15:03+00:00"
+    "board": "octopusenergy",
+    "type": "smartrecruiters"
    },
    "Onfido": {
-    "failed_at": "2026-12-06T22:15:03+00:00"
+    "board": "onfido",
+    "type": "smartrecruiters"
    },
    "Paddle": {
     "board": "paddle",
@@ -346,67 +356,70 @@
     "type": "lever"
    },
    "PayPal": {
-    "failed_at": "2026-12-06T22:14:55+00:00"
+    "failed_at": "2026-12-06T22:23:44+00:00"
    },
    "Pearson": {
-    "failed_at": "2026-12-06T22:14:57+00:00"
+    "failed_at": "2026-12-06T22:24:08+00:00"
    },
    "Primer": {
     "board": "primer",
     "type": "ashby"
    },
    "PwC": {
-    "failed_at": "2026-12-06T22:15:00+00:00"
+    "failed_at": "2026-12-06T22:26:23+00:00"
    },
    "RELX": {
-    "failed_at": "2026-12-06T22:14:56+00:00"
+    "failed_at": "2026-12-06T22:24:07+00:00"
    },
    "S&P Global": {
-    "failed_at": "2026-12-06T22:14:56+00:00"
+    "failed_at": "2026-12-06T22:23:46+00:00"
    },
    "Sage": {
-    "failed_at": "2026-12-06T22:14:58+00:00"
+    "failed_at": "2026-12-06T22:25:23+00:00"
    },
    "Sainsbury's": {
-    "failed_at": "2026-12-06T22:14:59+00:00"
+    "failed_at": "2026-12-06T22:25:37+00:00"
    },
    "Salesforce": {
-    "failed_at": "2026-12-06T22:14:57+00:00"
+    "failed_at": "2026-12-06T22:24:29+00:00"
    },
    "Santander UK": {
-    "failed_at": "2026-12-06T22:14:51+00:00"
+    "failed_at": "2026-12-06T22:20:29+00:00"
    },
    "Schroders": {
-    "failed_at": "2026-12-06T22:14:54+00:00"
+    "failed_at": "2026-12-06T22:22:19+00:00"
    },
    "Sky": {
-    "failed_at": "2026-12-06T22:15:01+00:00"
+    "failed_at": "2026-12-06T22:25:28+00:00"
    },
    "Skyscanner": {
-    "failed_at": "2026-12-06T22:15:02+00:00"
+    "board": "skyscanner",
+    "type": "smartrecruiters"
    },
    "Snyk": {
     "board": "snyk",
     "type": "ashby"
    },
    "Softwire": {
-    "failed_at": "2026-12-06T22:15:06+00:00"
+    "board": "softwire",
+    "type": "smartrecruiters"
    },
    "Sony Interactive": {
-    "failed_at": "2026-12-06T22:14:59+00:00"
+    "failed_at": "2026-12-06T22:26:10+00:00"
    },
    "Spotify": {
     "board": "spotify",
     "type": "lever"
    },
    "Standard Chartered": {
-    "failed_at": "2026-12-06T22:14:51+00:00"
+    "failed_at": "2026-12-06T22:20:29+00:00"
    },
    "Starling Bank": {
-    "failed_at": "2026-12-06T22:15:01+00:00"
+    "board": "starlingbank",
+    "type": "smartrecruiters"
    },
    "State Street": {
-    "failed_at": "2026-12-06T22:14:53+00:00"
+    "failed_at": "2026-12-06T22:21:43+00:00"
    },
    "Stripe": {
     "board": "stripe",
@@ -417,13 +430,14 @@
     "type": "ashby"
    },
    "Tesco": {
-    "failed_at": "2026-12-06T22:14:59+00:00"
+    "failed_at": "2026-12-06T22:25:43+00:00"
    },
    "Thomson Reuters": {
-    "failed_at": "2026-12-06T22:14:56+00:00"
+    "failed_at": "2026-12-06T22:23:51+00:00"
    },
    "Thought Machine": {
-    "failed_at": "2026-12-06T22:15:01+00:00"
+    "board": "thoughtmachine",
+    "type": "smartrecruiters"
    },
    "Thoughtworks": {
     "board": "thoughtworks",
@@ -446,13 +460,13 @@
     "type": "greenhouse"
    },
    "UBS": {
-    "failed_at": "2026-12-06T22:14:51+00:00"
+    "failed_at": "2026-12-06T22:20:26+00:00"
    },
    "WTW": {
-    "failed_at": "2026-12-06T22:14:56+00:00"
+    "failed_at": "2026-12-06T22:23:13+00:00"
    },
    "Warner Bros. Discovery": {
-    "failed_at": "2026-12-06T22:14:58+00:00"
+    "failed_at": "2026-12-06T22:25:21+00:00"
    },
    "Wayve": {
     "board": "wayve",
@@ -463,14 +477,14 @@
     "type": "greenhouse"
    },
    "Workday": {
-    "failed_at": "2026-12-06T22:14:57+00:00"
+    "failed_at": "2026-12-06T22:24:34+00:00"
    },
    "Zopa": {
     "board": "zopa",
     "type": "lever"
    },
    "abrdn": {
-    "failed_at": "2026-12-06T22:14:54+00:00"
+    "failed_at": "2026-12-06T22:22:23+00:00"
    }
   }
  }
