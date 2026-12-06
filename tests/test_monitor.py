@@ -173,7 +173,7 @@ class RunTests(unittest.TestCase):
         self.cfg = self.dir / "config.toml"
         self.seen = self.dir / "seen.json"
         text = (ROOT / "config.toml").read_text()
-        head = text[:text.index("[[companies]]")]
+        head = text[:text.index("\n[[companies]]\n")]
         self.cfg.write_text(head + """
 [[companies]]
 name = "JPMorgan Chase"
@@ -283,3 +283,193 @@ class ConfigTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class WordingTests(unittest.TestCase):
+    """Phrasings taken from real UK job ads."""
+
+    def test_years_phrasings(self):
+        cases = {
+            "3+ years' experience with C#": 3, "Minimum of 3 years commercial experience": 3,
+            "At least three years of professional software development": 3, "three (3) years experience": 3,
+            "2-4 years experience building web apps": 2, "Experience: 4+ yrs": 4,
+            "experience of at least 5 years in .NET": 5, "5 or more years developing software": 5,
+            "We have been trading for 15 years.": None, "Over 10 years in business, great culture": None,
+        }
+        for text, want in cases.items():
+            self.assertEqual(monitor.years_asked(text), want, text)
+
+    def test_salary_phrasings(self):
+        cases = {
+            "Salary: £50,000 - £65,000 + bonus": (50000, 65000), "£55k-£70k": (55000, 70000),
+            "up to £60K plus benefits": (60000, 60000), "£45,000 to 52,000": (45000, 52000),
+            "Day rate £550 per day": (None, None), "£2,000 learning budget, £500/day contract": (None, None),
+            "Competitive salary": (None, None), "£48k per annum": (48000, 48000),
+        }
+        for text, want in cases.items():
+            self.assertEqual(monitor.salary_from_text(text), want, text)
+
+    def test_visa_wording(self):
+        no = ["Unfortunately we are unable to offer visa sponsorship for this role.",
+              "We cannot sponsor visas.", "Sponsorship is not available for this position.",
+              "Applicants must have the right to work in the UK without the need for sponsorship.",
+              "Candidates must not require sponsorship now or in the future.",
+              "No sponsorship available.", "We are not in a position to provide sponsorship.",
+              "You must be eligible for SC clearance."]
+        yes = ["Visa sponsorship is available for the right candidate.",
+               "We can offer visa sponsorship.", "We are a licensed sponsor."]
+        for t in no:
+            self.assertEqual(monitor.visa_wording(t), "no", t)
+        for t in yes:
+            self.assertEqual(monitor.visa_wording(t), "yes", t)
+        self.assertEqual(monitor.visa_wording("You must have the right to work in the UK."), "rtw")
+        self.assertEqual(monitor.visa_wording("A friendly team building payments software."), "")
+
+    def test_more_title_cases(self):
+        keep = ["Mid-Level .NET Developer", "C# Developer", "Backend Engineer (C#)", "Full-Stack Developer (React/.NET)",
+                "Software Development Engineer", "Software Engineer 2", "Application Developer - C#", "Platform Engineer"]
+        drop = ["Junior C# Developer", ".NET Developer - 6 Month Contract", "Salesforce Developer", "Data Engineer",
+                "DevOps Engineer", "Senior .NET Tech Lead", "BI Developer", "Test Engineer", "Mobile Developer (Flutter)",
+                "Software Engineer - Unity Games", "PHP Developer", "Graduate Software Engineer"]
+        self.assertEqual([t for t in keep if not WANTED(t)], [])
+        self.assertEqual([t for t in drop if WANTED(t)], [])
+        # Words that merely contain a stack name are fine.
+        self.assertTrue(WANTED("Software Engineer - Trust & Safety"))
+        self.assertTrue(WANTED("Software Engineer, Community"))
+        self.assertTrue(WANTED("Software Engineer - Scalable Platforms"))
+
+
+REGISTER_ROWS = ["Barclays Bank PLC", "J.P. Morgan Securities plc", "Just Eat.co.uk Ltd",
+                 "Acme Widgets Ltd T/A Brightside Software", "Hays Specialist Recruitment Limited",
+                 "Monzo Bank Limited", "Wise Payments Limited"]
+
+
+class SponsorTests(unittest.TestCase):
+    def test_register_matching(self):
+        reg = monitor.SponsorRegister({"JET": "Just Eat"}, rows=REGISTER_ROWS)
+        self.assertTrue(reg.check("Barclays"))              # prefix of "Barclays Bank"
+        self.assertTrue(reg.check("J.P. Morgan"))
+        self.assertTrue(reg.check("JP Morgan Securities"))
+        self.assertTrue(reg.check("Brightside Software Ltd"))  # trading name
+        self.assertTrue(reg.check("JET"))                   # alias
+        self.assertTrue(reg.check("Monzo"))
+        self.assertFalse(reg.check("Tiny Startup Ltd"))
+        self.assertFalse(reg.check("Unknown employer"))
+
+    def test_register_unavailable_returns_none(self):
+        reg = monitor.SponsorRegister()
+        with mock.patch.object(monitor, "http", side_effect=ConnectionError("down")):
+            self.assertIsNone(reg.check("Barclays"))
+
+    def test_agency_names(self):
+        pats = CFG["visa"]["agency_patterns"]
+        for name in ["Hays Technology", "Harnham", "Opus Recruitment Solutions", "Burns Sheehan", "La Fosse Associates"]:
+            self.assertTrue(monitor.is_agency(name, pats), name)
+        for name in ["Monzo Bank", "Barclays", "Ocado Technology", "Deliveroo"]:
+            self.assertFalse(monitor.is_agency(name, pats), name)
+
+
+class BoardRunTests(unittest.TestCase):
+    def setUp(self):
+        self.dir = Path(tempfile.mkdtemp())
+        self.cfg = self.dir / "config.toml"
+        self.seen = self.dir / "seen.json"
+        text = (ROOT / "config.toml").read_text()
+        head = text[:text.index("\n[[companies]]\n")]
+        self.cfg.write_text(head + """
+[[boards]]
+name = "Adzuna"
+type = "adzuna"
+every_hours = 3
+
+[[boards]]
+name = "Reed"
+type = "reed"
+every_hours = 3
+""")
+        # Seed seen.json so this isn't a first run (first runs don't push to the phone).
+        self.seen.write_text(json.dumps({"Old|1": {"title": "Old job", "first_seen": "2026-12-01T00:00:00+00:00"}}))
+        long_net = NET_DESC + " " + ("We build payment platforms used by millions. " * 20)
+        self.adzuna = {"results": [
+            {"id": 1, "title": "<strong>.NET</strong> Developer", "company": {"display_name": "Monzo"},
+             "location": {"display_name": "London"}, "created": days_ago(0) + "T09:00:00Z",
+             "description": "C# .NET React Azure SQL Server", "redirect_url": "https://adzuna/1",
+             "salary_min": 60000, "salary_max": 75000, "salary_is_predicted": "0"},
+            {"id": 2, "title": "C# Developer", "company": {"display_name": "Hays Technology"},
+             "location": {"display_name": "London"}, "created": days_ago(0), "description": "C#", "redirect_url": "u2"},
+            {"id": 3, "title": "C# Developer", "company": {"display_name": "Tiny Startup Ltd"},
+             "location": {"display_name": "London"}, "created": days_ago(0), "description": "C# .NET", "redirect_url": "u3"},
+            {"id": 4, "title": ".NET Developer", "company": {"display_name": "Barclays"},
+             "location": {"display_name": "London"}, "created": days_ago(1), "description": "C# .NET",
+             "redirect_url": "u4", "salary_min": 40000, "salary_max": 45000, "salary_is_predicted": "0"},
+            {"id": 5, "title": "Full Stack Developer", "company": {"display_name": "Wise Payments"},
+             "location": {"display_name": "London"}, "created": days_ago(0), "description": "C# .NET React",
+             "redirect_url": "u5", "salary_min": 41000, "salary_max": 41000, "salary_is_predicted": "1"},
+        ]}
+        self.reed = {"results": [
+            {"jobId": 77, "employerName": "Barclays Bank PLC", "jobTitle": "C# Software Engineer", "locationName": "London",
+             "date": (monitor.today()).strftime("%d/%m/%Y"), "jobDescription": "C# role...", "jobUrl": "https://reed/77"},
+            {"jobId": 78, "employerName": "Monzo", "jobTitle": "Software Engineer (.NET)", "locationName": "London",
+             "date": (monitor.today()).strftime("%d/%m/%Y"), "jobDescription": "short", "jobUrl": "https://reed/78"},
+        ]}
+        self.reed_details = {
+            "77": {"jobDescription": long_net + " Salary £55,000 - £65,000."},
+            "78": {"jobDescription": long_net + " Unfortunately we are unable to offer visa sponsorship."},
+        }
+
+    def _run(self, env_extra=None):
+        pushes, calls = [], []
+
+        def route(method, url, body=None, headers=None):
+            calls.append(url)
+            if "api.adzuna.com" in url:
+                return self.adzuna if "what=.NET" in url else {"results": []}
+            if "reed.co.uk/api/1.0/jobs/" in url:
+                return self.reed_details[url.rsplit("/", 1)[1]]
+            if "reed.co.uk/api/1.0/search" in url:
+                assert headers["Authorization"].startswith("Basic ")
+                return self.reed if "keywords=.NET" in url else {"results": []}
+            if "ntfy.sh" in url:
+                pushes.append(body)
+                return {}
+            if "api.github.com" in url:
+                return {}
+            raise AssertionError(url)
+        env = {"ADZUNA_APP_ID": "a", "ADZUNA_APP_KEY": "b", "REED_API_KEY": "r", "NTFY_TOPIC": "t",
+               "GITHUB_TOKEN": "x", "GITHUB_REPOSITORY": "k/r", **(env_extra or {})}
+        reg = monitor.SponsorRegister(CFG["visa"].get("sponsor_aliases"), rows=REGISTER_ROWS)
+        with mock.patch.object(monitor, "http", route), mock.patch.dict("os.environ", env, clear=True):
+            code = monitor.run(self.cfg, self.seen, register=reg)
+        return code, pushes, calls
+
+    def test_board_filters(self):
+        code, pushes, calls = self._run()
+        self.assertEqual(code, 0)
+        seen = json.loads(self.seen.read_text())
+        reasons = {k: v.get("skipped") for k, v in seen.items() if not k.startswith("_")}
+        self.assertEqual(reasons["Hays Technology|adzuna-2"], "posted by a recruitment agency, employer hidden")
+        self.assertEqual(reasons["Tiny Startup Ltd|adzuna-3"], "employer not on the Skilled Worker sponsor register")
+        self.assertEqual(reasons["Barclays|adzuna-4"], "pays up to £45,000")
+        self.assertEqual(reasons["Monzo|reed-78"], "ad says no visa sponsorship")
+        self.assertIsNone(reasons["Monzo|adzuna-1"])
+        self.assertIsNone(reasons["Barclays Bank PLC|reed-77"])
+        self.assertIsNone(reasons["Wise Payments|adzuna-5"])          # an estimate below £50k doesn't rule it out
+        titles = [p["title"] for p in pushes]
+        self.assertIn("Strong fit: C# Software Engineer", titles)       # full Reed ad, salary read from the text
+        reed77 = next(p for p in pushes if p["title"].endswith("C# Software Engineer"))
+        self.assertIn("£55k–£65k", reed77["message"])
+        self.assertIn("licensed visa sponsor", reed77["message"])
+        monzo = next(p for p in pushes if ".NET Developer" in p["title"])
+        self.assertIn("£60k–£75k", monzo["message"])
+        self.assertIn("snippet", monzo["message"])
+        self.assertIn("Adzuna", seen["_meta"]["boards"])
+
+        # Straight away again: boards aren't due, so no API calls are made.
+        _, pushes2, calls2 = self._run()
+        self.assertFalse(any("adzuna" in c or "reed.co.uk" in c for c in calls2))
+        self.assertEqual(pushes2, [])
+
+    def test_boards_without_keys_are_skipped_not_failed(self):
+        code, pushes, calls = self._run({"ADZUNA_APP_ID": "", "REED_API_KEY": ""})
+        self.assertEqual(code, 0)
+        self.assertFalse(any("adzuna" in c or "reed.co.uk" in c for c in calls))
