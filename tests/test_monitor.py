@@ -4,6 +4,7 @@ import sys
 import tempfile
 import tomllib
 import unittest
+import urllib.error
 from datetime import timedelta
 from pathlib import Path
 from unittest import mock
@@ -245,7 +246,8 @@ site = "Careers"
         p = pushes[0]
         self.assertEqual(p["title"], "Strong fit: Full Stack Software Engineer")
         self.assertEqual(p["topic"], "arun-jobs")
-        view, applied = p["actions"]
+        view, applied, pay = p["actions"]
+        self.assertIn("levels.fyi/companies/jpmorgan-chase/", pay["url"])
         self.assertEqual(view["action"], "view")
         self.assertEqual(applied["action"], "http")
         self.assertEqual(applied["url"], "https://script.google.com/macros/s/abc/exec")
@@ -473,3 +475,61 @@ every_hours = 3
         code, pushes, calls = self._run({"ADZUNA_APP_ID": "", "REED_API_KEY": ""})
         self.assertEqual(code, 0)
         self.assertFalse(any("adzuna" in c or "reed.co.uk" in c for c in calls))
+
+
+class DiscoveryTests(unittest.TestCase):
+    def setUp(self):
+        monitor.DISCOVERED.clear()
+
+    def test_workday_site_found_from_redirect(self):
+        tried = []
+
+        def fake_final(url):
+            tried.append(url)
+            if "hsbc.wd3." in url:
+                raise urllib.error.URLError("no such host")
+            return "https://hsbc.wd5.myworkdayjobs.com/en-US/external"
+        fake, calls = fake_http_factory([("hsbc.wd5.myworkdayjobs.com/wday/cxs/hsbc/external/jobs", {"total": 5})])
+        with mock.patch.object(monitor, "final_url", fake_final), mock.patch.object(monitor, "http", fake):
+            host, site = monitor.workday_discover({"name": "HSBC", "tenant": "hsbc"})
+        self.assertEqual((host, site), ("hsbc.wd5.myworkdayjobs.com", "external"))
+        self.assertEqual(monitor.DISCOVERED["HSBC"]["site"], "external")
+        with mock.patch.object(monitor, "final_url", side_effect=AssertionError("should use the cache")):
+            self.assertEqual(monitor.workday_discover({"name": "HSBC", "tenant": "hsbc"})[1], "external")
+
+    def test_auto_tries_each_board(self):
+        err404 = urllib.error.HTTPError("u", 404, "nf", {}, None)
+        fake, calls = fake_http_factory([
+            ("boards-api.greenhouse.io", err404),
+            ("api.lever.co", [{"id": "a1", "text": "Software Engineer (.NET)", "categories": {"location": "London"},
+                               "hostedUrl": "https://jobs.lever.co/x/a1", "createdAt": 1764979200000,
+                               "descriptionPlain": "C#"}]),
+        ])
+        with mock.patch.object(monitor, "http", fake):
+            jobs = monitor.fetch_auto({"name": "Acme", "slug": "acme"}, FILTERS, WANTED)
+        self.assertEqual([j.title for j in jobs], ["Software Engineer (.NET)"])
+        self.assertEqual(monitor.DISCOVERED["Acme"], {"type": "lever", "board": "acme"})
+
+    def test_amazon(self):
+        data = {"jobs": [{"id_icims": "123", "title": "Software Development Engineer", "normalized_location": "London, GBR",
+                          "posted_date": "December 4, 2026", "job_path": "/en/jobs/123/sde",
+                          "description": "Java or C#", "basic_qualifications": "3+ years experience"}]}
+        fake, calls = fake_http_factory([("amazon.jobs", data)])
+        with mock.patch.object(monitor, "http", fake):
+            jobs = monitor.fetch_amazon({"name": "Amazon"}, FILTERS, WANTED)
+        self.assertEqual(jobs[0].url, "https://www.amazon.jobs/en/jobs/123/sde")
+        self.assertEqual(jobs[0].posted, "2026-12-04")
+
+    def test_pay_estimate(self):
+        monitor.PAY_CACHE.clear()
+        results = {"results": [{"salary_min": n, "salary_max": n + 10000} for n in (50000, 55000, 60000, 65000, 70000)]}
+        fake, calls = fake_http_factory([("api.adzuna.com", results)])
+        job = monitor.Job("Barclays", "1", "Software Engineer (.NET)", ["London"], "u")
+        with mock.patch.object(monitor, "http", fake), mock.patch.dict("os.environ", {"ADZUNA_APP_ID": "a", "ADZUNA_APP_KEY": "b"}):
+            monitor.estimate_pay(job)
+            again = monitor.Job("Barclays", "2", "C# Developer", ["London"], "u")
+            monitor.estimate_pay(again)
+        self.assertTrue(job.salary_est)
+        self.assertEqual((job.salary_min, job.salary_max), (60000, 70000))
+        self.assertEqual(len(calls), 1)        # second job reused the cached figure
+        self.assertIn("company=Barclays", calls[0][1])
