@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
-"""Job alert monitor: checks company careers sites and reports new matching jobs.
+"""Job alert monitor: checks company careers sites and UK job boards and reports new matching jobs.
 
 Reads config.toml, remembers jobs it has already seen in seen.json, and for every
-new job that is recent, in the right place, and fits the candidate's skills and
-level, sends notifications (GitHub issue and/or ntfy push).
+new job that is recent, in the right place, pays enough, is with an employer that
+holds a Skilled Worker sponsor licence, and fits the candidate's skills and level,
+sends notifications (GitHub issue and/or ntfy push).
 Standard library only, so it runs on GitHub Actions with no installs.
 """
 from __future__ import annotations
 
 import argparse
+import base64
+import csv
 import html
+import io
 import json
 import os
 import re
@@ -45,6 +49,11 @@ class Job:
     fit: str = ""
     why: str = ""
     sector: str = ""
+    salary_min: int | None = None
+    salary_max: int | None = None
+    salary_est: bool = False         # the job board estimated the pay; the ad didn't state it
+    sponsor: str = ""                # what we know about visa sponsorship, shown in the alert
+    from_board: bool = False         # found on a job board (employer must be checked) vs a company's own site
     detail: Callable[[], dict] | None = field(default=None, repr=False)  # lazy description lookup
 
     @property
@@ -318,6 +327,96 @@ def fetch_smartrecruiters(c: dict, f: dict, wanted) -> list[Job]:
             return out
 
 
+# ------------------------------------------------------------------ Job boards
+# Boards cover every employer, not just the ones listed in config.toml. They need
+# free API keys (set as GitHub secrets); a board without keys is skipped quietly.
+
+class SkipSource(Exception):
+    """A source that isn't set up (e.g. no API key): skipped, not counted as a failure."""
+
+
+def _money(v) -> int | None:
+    try:
+        n = int(float(v))
+    except (TypeError, ValueError):
+        return None
+    return n if n >= 1000 else None      # small numbers are day or hourly rates, not salaries
+
+
+def fetch_adzuna(b: dict, f: dict, wanted) -> list[Job]:
+    app_id, app_key = os.environ.get("ADZUNA_APP_ID"), os.environ.get("ADZUNA_APP_KEY")
+    if not (app_id and app_key):
+        raise SkipSource("set the ADZUNA_APP_ID and ADZUNA_APP_KEY secrets to use Adzuna")
+    jobs: dict[str, Job] = {}
+    for term in f.get("board_search_terms") or f["search_terms"]:
+        for page in range(1, b.get("max_pages", 1) + 1):
+            q = {"app_id": app_id, "app_key": app_key, "what": term, "where": b.get("where", "London"),
+                 "distance": b.get("distance_km", 25), "max_days_old": f.get("max_age_days") or 7,
+                 "sort_by": "date", "results_per_page": 50, "content-type": "application/json"}
+            data = http("GET", f"https://api.adzuna.com/v1/api/jobs/gb/search/{page}?" + urllib.parse.urlencode(q))
+            results = (data.get("results") if isinstance(data, dict) else None) or []
+            for r in results:
+                jid, title = str(r.get("id")), strip_html(r.get("title", ""))
+                if f"adzuna-{jid}" in jobs or not wanted(title):
+                    continue
+                if (r.get("contract_type") or "") == "contract":
+                    continue
+                job = Job(strip_html((r.get("company") or {}).get("display_name", "")) or "Unknown employer",
+                          f"adzuna-{jid}", title, [(r.get("location") or {}).get("display_name", "")],
+                          r.get("redirect_url", ""), (r.get("created") or "")[:10], age_from_iso(r.get("created")),
+                          strip_html(r.get("description", "")), from_board=True)
+                job.salary_min, job.salary_max = _money(r.get("salary_min")), _money(r.get("salary_max"))
+                job.salary_est = str(r.get("salary_is_predicted")) in ("1", "True", "true")
+                jobs[job.job_id] = job
+            if len(results) < 50:
+                break
+    return list(jobs.values())
+
+
+def fetch_reed(b: dict, f: dict, wanted) -> list[Job]:
+    key = os.environ.get("REED_API_KEY")
+    if not key:
+        raise SkipSource("set the REED_API_KEY secret to use Reed")
+    auth = {"Authorization": "Basic " + base64.b64encode(f"{key}:".encode()).decode()}
+    api = "https://www.reed.co.uk/api/1.0"
+    jobs: dict[str, Job] = {}
+    for term in f.get("board_search_terms") or f["search_terms"]:
+        for page in range(b.get("max_pages", 1)):
+            q = {"keywords": term, "locationName": b.get("location", "London"),
+                 "distanceFromLocation": b.get("distance_miles", 15), "resultsToTake": 100,
+                 "resultsToSkip": page * 100}
+            if b.get("direct_employers_only", True):   # agencies hide who the employer is
+                q["postedByDirectEmployer"] = "true"
+            data = http("GET", f"{api}/search?" + urllib.parse.urlencode(q), headers=auth)
+            results = (data.get("results") if isinstance(data, dict) else None) or []
+            for r in results:
+                jid, title = str(r.get("jobId")), r.get("jobTitle", "")
+                if f"reed-{jid}" in jobs or not wanted(title):
+                    continue
+                try:
+                    posted = datetime.strptime(r.get("date", ""), "%d/%m/%Y").date().isoformat()
+                except ValueError:
+                    posted = ""
+
+                def detail(jid=jid):
+                    d = http("GET", f"{api}/jobs/{jid}", headers=auth)
+                    return {"description": strip_html(d.get("jobDescription", "")),
+                            "salary_min": _money(d.get("yearlyMinimumSalary")),
+                            "salary_max": _money(d.get("yearlyMaximumSalary"))}
+                job = Job(r.get("employerName", "") or "Unknown employer", f"reed-{jid}", title,
+                          [r.get("locationName", "")], r.get("jobUrl") or f"https://www.reed.co.uk/jobs/{jid}",
+                          posted, age_from_iso(posted), strip_html(r.get("jobDescription", "")),
+                          from_board=True, detail=detail)
+                job.salary_min, job.salary_max = _money(r.get("minimumSalary")), _money(r.get("maximumSalary"))
+                jobs[job.job_id] = job
+            if len(results) < 100:
+                break
+    return list(jobs.values())
+
+
+BOARD_FETCHERS = {"adzuna": fetch_adzuna, "reed": fetch_reed}
+
+
 FETCHERS = {
     "workday": fetch_workday, "oracle": fetch_oracle, "greenhouse": fetch_greenhouse,
     "lever": fetch_lever, "ashby": fetch_ashby, "smartrecruiters": fetch_smartrecruiters,
@@ -343,18 +442,174 @@ def build_filters(f: dict):
     return wanted, in_location
 
 
+# --- Years of experience -------------------------------------------------------
+# Ads write this many ways: "3+ years", "3-5 years", "three (3) years", "minimum of
+# 3 years", "at least three years", "5 yrs", "experience of 4+ years".
+WORD_NUMS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
+             "eight": 8, "nine": 9, "ten": 10, "twelve": 12, "fifteen": 15}
+_WORD_NUM_RE = re.compile(r"\b(" + "|".join(WORD_NUMS) + r")\b(\s*\(\s*\d+\s*\))?", re.I)
+_N = r"(\d{1,2})\s*\+?\s*(?:(?:-|–|—|to|or)\s*\d{1,2}\s*\+?\s*)?(?:plus\s+|or more\s+|\+\s*)?"
 YEARS_RE = re.compile(
-    r"(\d{1,2})\s*\+?\s*(?:(?:-|–|to)\s*\d{1,2}\s*\+?\s*)?(?:years?|yrs?)\b[^.\n]{0,60}?\bexperience"
-    r"|experience[^.\n]{0,30}?\b(\d{1,2})\s*\+?\s*(?:years?|yrs?)\b", re.I)
+    _N + r"(?:years?|yrs?)'?\b[^.\n;]{0,70}?\b(?:experience|exp\b|background|track record|working|developing|"
+    r"development|building|commercial|professional|hands-on|programming|coding|engineering)"
+    r"|(?:experience|exp)\b[^.\n;]{0,40}?\b(?:of\s+|at least\s+|minimum (?:of\s+)?|over\s+)?" + _N + r"(?:years?|yrs?)\b",
+    re.I)
 
 FIT_ORDER = {"Strong": 0, "Possible": 1, "Stretch": 2, "Weak": 3}
 
 
 def years_asked(text: str) -> int | None:
-    """Smallest 'N+ years ... experience' figure in the description (the minimum bar)."""
-    found = [int(a or b) for a, b in YEARS_RE.findall(text or "")]
+    """Smallest 'N years ... experience' figure in the description (the minimum bar)."""
+    t = _WORD_NUM_RE.sub(lambda m: str(WORD_NUMS[m.group(1).lower()]), text or "")
+    found = [int(next(g for g in groups if g)) for groups in YEARS_RE.findall(t)]
     found = [n for n in found if 0 < n <= 20]
     return min(found) if found else None
+
+
+# --- Salary ---------------------------------------------------------------------
+_AMOUNT = r"£\s?(\d{2,3})(?:[,.](\d{3})|\s?k)\b"
+_SALARY_RE = re.compile(_AMOUNT + r"(?:\s*(?:-|–|—|to)\s*(?:£\s?)?(\d{2,3})(?:[,.](\d{3})|\s?k)\b)?", re.I)
+
+
+def salary_from_text(text: str) -> tuple[int | None, int | None]:
+    """'£50,000 - £65,000', '£50k-60k', 'up to £70k' -> (min, max). Ignores day rates and small sums."""
+    lo = hi = None
+    for m in _SALARY_RE.finditer(text or ""):
+        tail = (text[m.end():m.end() + 25]).lower()
+        if re.match(r"\s*(per|a|/)\s*(day|hour|hr|month)", tail):
+            continue
+        nums = [int(m.group(1)) * 1000 + (int(m.group(2)) if m.group(2) else 0)]
+        if m.group(3):
+            nums.append(int(m.group(3)) * 1000 + (int(m.group(4)) if m.group(4) else 0))
+        nums = [n for n in nums if 20_000 <= n <= 300_000]
+        if not nums:
+            continue
+        lo = min(nums) if lo is None else min(lo, min(nums))
+        hi = max(nums) if hi is None else max(hi, max(nums))
+    return lo, hi
+
+
+def fmt_salary(job: Job) -> str:
+    if job.salary_min is None and job.salary_max is None:
+        return ""
+    k = lambda n: f"£{round(n / 1000)}k"
+    lo, hi = job.salary_min, job.salary_max
+    text = k(lo) if hi in (None, lo) else (f"up to {k(hi)}" if lo is None else f"{k(lo)}–{k(hi)}")
+    return text + (" (board's estimate)" if job.salary_est else "")
+
+
+# --- Contract roles (can't be sponsored through an agency/umbrella) --------------
+CONTRACT_RE = re.compile(r"\b(inside|outside) ir35\b|\bday rate\b|£\s?\d{3,4}\s*(per|a|/)\s*day|\bumbrella\b|"
+                         r"\b(\d{1,2}|six|three|twelve)[- ]month contract\b|\bcontract role\b", re.I)
+
+
+# --- Visa wording in the ad -------------------------------------------------------
+_SP = r"(?:visa\s+)?sponsor(?:ship|ed|ing)?"
+NO_SPONSOR_RES = [re.compile(p, re.I) for p in (
+    r"\bno\s+(?:visa\s+)?sponsorship\b",
+    r"\b(?:not|unable|cannot|can ?not|can't|won't|will not|do not|don't|does not|are not able|is not able)\s+"
+    r"(?:be\s+)?(?:able\s+to\s+|in a position to\s+|currently\s+|to\s+)?(?:offer|provide|support|consider|accept)\b[^.\n]{0,50}?" + _SP,
+    r"\b(?:unable|not able|cannot|can't|do not|don't|will not|won't)\s+(?:to\s+)?sponsor\b",
+    r"\bsponsorship\s+(?:is\s+|will\s+)?(?:not|cannot be|can't be|unavailable)\b(?!\s+(?:a\s+)?(?:barrier|problem|issue))",
+    r"\bwithout\s+(?:the\s+)?(?:need|requirement|requiring)\s+(?:for\s+|of\s+)?(?:a\s+|current\s+or\s+future\s+)?" + _SP,
+    r"\b(?:must|should|will)\s+not\s+(?:now\s+or\s+in\s+the\s+future\s+)?(?:require|need)\b[^.\n]{0,40}?" + _SP,
+    r"\bnot\s+(?:require|need)\s+(?:visa\s+)?sponsorship\s+(?:now\s+or\s+in\s+the\s+future|to work)",
+    r"\b(?:only|unfortunately)\b[^.\n]{0,60}(?:british|uk) (?:citizens|nationals)\b",
+    r"\bsc clearance\b|\bdv clearance\b|\bsecurity clearance (?:is )?required\b|\beligible for (?:sc|dv)\b",
+)]
+YES_SPONSOR_RES = [re.compile(p, re.I) for p in (
+    r"\b(?:visa\s+)?sponsorship\s+(?:is\s+|may be\s+|can be\s+|will be\s+)?(?:available|offered|provided|considered)\b",
+    r"\b(?:can|will|able to|happy to|open to|willing to)\s+(?:offer|provide|support|consider)\s+(?:visa\s+)?sponsorship\b",
+    r"\b(?:we|company)\s+(?:can\s+|will\s+|do\s+)?sponsor\b", r"\blicensed\s+sponsor\b",
+)]
+RIGHT_TO_WORK_RE = re.compile(r"right to work in the uk", re.I)
+
+
+def visa_wording(text: str) -> str:
+    """'no' if the ad rules out sponsorship, 'yes' if it offers it, 'rtw' if it only asks for right to work, else ''."""
+    if any(p.search(text or "") for p in NO_SPONSOR_RES):
+        return "no"
+    if any(p.search(text or "") for p in YES_SPONSOR_RES):
+        return "yes"
+    return "rtw" if RIGHT_TO_WORK_RE.search(text or "") else ""
+
+
+# --- Employers: agencies and the Home Office sponsor register --------------------
+_LEGAL = {"ltd", "limited", "plc", "llp", "llc", "inc", "incorporated", "corp", "corporation", "co", "company",
+          "the", "uk", "gb", "group", "holdings", "holding", "europe", "emea", "na"}
+
+
+def norm_company(name: str) -> str:
+    """'J.P. Morgan Securities PLC' -> 'jp morgan securities'; 'Lloyds Bank plc' -> 'lloyds bank'."""
+    n = re.sub(r"\.co\.uk\b|\.com\b|\.io\b", " ", name.lower())
+    n = n.replace("&", " and ").replace(".", "").replace("'", "")
+    words = [w for w in re.sub(r"[^a-z0-9]+", " ", n).split() if w not in _LEGAL]
+    return " ".join(words)
+
+
+class SponsorRegister:
+    """Skilled Worker licence holders, from the gov.uk register (updated every working day).
+    Downloaded only when a job actually needs checking, and at most once per run."""
+    PAGE = "https://www.gov.uk/api/content/government/publications/register-of-licensed-sponsors-workers"
+
+    def __init__(self, aliases: dict | None = None, rows: list[str] | None = None):
+        self.aliases = {norm_company(k): norm_company(v) for k, v in (aliases or {}).items()}
+        self._names: set[str] | None = None
+        self._squashed: set[str] = set()
+        self._prefixes: set[str] = set()
+        self.error = ""
+        if rows is not None:
+            self._index(rows)
+
+    def _index(self, names: list[str]) -> None:
+        self._names = set()
+        for raw in names:
+            for part in re.split(r"\bt/a\b|\btrading as\b", raw, flags=re.I):   # "X Ltd T/A Y": index both
+                n = norm_company(part)
+                if not n:
+                    continue
+                self._names.add(n)
+                self._squashed.add(n.replace(" ", ""))
+                words = n.split()
+                for i in range(1, min(len(words), 4)):
+                    self._prefixes.add(" ".join(words[:i]))
+
+    def _load(self) -> None:
+        try:
+            page = http("GET", self.PAGE)
+            url = next(a["url"] for a in page["details"]["attachments"] if a.get("url", "").endswith(".csv"))
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            with urllib.request.urlopen(req, timeout=120) as resp:
+                text = resp.read().decode("utf-8-sig", errors="replace")
+            names = [r.get("Organisation Name", "") for r in csv.DictReader(io.StringIO(text))
+                     if "skilled worker" in (r.get("Route") or "").lower()]
+            if len(names) < 1000:
+                raise RuntimeError(f"only {len(names)} rows")
+            self._index(names)
+            print(f"Sponsor register: {len(self._names or ())} Skilled Worker licence holders loaded")
+        except Exception as e:
+            self.error = f"{type(e).__name__}: {e}"
+            self._names = set()
+            print(f"! couldn't load the sponsor register ({self.error}); employers won't be checked this run",
+                  file=sys.stderr)
+
+    def check(self, company: str) -> bool | None:
+        """True = holds a licence, False = not on the register, None = register unavailable."""
+        if self._names is None:
+            self._load()
+        if not self._names:
+            return None
+        n = self.aliases.get(norm_company(company), norm_company(company))
+        if not n:
+            return False
+        if n in self._names or n.replace(" ", "") in self._squashed:
+            return True
+        # "Barclays" on a job board vs "Barclays Bank" on the register. Short single words are too vague.
+        return n in self._prefixes and (" " in n or len(n) >= 5)
+
+
+def is_agency(company: str, patterns: list[str]) -> bool:
+    return any(re.search(p, company or "", re.I) for p in patterns)
 
 
 def norm_title(title: str) -> str:
@@ -383,7 +638,8 @@ def evaluate(job: Job, profile: dict) -> str | None:
     stretch = stretch_title or stretch_years
     n = len(job.skills)
 
-    if not job.description:          # nothing but the title to go on
+    partial = not job.description or (job.from_board and len(job.description) < 700)  # no ad, or a board's snippet
+    if partial:                       # judge mostly on the title
         job.fit = "Possible" if core and not stretch else "Stretch"
     elif core and n >= 4 and not stretch:
         job.fit = "Strong"
@@ -397,22 +653,63 @@ def evaluate(job: Job, profile: dict) -> str | None:
     why = []
     if core:
         why.append(f"Asks for {' and '.join(core)}")
-    elif job.description:
+    elif not partial:
         why.append("No C#/.NET in the ad")
-    if job.description:
+    if not partial:
         why.append(f"matches {n} of his skills")
+    elif job.description:
+        why.append(f"only a snippet of the ad was available (mentions {n} of his skills)")
     else:
         why.append("description not available, judged on the title")
     if stretch_title:
         why.append("senior-level title, a step up at %s years" % exp if exp else "senior-level title")
     if job.years_asked is not None:
         why.append(f"asks {job.years_asked}+ years" + (" (more than he has)" if stretch_years else ""))
+    pay = fmt_salary(job)
+    if pay:
+        why.append(f"pays {pay}")
+    if job.sponsor:
+        why.append(job.sponsor)
     job.why = "; ".join(why) + "."
     return None
 
 
+def check_employer_and_pay(job: Job, visa: dict, register: SponsorRegister, stage: str) -> str | None:
+    """Visa-related checks. stage 'listing' uses only what the search results showed (cheap, before
+    reading the full ad); stage 'ad' uses the full description. Returns a reason to skip, or None."""
+    min_pay = visa.get("min_salary")
+    if stage == "listing":
+        if job.from_board and visa.get("skip_agencies", True) and is_agency(job.company, visa.get("agency_patterns", [])):
+            return "posted by a recruitment agency, employer hidden"
+    else:
+        text = f"{job.title}\n{job.description}"
+        if job.salary_min is None and job.salary_max is None:
+            job.salary_min, job.salary_max = salary_from_text(job.description)
+        if CONTRACT_RE.search(text):
+            return "contract role"
+        wording = visa_wording(job.description)
+        if wording == "no":
+            return "ad says no visa sponsorship"
+        notes = []
+        if wording == "yes":
+            notes.append("ad says visa sponsorship is available")
+        if job.from_board or visa.get("check_all_employers"):
+            licensed = register.check(job.company)
+            if licensed is False and wording != "yes" and visa.get("require_sponsor_licence", True):
+                return "employer not on the Skilled Worker sponsor register"
+            notes.append({True: "licensed visa sponsor", False: "not found on the sponsor register",
+                          None: "sponsor register unavailable, check the employer"}[licensed])
+        if wording == "rtw":
+            notes.append("asks for UK right to work, so confirm they'll sponsor a job change")
+        job.sponsor = "; ".join(dict.fromkeys(notes))
+    # Pay: only a stated top of range below the minimum rules a job out. No pay listed = kept.
+    if min_pay and job.salary_max is not None and not job.salary_est and job.salary_max < min_pay:
+        return f"pays up to £{job.salary_max:,}"
+    return None
+
+
 def repost_signature(company: str, title: str) -> str:
-    return f"{company}|{norm_title(title)}"
+    return f"{norm_company(company)}|{norm_title(title)}"
 
 
 # ------------------------------------------------------------------ Notify
@@ -435,7 +732,7 @@ def format_markdown(jobs: list[Job], heading: str) -> str:
             continue
         lines.append(f"### {fit} fit")
         for j in group:
-            meta = " · ".join(m for m in (j.company, where(j), describe_age(j)) if m)
+            meta = " · ".join(m for m in (j.company, where(j), fmt_salary(j), describe_age(j)) if m)
             lines.append(f"- [{j.title}]({j.url}) — {meta}")
             lines.append(f"  - {j.why}")
             if j.skills:
@@ -468,11 +765,12 @@ def notify_github_issue(jobs: list[Job], baseline: bool, max_age: int | None) ->
 def tracker_payload(job: Job, key: str) -> dict:
     return {
         "key": key, "company": job.company, "title": job.title, "location": where(job),
-        "posted": (date.today() if job.age_days is None else
+        "posted": (today() if job.age_days is None else
                    date.fromordinal(today().toordinal() - job.age_days)).isoformat(),
         "url": job.url, "sector": job.sector, "fit": job.fit, "why": job.why,
         "have": ", ".join(job.skills), "add": ", ".join(job.gaps),
         "years": "" if job.years_asked is None else f"{job.years_asked}+",
+        "salary": fmt_salary(job),
     }
 
 
@@ -489,7 +787,7 @@ def notify_ntfy(jobs: list[Job], top: int) -> None:
             actions.append({"action": "http", "label": "✅ Applied: add to tracker", "url": tracker_url,
                             "method": "POST", "headers": {"Content-Type": "application/json"},
                             "body": json.dumps(tracker_payload(j, tracker_key)), "clear": True})
-        lines = [f"{j.company} · {where(j)} · {describe_age(j)}", j.why]
+        lines = [" · ".join(m for m in (j.company, where(j), fmt_salary(j), describe_age(j)) if m), j.why]
         if j.gaps:
             lines.append("Could add: " + ", ".join(j.gaps[:5]))
         http("POST", server, {"topic": topic, "title": f"{j.fit} fit: {j.title}"[:250],
@@ -502,28 +800,44 @@ def notify_ntfy(jobs: list[Job], top: int) -> None:
 
 # ------------------------------------------------------------------ Main
 
-def run(config_path: Path, seen_path: Path, dry_run: bool = False, test_push: bool = False) -> int:
+def board_due(meta: dict, name: str, hours: float, now: datetime) -> bool:
+    last = (meta.get("boards") or {}).get(name)
+    if not last:
+        return True
+    try:
+        return (now - datetime.fromisoformat(last)).total_seconds() >= hours * 3600 - 900  # 15 min slack
+    except ValueError:
+        return True
+
+
+def run(config_path: Path, seen_path: Path, dry_run: bool = False, test_push: bool = False,
+        register: SponsorRegister | None = None) -> int:
     cfg = tomllib.loads(config_path.read_text())
     f = {"max_pages": 5, **cfg["filters"]}
     profile = cfg.get("profile", {})
+    visa = cfg.get("visa", {})
     notify = {"phone_top": 5, "min_fit": "Possible", **cfg.get("notify", {})}
     min_rank = FIT_ORDER[notify["min_fit"]]
     max_age = f.get("max_age_days")
     wanted, in_location = build_filters(f)
+    register = register or SponsorRegister(visa.get("sponsor_aliases"))
 
     seen: dict = json.loads(seen_path.read_text()) if seen_path.exists() else {}
+    meta = seen.pop("_meta", {})
     baseline = not seen
     # Reposts: the same company and title under a new ID count as already reported.
     reported_sigs = {repost_signature(k.split("|", 1)[0], v.get("title", "")) for k, v in seen.items()}
-    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    now_dt = datetime.now(timezone.utc)
+    now = now_dt.isoformat(timespec="seconds")
 
     found: list[Job] = []
-    failures = []
+    failures, attempted = [], 0
     for c in cfg.get("companies", []):
         fetch = FETCHERS.get(c.get("type", ""))
         if not fetch:
             print(f"! {c.get('name')}: unknown type {c.get('type')!r}", file=sys.stderr)
             continue
+        attempted += 1
         try:
             jobs = [j for j in fetch(c, f, wanted) if in_location(j)]
             for j in jobs:
@@ -534,6 +848,30 @@ def run(config_path: Path, seen_path: Path, dry_run: bool = False, test_push: bo
             failures.append(c["name"])
             print(f"! {c['name']}: {type(e).__name__}: {e}", file=sys.stderr)
 
+    for b in cfg.get("boards", []):
+        name, fetch = b.get("name") or b.get("type", ""), BOARD_FETCHERS.get(b.get("type", ""))
+        if not fetch:
+            print(f"! board {name}: unknown type {b.get('type')!r}", file=sys.stderr)
+            continue
+        if not test_push and not board_due(meta, name, b.get("every_hours", 3), now_dt):
+            print(f"{name}: not due yet (runs every {b.get('every_hours', 3)} hours)")
+            continue
+        try:
+            jobs = fetch(b, f, wanted)
+            attempted += 1
+            print(f"{name}: {len(jobs)} matching title")
+            found.extend(jobs)
+            if not (dry_run or test_push):
+                meta.setdefault("boards", {})[name] = now
+        except SkipSource as e:
+            print(f"{name}: skipped ({e})")
+        except Exception as e:
+            attempted += 1
+            failures.append(name)
+            print(f"! {name}: {type(e).__name__}: {e}", file=sys.stderr)
+
+    # Careers sites first, so a job found on both a careers site and a board is reported with the direct link.
+    found.sort(key=lambda j: j.from_board)
     alerts: list[Job] = []
     sigs_this_run: set[str] = set()
     for j in found:
@@ -547,16 +885,21 @@ def run(config_path: Path, seen_path: Path, dry_run: bool = False, test_push: bo
             reason = "same job listed twice"
         elif max_age is not None and j.age_days is not None and j.age_days > max_age:
             reason = f"posted {j.age_days} days ago"
+        else:
+            reason = check_employer_and_pay(j, visa, register, "listing")
         if reason is None:
-            if j.detail and not j.description:  # only read descriptions for new, recent jobs
+            if j.detail and (not j.description or (j.from_board and len(j.description) < 700)):
+                # only read full ads for new, recent jobs
                 try:
                     d = j.detail()
-                    j.description = d.get("description", "")
+                    j.description = d.get("description") or j.description
                     if j.age_days is None and d.get("posted_iso"):
                         j.age_days = age_from_iso(d["posted_iso"])
+                    if d.get("salary_max") or d.get("salary_min"):
+                        j.salary_min, j.salary_max = d.get("salary_min"), d.get("salary_max")
                 except Exception as e:
                     print(f"  ! {j.company}: couldn't read description for {j.job_id}: {e}", file=sys.stderr)
-            reason = evaluate(j, profile)
+            reason = check_employer_and_pay(j, visa, register, "ad") or evaluate(j, profile)
             if reason is None and FIT_ORDER[j.fit] > min_rank:
                 reason = f"{j.fit.lower()} fit"
         sigs_this_run.add(sig)
@@ -581,10 +924,11 @@ def run(config_path: Path, seen_path: Path, dry_run: bool = False, test_push: bo
             notify_github_issue(alerts, baseline, max_age)
             if not baseline:
                 notify_ntfy(alerts, notify["phone_top"])
+        seen["_meta"] = meta
         seen_path.write_text(json.dumps(seen, indent=1, sort_keys=True) + "\n")
 
-    # Fail the run only if every site failed, so a single outage doesn't spam errors.
-    return 1 if failures and len(failures) == len(cfg.get("companies", [])) else 0
+    # Fail the run only if every source failed, so a single outage doesn't spam errors.
+    return 1 if failures and len(failures) == attempted else 0
 
 
 def main() -> None:

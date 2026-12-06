@@ -1,23 +1,34 @@
 # Job alerts
 
-Checks company careers sites every 15 minutes for new software engineer / full-stack roles in London
-that fit Arun (about 3 years' experience, C#/.NET), and pushes the best ones to his phone. Tapping
+Looks for new software engineer / full-stack roles in London that fit Arun (about 3 years' experience,
+C#/.NET, on a Skilled Worker visa), and pushes the best ones to his phone. Tapping
 **✅ Applied: add to tracker** on a notification adds the job to his Google Sheet tracker.
 
-Watching: **JPMorgan Chase, BNY, LSEG, Lloyds Banking Group, Barclays, Just Eat Takeaway.**
+Two kinds of source:
+- **Company careers sites** (JPMorgan Chase, BNY, LSEG, Lloyds Banking Group, Barclays, Just Eat Takeaway), read directly.
+- **Job boards** (Adzuna and Reed), which cover every employer around London. Each needs a free API key.
+
+**Schedule (UK time in winter):** every 30 minutes on weekdays 07:00–19:00, when most jobs are posted, and every 3 hours
+the rest of the time. The job boards are checked every 3 hours to stay within their free limits.
 
 ## What happens each run
 
 1. Every company's careers site is searched (.NET, C#, Software Engineer, Software Developer, Full Stack).
 2. Jobs are kept only if they're in London, posted in the last 3 days, not too junior or too senior
-   (no lead, senior lead, quant or SVP roles), and not asking for more than 4 years.
-3. Each new job's description is read and scored against Arun's skills:
+   (no lead, senior lead, quant or SVP roles), not contract roles, and not asking for more than 4 years.
+3. **Visa checks:**
+   - Ads that say there's no sponsorship ("unable to offer sponsorship", "without the need for sponsorship",
+     SC clearance and so on) are skipped.
+   - Ads whose stated pay tops out below **£50,000** (`min_salary`) are skipped. Ads with no pay listed are kept.
+   - Job-board ads must be from an employer on the **Home Office register of licensed Skilled Worker sponsors**
+     (downloaded from gov.uk when needed). Recruitment-agency ads are skipped, because the real employer is hidden.
+4. Each new job's description is read and scored against Arun's skills:
    - **Strong:** asks for C#/.NET, matches 4+ of his skills, and isn't a step up in level
    - **Possible:** asks for C#/.NET but is senior-titled or a thinner match, or matches 4+ skills without C#/.NET
    - Stretch and Weak fits aren't reported (change `min_fit` in `config.toml`).
-4. A job is only ever reported once, and a **repost** (same company and title under a new job ID) counts as already reported.
-5. New matches go into a GitHub issue (all of them), and the **top 5** go to the phone via ntfy, each with:
-   fit, why, location, posting date, what to add to the CV, and two buttons: **Open job** and **✅ Applied: add to tracker**.
+5. A job is only ever reported once. A **repost** (same company and title under a new job ID, or the same job on a board) counts as already reported.
+6. New matches go into a GitHub issue (all of them), and the **top 5** go to the phone via ntfy, each with:
+   fit, why, pay, sponsorship, location, posting date, what to add to the CV, and two buttons: **Open job** and **✅ Applied: add to tracker**.
 
 ## Setup
 
@@ -40,6 +51,13 @@ Repo → Settings → Secrets and variables → Actions → New repository secre
 | `TRACKER_URL` | the web app URL from step 2 |
 | `TRACKER_KEY` | the same password as the Apps Script property |
 
+Optional, for the job boards (both free; skip either and that board is just left out):
+
+| Name | Where to get it |
+|---|---|
+| `ADZUNA_APP_ID` and `ADZUNA_APP_KEY` | sign up at developer.adzuna.com → the dashboard shows both |
+| `REED_API_KEY` | sign up at reed.co.uk/developers/jobseeker → the key is emailed / shown |
+
 Also: Settings → Actions → General → Workflow permissions → **Read and write permissions**.
 
 ### 4. Try it
@@ -55,5 +73,9 @@ All in `config.toml`: search terms, title filters, locations, `max_age_days`, ho
 - Scheduled runs can start a few minutes late, and GitHub pauses schedules on repositories with no activity for 60 days.
 - A broken or changed site is skipped for that run; the others still run.
 - The ntfy topic works like a password: anyone who knows it can read the alerts and their buttons. Keep it hard to guess.
+- Job-board ads are often only a snippet, so those fits are judged mostly on the title; Reed ads are read in full.
+- Employer names on job boards don't always match the sponsor register exactly. A company with a different
+  registered name can be missed: add it under `[visa.sponsor_aliases]`.
+- Most banks don't list pay, so the £50k check can't rule those out; check the offer.
 - Repost matching is by company and title, so a genuinely new role with exactly the same title as one already reported is skipped too.
 - Test locally without sending anything: `python monitor.py --dry-run`. Tests: `python -m unittest discover -s tests`.
