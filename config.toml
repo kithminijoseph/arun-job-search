@@ -225,407 +225,251 @@ job_url_base = "https://wd3.myworkdaysite.com/recruiting/takeaway/JET-ECS-R"
 # ---------------------------------------------------------------------------
 
 [[companies]]
-name = "HSBC"
-sector = "Banking"
-type = "workday"
-tenants = ["hsbc"]
-
-[[companies]]
-name = "NatWest Group"
-sector = "Banking"
-type = "workday"
-tenants = ["natwestgroup", "rbs", "natwest"]
-
-[[companies]]
-name = "Santander UK"
-sector = "Banking"
-type = "workday"
-tenants = ["santanderuk", "santander"]
-
-[[companies]]
-name = "Standard Chartered"
-sector = "Banking"
-type = "workday"
-tenants = ["scb", "standardchartered"]
-
-[[companies]]
 name = "Morgan Stanley"
 sector = "Banking"
 type = "workday"
-tenants = ["ms", "morganstanley"]
-
-[[companies]]
-name = "Citi"
-sector = "Banking"
-type = "workday"
-tenants = ["citi"]
+host = "ms.wd5.myworkdayjobs.com"
+tenant = "ms"
+site = "External"
 
 [[companies]]
 name = "Deutsche Bank"
 sector = "Banking"
 type = "workday"
-tenants = ["db", "deutschebank"]
-
-[[companies]]
-name = "UBS"
-sector = "Banking"
-type = "workday"
-tenants = ["ubs"]
-
-[[companies]]
-name = "Nomura"
-sector = "Banking"
-type = "workday"
-tenants = ["nomura"]
-
-[[companies]]
-name = "Bank of America"
-sector = "Banking"
-type = "workday"
-tenants = ["ghr", "bankofamerica"]
-
-[[companies]]
-name = "Jefferies"
-sector = "Banking"
-type = "workday"
-tenants = ["jefferies"]
-
-[[companies]]
-name = "Macquarie"
-sector = "Banking"
-type = "workday"
-tenants = ["mq", "macquarie"]
-
-[[companies]]
-name = "Bank of England"
-sector = "Banking"
-type = "workday"
-tenants = ["bankofengland", "boe"]
+host = "db.wd3.myworkdayjobs.com"
+tenant = "db"
+site = "DBWebsite"
 
 [[companies]]
 name = "Nationwide"
 sector = "Banking"
 type = "workday"
-tenants = ["nationwide", "nbs"]
-
-[[companies]]
-name = "Capital One UK"
-sector = "Banking"
-type = "workday"
-tenants = ["capitalone"]
+host = "nationwide.wd1.myworkdayjobs.com"
+tenant = "nationwide"
+site = "Nationwide_Career"
 
 [[companies]]
 name = "BlackRock"
 sector = "Asset management"
 type = "workday"
-tenants = ["blackrock"]
+host = "blackrock.wd1.myworkdayjobs.com"
+tenant = "blackrock"
+site = "BlackRock_Professional"
 
 [[companies]]
 name = "State Street"
 sector = "Asset management"
 type = "workday"
-tenants = ["statestreet"]
+host = "statestreet.wd1.myworkdayjobs.com"
+tenant = "statestreet"
+site = "Global"
 
 [[companies]]
 name = "Northern Trust"
 sector = "Asset management"
 type = "workday"
-tenants = ["ntrs"]
-
-[[companies]]
-name = "Fidelity International"
-sector = "Asset management"
-type = "workday"
-tenants = ["fil", "fidelityinternational"]
+host = "ntrs.wd1.myworkdayjobs.com"
+tenant = "ntrs"
+site = "northerntrust"
 
 [[companies]]
 name = "Schroders"
 sector = "Asset management"
-type = "workday"
-tenants = ["schroders"]
+type = "oracle"
+host = "ekbq.fa.em2.oraclecloud.com"
+site_number = "CX_2"
 
 [[companies]]
 name = "Man Group"
 sector = "Asset management"
 type = "workday"
-tenants = ["man", "mangroup"]
+host = "mangroupplc.wd3.myworkdayjobs.com"
+tenant = "mangroupplc"
+site = "Man_Group_Careers"
 
 [[companies]]
 name = "M&G"
 sector = "Asset management"
 type = "workday"
-tenants = ["mandg", "mandgplc"]
-
-[[companies]]
-name = "abrdn"
-sector = "Asset management"
-type = "workday"
-tenants = ["abrdn"]
+host = "mgpru.wd3.myworkdayjobs.com"
+tenant = "mgpru"
+site = "mandgprudential"
 
 [[companies]]
 name = "Aviva"
 sector = "Insurance"
 type = "workday"
-tenants = ["aviva"]
+host = "aviva.wd1.myworkdayjobs.com"
+tenant = "aviva"
+site = "External"
 
 [[companies]]
 name = "Legal & General"
 sector = "Insurance"
-type = "workday"
-tenants = ["landg", "legalandgeneral"]
-
-[[companies]]
-name = "WTW"
-sector = "Insurance"
-type = "workday"
-tenants = ["wtw", "willistowerswatson"]
-
-[[companies]]
-name = "Marsh McLennan"
-sector = "Insurance"
-type = "workday"
-tenants = ["mmc", "marshmclennan"]
-
-[[companies]]
-name = "Aon"
-sector = "Insurance"
-type = "workday"
-tenants = ["aon"]
+type = "smartrecruiters"
+board = "LegalAndGeneral"
 
 [[companies]]
 name = "Bupa"
 sector = "Insurance"
 type = "workday"
-tenants = ["bupa"]
+host = "bupa.wd3.myworkdayjobs.com"
+tenant = "bupa"
+site = "EXT_CAREER"
 
 [[companies]]
 name = "Mastercard"
 sector = "Payments"
 type = "workday"
-tenants = ["mastercard"]
+host = "mastercard.wd1.myworkdayjobs.com"
+tenant = "mastercard"
+site = "CorporateCareers"
 
 [[companies]]
 name = "PayPal"
 sector = "Payments"
 type = "workday"
-tenants = ["paypal"]
+host = "paypal.wd1.myworkdayjobs.com"
+tenant = "paypal"
+site = "jobs"
 
 [[companies]]
 name = "S&P Global"
 sector = "Financial data"
 type = "workday"
-tenants = ["spgi"]
-
-[[companies]]
-name = "Moody's"
-sector = "Financial data"
-type = "workday"
-tenants = ["moodys"]
-
-[[companies]]
-name = "Equifax"
-sector = "Financial data"
-type = "workday"
-tenants = ["equifax"]
+host = "spgi.wd5.myworkdayjobs.com"
+tenant = "spgi"
+site = "SPGI_Careers"
 
 [[companies]]
 name = "Thomson Reuters"
 sector = "Financial data"
 type = "workday"
-tenants = ["thomsonreuters"]
-
-[[companies]]
-name = "ICE"
-sector = "Financial data"
-type = "workday"
-tenants = ["ice", "intercontinentalexchange"]
-
-[[companies]]
-name = "Euroclear"
-sector = "Financial data"
-type = "workday"
-tenants = ["euroclear"]
-
-[[companies]]
-name = "RELX"
-sector = "Tech"
-type = "workday"
-tenants = ["relx"]
-
-[[companies]]
-name = "Pearson"
-sector = "Tech"
-type = "workday"
-tenants = ["pearson"]
+host = "thomsonreuters.wd5.myworkdayjobs.com"
+tenant = "thomsonreuters"
+site = "External_Career_Site"
 
 [[companies]]
 name = "Salesforce"
 sector = "Tech"
 type = "workday"
-tenants = ["salesforce"]
+host = "salesforce.wd12.myworkdayjobs.com"
+tenant = "salesforce"
+site = "External_Career_Site"
 
 [[companies]]
 name = "Adobe"
 sector = "Tech"
 type = "workday"
-tenants = ["adobe"]
+host = "adobe.wd5.myworkdayjobs.com"
+tenant = "adobe"
+site = "external_experienced"
 
 [[companies]]
 name = "NVIDIA"
 sector = "Tech"
 type = "workday"
-tenants = ["nvidia"]
+host = "nvidia.wd5.myworkdayjobs.com"
+tenant = "nvidia"
+site = "NVIDIAExternalCareerSite"
 
 [[companies]]
 name = "Workday"
 sector = "Tech"
 type = "workday"
-tenants = ["workday"]
-
-[[companies]]
-name = "Expedia"
-sector = "Tech"
-type = "workday"
-tenants = ["expedia"]
+host = "workday.wd5.myworkdayjobs.com"
+tenant = "workday"
+site = "Workday"
 
 [[companies]]
 name = "Sky"
 sector = "Tech"
 type = "workday"
-tenants = ["sky", "comcast"]
-
-[[companies]]
-name = "Arm"
-sector = "Tech"
-type = "workday"
-tenants = ["arm"]
+host = "comcast.wd115.myworkdayjobs.com"
+tenant = "comcast"
+site = "Comcast_Careers"
 
 [[companies]]
 name = "Autodesk"
 sector = "Tech"
 type = "workday"
-tenants = ["autodesk"]
-
-[[companies]]
-name = "Dell"
-sector = "Tech"
-type = "workday"
-tenants = ["dell"]
+host = "autodesk.wd1.myworkdayjobs.com"
+tenant = "autodesk"
+site = "Ext"
 
 [[companies]]
 name = "HP"
 sector = "Tech"
 type = "workday"
-tenants = ["hp"]
-
-[[companies]]
-name = "Disney"
-sector = "Media"
-type = "workday"
-tenants = ["disney"]
+host = "hp.wd5.myworkdayjobs.com"
+tenant = "hp"
+site = "ExternalCareerSite"
 
 [[companies]]
 name = "Warner Bros. Discovery"
 sector = "Media"
 type = "workday"
-tenants = ["warnerbros"]
-
-[[companies]]
-name = "Sony Interactive"
-sector = "Media"
-type = "workday"
-tenants = ["sonyglobal", "sie"]
+host = "warnerbros.wd5.myworkdayjobs.com"
+tenant = "warnerbros"
+site = "global"
 
 [[companies]]
 name = "Sage"
 sector = "Tech"
-type = "workday"
-tenants = ["sage"]
-
-[[companies]]
-name = "Ocado"
-sector = "Retail tech"
-type = "workday"
-tenants = ["ocado", "ocadogroup"]
-
-[[companies]]
-name = "Sainsbury's"
-sector = "Retail tech"
-type = "workday"
-tenants = ["sainsburys"]
-
-[[companies]]
-name = "Tesco"
-sector = "Retail tech"
-type = "workday"
-tenants = ["tesco"]
+type = "greenhouse"
+board = "sage49"
 
 [[companies]]
 name = "ASOS"
 sector = "Retail tech"
-type = "workday"
-tenants = ["asos"]
-
-[[companies]]
-name = "Marks & Spencer"
-sector = "Retail tech"
-type = "workday"
-tenants = ["mands", "marksandspencer"]
-
-[[companies]]
-name = "Kingfisher"
-sector = "Retail tech"
-type = "workday"
-tenants = ["kingfisher"]
-
-[[companies]]
-name = "Burberry"
-sector = "Retail tech"
-type = "workday"
-tenants = ["burberry"]
+type = "smartrecruiters"
+board = "ASOS"
 
 [[companies]]
 name = "GSK"
 sector = "Healthcare"
 type = "workday"
-tenants = ["gsk"]
+host = "gsk.wd5.myworkdayjobs.com"
+tenant = "gsk"
+site = "GSKCareers"
 
 [[companies]]
 name = "AstraZeneca"
 sector = "Healthcare"
 type = "workday"
-tenants = ["astrazeneca"]
+host = "astrazeneca.wd3.myworkdayjobs.com"
+tenant = "astrazeneca"
+site = "Careers"
 
 [[companies]]
 name = "Accenture"
 sector = "Consulting"
 type = "workday"
-tenants = ["accenture"]
-pod = "wd103"
+host = "accenture.wd103.myworkdayjobs.com"
+tenant = "accenture"
+site = "AccentureCareers"
 
 [[companies]]
 name = "PwC"
 sector = "Consulting"
 type = "workday"
-tenants = ["pwc"]
+host = "pwc.wd3.myworkdayjobs.com"
+tenant = "pwc"
+site = "US_Experienced_Careers"
 
 [[companies]]
 name = "KPMG"
 sector = "Consulting"
-type = "workday"
-tenants = ["kpmg", "kpmguk"]
-
-[[companies]]
-name = "Cognizant"
-sector = "Consulting"
-type = "workday"
-tenants = ["cognizant"]
+type = "lever"
+board = "kpmgnz"
 
 [[companies]]
 name = "NTT DATA"
 sector = "Consulting"
 type = "workday"
-tenants = ["nttdata"]
+host = "nttlimited.wd3.myworkdayjobs.com"
+tenant = "nttlimited"
+site = "NTT_Careers"
 
 [[companies]]
 name = "Amazon"
@@ -635,26 +479,28 @@ type = "amazon"
 [[companies]]
 name = "Visa"
 sector = "Payments"
-type = "smartrecruiters"
-board = "Visa"
+type = "workday"
+host = "visa.wd5.myworkdayjobs.com"
+tenant = "visa"
+site = "Visa"
 
 [[companies]]
 name = "Experian"
 sector = "Financial data"
 type = "smartrecruiters"
-board = "Experian"
+board = "experian"
 
 [[companies]]
 name = "Monzo"
 sector = "Fintech"
-type = "auto"
-slugs = ["monzo"]
+type = "greenhouse"
+board = "monzo"
 
 [[companies]]
 name = "Wise"
 sector = "Fintech"
-type = "auto"
-slugs = ["transferwise", "wise"]
+type = "greenhouse"
+board = "wise"
 
 [[companies]]
 name = "Starling Bank"
@@ -665,38 +511,38 @@ slugs = ["starlingbank", "starling"]
 [[companies]]
 name = "GoCardless"
 sector = "Fintech"
-type = "auto"
-slugs = ["gocardless"]
+type = "greenhouse"
+board = "gocardless"
 
 [[companies]]
 name = "Checkout.com"
 sector = "Fintech"
-type = "auto"
-slugs = ["checkoutcom", "checkout"]
+type = "ashby"
+board = "checkout.com"
 
 [[companies]]
 name = "Stripe"
 sector = "Fintech"
-type = "auto"
-slugs = ["stripe"]
+type = "greenhouse"
+board = "stripe"
 
 [[companies]]
 name = "Thought Machine"
 sector = "Fintech"
-type = "auto"
-slugs = ["thoughtmachine"]
+type = "ashby"
+board = "thought-machine"
 
 [[companies]]
 name = "Zopa"
 sector = "Fintech"
-type = "auto"
-slugs = ["zopa"]
+type = "lever"
+board = "zopa"
 
 [[companies]]
 name = "OakNorth"
 sector = "Fintech"
-type = "auto"
-slugs = ["oaknorth"]
+type = "ashby"
+board = "oaknorth"
 
 [[companies]]
 name = "ClearScore"
@@ -707,14 +553,14 @@ slugs = ["clearscore"]
 [[companies]]
 name = "Marshmallow"
 sector = "Fintech"
-type = "auto"
-slugs = ["marshmallow"]
+type = "ashby"
+board = "marshmallow"
 
 [[companies]]
 name = "Cleo"
 sector = "Fintech"
-type = "auto"
-slugs = ["cleo", "meetcleo"]
+type = "greenhouse"
+board = "cleoindia"
 
 [[companies]]
 name = "Moneybox"
@@ -725,26 +571,26 @@ slugs = ["moneybox"]
 [[companies]]
 name = "Tide"
 sector = "Fintech"
-type = "auto"
-slugs = ["tide"]
+type = "greenhouse"
+board = "tide"
 
 [[companies]]
 name = "Lendable"
 sector = "Fintech"
-type = "auto"
-slugs = ["lendable"]
+type = "ashby"
+board = "lendable"
 
 [[companies]]
 name = "Ebury"
 sector = "Fintech"
-type = "auto"
-slugs = ["ebury"]
+type = "greenhouse"
+board = "ebury"
 
 [[companies]]
 name = "Funding Circle"
 sector = "Fintech"
-type = "auto"
-slugs = ["fundingcircle"]
+type = "ashby"
+board = "fundingcircle"
 
 [[companies]]
 name = "Curve"
@@ -755,104 +601,104 @@ slugs = ["curve"]
 [[companies]]
 name = "Freetrade"
 sector = "Fintech"
-type = "auto"
-slugs = ["freetrade"]
+type = "ashby"
+board = "freetrade"
 
 [[companies]]
 name = "Primer"
 sector = "Fintech"
-type = "auto"
-slugs = ["primer"]
+type = "ashby"
+board = "primer"
 
 [[companies]]
 name = "TrueLayer"
 sector = "Fintech"
-type = "auto"
-slugs = ["truelayer"]
+type = "greenhouse"
+board = "truelayer"
 
 [[companies]]
 name = "ClearBank"
 sector = "Fintech"
-type = "auto"
-slugs = ["clearbank"]
+type = "ashby"
+board = "clearbank"
 
 [[companies]]
 name = "Paddle"
 sector = "Fintech"
-type = "auto"
-slugs = ["paddle"]
+type = "ashby"
+board = "paddle"
 
 [[companies]]
 name = "Marshall Wace"
 sector = "Asset management"
-type = "auto"
-slugs = ["marshallwace"]
+type = "greenhouse"
+board = "mw-tech-grad"
 
 [[companies]]
 name = "Deliveroo"
 sector = "Tech"
-type = "auto"
-slugs = ["deliveroo"]
+type = "greenhouse"
+board = "deliveroo"
 
 [[companies]]
 name = "Skyscanner"
 sector = "Tech"
-type = "auto"
-slugs = ["skyscanner"]
+type = "ashby"
+board = "eb485598-6bf3-40a5-8560-d70150131305"
 
 [[companies]]
 name = "Trainline"
 sector = "Tech"
-type = "auto"
-slugs = ["trainline"]
+type = "ashby"
+board = "trainline"
 
 [[companies]]
 name = "Cloudflare"
 sector = "Tech"
-type = "auto"
-slugs = ["cloudflare"]
+type = "greenhouse"
+board = "cloudflare"
 
 [[companies]]
 name = "Datadog"
 sector = "Tech"
-type = "auto"
-slugs = ["datadog"]
+type = "greenhouse"
+board = "datadog"
 
 [[companies]]
 name = "MongoDB"
 sector = "Tech"
-type = "auto"
-slugs = ["mongodb"]
+type = "greenhouse"
+board = "mongodb"
 
 [[companies]]
 name = "Elastic"
 sector = "Tech"
-type = "auto"
-slugs = ["elastic"]
+type = "greenhouse"
+board = "elastic"
 
 [[companies]]
 name = "Twilio"
 sector = "Tech"
-type = "auto"
-slugs = ["twilio"]
+type = "greenhouse"
+board = "twilio"
 
 [[companies]]
 name = "Airbnb"
 sector = "Tech"
-type = "auto"
-slugs = ["airbnb"]
+type = "greenhouse"
+board = "airbnb"
 
 [[companies]]
 name = "Spotify"
 sector = "Tech"
-type = "auto"
-slugs = ["spotify"]
+type = "lever"
+board = "spotify"
 
 [[companies]]
 name = "Palantir"
 sector = "Tech"
-type = "auto"
-slugs = ["palantir"]
+type = "lever"
+board = "palantir"
 
 [[companies]]
 name = "Octopus Energy"
@@ -863,20 +709,20 @@ slugs = ["octopusenergy", "octopus"]
 [[companies]]
 name = "Kraken Technologies"
 sector = "Energy tech"
-type = "auto"
-slugs = ["kraken", "krakentechnologies"]
+type = "ashby"
+board = "krakentech"
 
 [[companies]]
 name = "Synthesia"
 sector = "Tech"
-type = "auto"
-slugs = ["synthesia"]
+type = "ashby"
+board = "synthesia"
 
 [[companies]]
 name = "Multiverse"
 sector = "Tech"
-type = "auto"
-slugs = ["multiverse"]
+type = "ashby"
+board = "multiverse"
 
 [[companies]]
 name = "Google DeepMind"
@@ -887,14 +733,14 @@ slugs = ["deepmind"]
 [[companies]]
 name = "Wayve"
 sector = "Tech"
-type = "auto"
-slugs = ["wayve"]
+type = "ashby"
+board = "wayve"
 
 [[companies]]
 name = "Snyk"
 sector = "Tech"
-type = "auto"
-slugs = ["snyk"]
+type = "ashby"
+board = "Snyk"
 
 [[companies]]
 name = "Onfido"
@@ -917,8 +763,8 @@ slugs = ["cera"]
 [[companies]]
 name = "Thoughtworks"
 sector = "Consulting"
-type = "auto"
-slugs = ["thoughtworks"]
+type = "greenhouse"
+board = "thoughtworks"
 
 [[companies]]
 name = "Softwire"
@@ -955,6 +801,12 @@ max_pages = 1             # 100 jobs per search term
 direct_employers_only = true
 every_hours = 3
 
+# Not covered (they use their own careers sites, which have no public feed):
+# HSBC, NatWest Group, Santander UK, Standard Chartered, Citi, UBS, Nomura, Bank of America, Jefferies, Macquarie, Bank of England, Capital One UK, Fidelity International, abrdn, WTW, Marsh McLennan, Aon, Moody's, Equifax, ICE, Euroclear, RELX, Pearson, Expedia, Arm, Dell, Disney, Sony Interactive, Ocado, Sainsbury's, Tesco, Marks & Spencer, Kingfisher, Burberry, Cognizant
+#
+# Verified careers-feed addresses come from career-ops' employer registry
+# (github.com/career-ops-hq/career-ops, employers/boards), licensed CC BY 4.0.
+#
 # --- How to add more ---------------------------------------------------------
 # Workday: open the company's job search page. If the address looks like
 #   https://ACME.wd5.myworkdayjobs.com/en-US/Acme_Careers
