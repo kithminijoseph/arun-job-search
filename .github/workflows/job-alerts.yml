@@ -4,7 +4,12 @@ on:
   schedule:
     # Every 15 minutes. GitHub may start scheduled runs a few minutes late.
     - cron: "*/15 * * * *"
-  workflow_dispatch: {}   # adds a "Run workflow" button for a manual check
+  workflow_dispatch:      # adds a "Run workflow" button for a manual check
+    inputs:
+      test_push:
+        description: "Test: push the current best matches to the phone (saves nothing)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write   # save seen.json back to the repo
@@ -28,13 +33,18 @@ jobs:
       - name: Check careers sites
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}   # optional: phone push via the ntfy app
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}      # phone push via the ntfy app
+          TRACKER_URL: ${{ secrets.TRACKER_URL }}    # Apps Script web app on the tracker sheet
+          TRACKER_KEY: ${{ secrets.TRACKER_KEY }}    # shared key the Apps Script checks
+          TEST_PUSH: ${{ inputs.test_push }}
         run: python monitor.py
 
       - name: Save seen jobs
+        if: ${{ inputs.test_push != true }}
         run: |
           git config user.name "job-alerts-bot"
           git config user.email "job-alerts-bot@users.noreply.github.com"
           git add seen.json
           git diff --cached --quiet || git commit -m "Update seen jobs"
+          git pull --rebase --quiet
           git push
