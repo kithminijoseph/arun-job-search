@@ -26,6 +26,7 @@ const COLUMNS = {             // tracker header  ->  field sent by the job monit
   'already on cv': 'have',
   'could add to cv': 'add',
   'years asked': 'years',
+  'salary': 'salary',
   'job link': 'url',
 };
 
