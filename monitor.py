@@ -20,6 +20,7 @@ import os
 import re
 import sys
 import time
+import threading
 import tomllib
 import urllib.error
 import urllib.parse
@@ -65,8 +66,41 @@ class Job:
 
 # --------------------------------------------------------------------------- HTTP
 
+# Workday rate-limits by IP across all its customers, so Workday requests go one at a time with a
+# short gap, and "429 Too Many Requests" means wait and try again.
+_WORKDAY_LOCK = threading.Lock()
+_workday_last = [0.0]
+WORKDAY_GAP = 0.6
+
+
+def _is_workday(url: str) -> bool:
+    return "myworkdayjobs.com" in url or "myworkdaysite.com" in url
+
+
+def _workday_wait() -> None:
+    with _WORKDAY_LOCK:
+        delay = _workday_last[0] + WORKDAY_GAP - time.time()
+        if delay > 0:
+            time.sleep(delay)
+        _workday_last[0] = time.time()
+
+
 def http(method: str, url: str, body: dict | None = None, headers: dict | None = None):
-    """Return parsed JSON (or text if not JSON). Retries once on network errors."""
+    """Return parsed JSON (or text if not JSON). Retries on network errors and rate limits."""
+    if _is_workday(url):
+        for wait in (0, 10, 30, 60):
+            time.sleep(wait)
+            try:
+                _workday_wait()
+                return _http(method, url, body, headers)
+            except urllib.error.HTTPError as e:
+                if e.code != 429:
+                    raise
+        raise RuntimeError("Workday kept answering 429 Too Many Requests")
+    return _http(method, url, body, headers)
+
+
+def _http(method: str, url: str, body: dict | None = None, headers: dict | None = None):
     data = json.dumps(body).encode() if body is not None else None
     hdrs = {"User-Agent": USER_AGENT, "Accept": "application/json"}
     if body is not None:
@@ -94,6 +128,8 @@ def http(method: str, url: str, body: dict | None = None, headers: dict | None =
 
 def final_url(url: str) -> str:
     """Follow redirects and return where a page ends up (used to find a Workday site's name)."""
+    if _is_workday(url):
+        _workday_wait()
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html"})
     with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
         return resp.geturl()
@@ -182,12 +218,14 @@ def workday_discover(c: dict) -> tuple[str, str]:
         raise RuntimeError("no Workday site found (last tried under 24 hours ago)")
     tenants = c.get("tenants") or [c["tenant"]]
     pods = [c["pod"]] if c.get("pod") else WORKDAY_PODS
+    errors: list[str] = []
     for tenant in tenants:
         for pod in pods:
             host = c.get("host") or f"{tenant}.{pod}.myworkdayjobs.com"
             try:
                 url = final_url(f"https://{host}/")
-            except Exception:
+            except Exception as e:
+                errors.append(f"{host}: {type(e).__name__} {getattr(e, 'code', '') or str(e)[:40]}")
                 continue
             m = re.search(r"//([^/]+\.myworkdayjobs\.com)/(?:[a-z]{2}-[A-Z]{2}/)?([A-Za-z0-9_\-]+)", url)
             if m and m.group(2).lower() not in ("wday", "login", "community"):
@@ -195,14 +233,16 @@ def workday_discover(c: dict) -> tuple[str, str]:
                 try:   # make sure the jobs feed really answers before trusting it
                     http("POST", f"https://{found_host}/wday/cxs/{tenant}/{site}/jobs",
                          {"appliedFacets": {}, "limit": 1, "offset": 0, "searchText": ""})
-                except Exception:
+                except Exception as e:
+                    errors.append(f"{found_host}/{site}: feed {type(e).__name__} {getattr(e, 'code', '')}")
                     continue
                 DISCOVERED[c["name"]] = {"type": "workday", "host": found_host, "site": site, "tenant": tenant}
                 return found_host, site
+            errors.append(f"{host}: went to {url[:80]}")
             if c.get("host"):
                 break
     mark_discovery_failed(c["name"])
-    raise RuntimeError(f"couldn't find a Workday careers site for {tenants}; set host, tenant and site")
+    raise RuntimeError(f"couldn't find a Workday careers site for {tenants}: " + "; ".join(errors[:3]))
 
 
 def fetch_workday(c: dict, f: dict, wanted) -> list[Job]:

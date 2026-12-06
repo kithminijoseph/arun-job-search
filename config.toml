@@ -13,7 +13,7 @@
 [filters]
 # Search terms sent to each careers site (their search is fuzzy, so the title
 # filters below do the real filtering).
-search_terms = ["Software Engineer", "Developer", ".NET"]
+search_terms = ["Software Engineer", "Developer"]
 # Search terms for the job boards (each term costs one API call per board per run).
 board_search_terms = [".NET developer", "C# developer", "C# software engineer", "full stack developer"]
 
@@ -59,7 +59,7 @@ max_age_days = 3
 
 # Pages of results to read per search term (Workday: 20 jobs/page, Oracle: 25).
 # Oracle sites read newest-first and stop by themselves once jobs are older than max_age_days.
-max_pages = 3
+max_pages = 2
 
 [notify]
 # How many of the best-fitting new jobs to push to the phone each run (all of them go in the GitHub issue).
