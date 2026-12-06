@@ -2,8 +2,8 @@ name: Job alerts
 
 on:
   schedule:
-    # Every 30 minutes. GitHub may start scheduled runs a few minutes late.
-    - cron: "*/30 * * * *"
+    # Every 15 minutes. GitHub may start scheduled runs a few minutes late.
+    - cron: "*/15 * * * *"
   workflow_dispatch: {}   # adds a "Run workflow" button for a manual check
 
 permissions:
