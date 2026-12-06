@@ -1,54 +1,137 @@
 # Job alerts for Arun — edit this file to change what gets watched.
-# Every run checks each company below and alerts on jobs that:
-#   1. match at least one title_include pattern,
-#   2. match no title_exclude pattern, and
-#   3. are in one of the locations listed.
+# Every run checks each company below. A job is reported once, and only if it:
+#   1. has a title matching title_include and nothing in title_exclude,
+#   2. is in one of the locations listed,
+#   3. was posted in the last max_age_days days,
+#   4. fits Arun's profile (see [profile]), and
+#   5. hasn't been reported before, including as a repost under a new ID.
 # Patterns are case-insensitive regular expressions.
 
 [filters]
-# Search terms sent to each careers site (Workday / Oracle search is fuzzy, so
-# the title filters below do the real filtering).
+# Search terms sent to each careers site (their search is fuzzy, so the title
+# filters below do the real filtering).
 search_terms = [".NET", "C#", "Software Engineer", "Software Developer", "Full Stack"]
 
 title_include = [
   '\.net', 'dotnet', 'c#', 'csharp',
   'software (engineer|developer)', 'full[- ]?stack', 'back[- ]?end',
-  'application developer', 'platform engineer',
+  'application developer',
 ]
 
 title_exclude = [
-  'intern\b', 'internship', 'graduate', 'apprentice', 'placement', 'summer analyst',
-  'director', 'head of', 'manager', 'principal', 'staff engineer',
+  # Too junior
+  'intern\b', 'internship', 'graduate', 'apprentice', 'placement', 'summer analyst', 'trainee',
+  'junior', 'entry[- ]level', 'associate software (engineer|developer)', 'software (engineer|developer) i\b',
+  # Too senior for ~3 years' experience, or management track
+  '\blead\b', 'senior lead', 'sr\.? lead', 'senior vice president', '\bsvp\b', 'executive director',
+  'director', 'head of', 'manager', 'principal', 'staff engineer', 'distinguished', 'architect', 'fellow',
+  # Different specialisms
+  'quant', '\bkdb', 'c\+\+', 'embedded', 'firmware', 'android', '\bios\b', 'data scientist',
   # Java-only roles are skipped, but "Java/.NET" roles are kept.
-  '\bjava\b(?!.*\.net)', 'android', '\bios\b', 'embedded', 'firmware',
+  '\bjava\b(?!.*\.net)',
 ]
 
 # A job passes if any of its locations contains one of these (case-insensitive).
 # "Fleet Place" is JET's London office; Workday often shows office names, not cities.
 locations = ["London", "Canary Wharf", "Fleet Place", "Churchill Place", "Remote - UK", "UK Remote"]
 
+# Only report jobs posted in the last N days (jobs with no posting date still get through).
+max_age_days = 3
+
 # Pages of results to read per search term (Workday: 20 jobs/page, Oracle: 25).
+# Oracle sites read newest-first and stop by themselves once jobs are older than max_age_days.
 max_pages = 5
+
+[notify]
+# How many of the best-fitting new jobs to push to the phone each run (all of them go in the GitHub issue).
+phone_top = 5
+# Lowest fit that gets reported at all: "Strong", "Possible" or "Stretch".
+min_fit = "Possible"
+
+# ---------------------------------------------------------------------------
+# Arun's profile: each new job's description is checked against these.
+# ---------------------------------------------------------------------------
+[profile]
+years_experience = 3
+# Skip jobs whose minimum experience bar is above this.
+max_years_asked = 4
+# Titles that are a step up at 3 years: reported, but marked as a stretch.
+stretch_titles = ['senior', '\bsr\b', 'vice president', '\bvp\b']
+# The job must mention at least one of these to count as Strong.
+core_skills = ["C#", ".NET"]
+
+[profile.skills]   # what Arun has: label = pattern searched for in the job title + description
+"C#" = 'c#|csharp'
+".NET" = '\.net\b|dotnet|asp\.net'
+"SQL Server" = 'sql server|t-sql|mssql'
+"SQL" = '\bsql\b'
+"Azure" = '\bazure\b'
+"AWS" = '\baws\b|amazon web services'
+"React" = '\breact\b'
+"Next.js" = 'next\.?js'
+"TypeScript" = 'typescript'
+"JavaScript" = 'javascript'
+"Python" = '\bpython\b'
+"REST APIs" = '\brest(ful)?\b'
+"Microservices" = 'micro-?services'
+"Event-driven" = 'event[- ]driven|service bus'
+"Redis" = '\bredis\b'
+"Databricks" = 'databricks'
+"Entity Framework" = 'entity framework|\bef core\b'
+"Docker" = '\bdocker\b|container'
+"CI/CD" = 'ci/cd|azure devops|jenkins|github actions|continuous (integration|delivery)'
+"Unit testing" = 'xunit|nunit|mstest|unit test'
+"Power BI" = 'power ?bi'
+"OAuth" = 'oauth|openid|entra'
+
+[profile.gaps]   # in-demand skills Arun doesn't list yet: shown as "Could add to CV" when a job asks for them
+"Kafka" = 'kafka'
+"Kubernetes" = 'kubernetes|\bk8s\b|\baks\b|\beks\b'
+"Terraform" = 'terraform|infrastructure as code|\biac\b'
+"NoSQL (say Redis/DynamoDB)" = 'nosql|mongodb|cosmos ?db|dynamo'
+"Distributed systems" = 'distributed (systems|computing)'
+"System design" = 'system design|software design|architecture'
+"Resiliency" = 'resilien|fault[- ]toleran|high availability'
+"Observability (App Insights)" = 'observability|monitoring|grafana|prometheus|datadog|splunk|on-call|on call'
+"Agile" = '\bagile\b|scrum|kanban'
+"TDD" = '\btdd\b|test[- ]driven'
+"Security" = 'secure coding|application security|owasp'
+"GraphQL" = 'graphql'
+"gRPC" = 'grpc'
+"Vue" = '\bvue'
+"Angular" = 'angular'
+"Node.js" = 'node\.?js'
+"Java" = '\bjava\b'
+"Go" = '\bgolang\b'
+"GCP / BigQuery" = '\bgcp\b|google cloud|bigquery'
+"Data warehousing" = 'data warehous|snowflake'
+"Machine learning" = 'machine learning'
+"GenAI / LLMs" = '\bllms?\b|generative ai|genai|large language model'
+"Payments" = 'payments'
+"Accessibility" = 'accessib'
 
 # ---------------------------------------------------------------------------
 # Companies. Supported types: workday, oracle, greenhouse, lever, ashby, smartrecruiters.
-# The ones below were checked live in December 2026.
+# "sector" fills the Sector column in the tracker. Checked live in December 2026.
 # ---------------------------------------------------------------------------
 
 [[companies]]
 name = "JPMorgan Chase"
+sector = "Banking"
 type = "oracle"
 host = "jpmc.fa.oraclecloud.com"
 site_number = "CX_1001"
 
 [[companies]]
 name = "BNY"
+sector = "Banking"
 type = "oracle"
 host = "eofe.fa.us2.oraclecloud.com"
-site = "BNY-Careers"          # site_number is looked up automatically from this
+site_number = "CX_3001"
 
 [[companies]]
 name = "LSEG"
+sector = "Financial data"
 type = "workday"
 host = "lseg.wd3.myworkdayjobs.com"
 tenant = "lseg"
@@ -56,6 +139,7 @@ site = "Careers"
 
 [[companies]]
 name = "Lloyds Banking Group"
+sector = "Banking"
 type = "workday"
 host = "lbg.wd3.myworkdayjobs.com"
 tenant = "lbg"
@@ -63,6 +147,7 @@ site = "LBG_Careers"
 
 [[companies]]
 name = "Barclays"
+sector = "Banking"
 type = "workday"
 host = "barclays.wd3.myworkdayjobs.com"
 tenant = "barclays"
@@ -70,6 +155,7 @@ site = "External_Career_Site_Barclays"
 
 [[companies]]
 name = "Just Eat Takeaway"
+sector = "Tech"
 type = "workday"
 host = "wd3.myworkdaysite.com"
 tenant = "takeaway"
@@ -85,8 +171,3 @@ job_url_base = "https://wd3.myworkdaysite.com/recruiting/takeaway/JET-ECS-R"
 # Lever (jobs.lever.co/acme):              type = "lever", board = "acme"
 # Ashby (jobs.ashbyhq.com/acme):           type = "ashby", board = "acme"
 # SmartRecruiters (jobs.smartrecruiters.com/Acme): type = "smartrecruiters", board = "Acme"
-#
-# [[companies]]
-# name = "Example Fintech"
-# type = "greenhouse"
-# board = "examplefintech"

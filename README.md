@@ -1,61 +1,59 @@
 # Job alerts
 
-Checks company careers sites every 30 minutes and tells you when a matching job is posted.
-It runs free on GitHub Actions. There's no server to keep running, and it costs nothing.
+Checks company careers sites every 15 minutes for new software engineer / full-stack roles in London
+that fit Arun (about 3 years' experience, C#/.NET), and pushes the best ones to his phone. Tapping
+**✅ Applied: add to tracker** on a notification adds the job to his Google Sheet tracker.
 
-Currently set up for Arun: .NET / C# / software engineer roles in London at
-**JPMorgan Chase, BNY, LSEG, Lloyds Banking Group, Barclays and Just Eat Takeaway**.
+Watching: **JPMorgan Chase, BNY, LSEG, Lloyds Banking Group, Barclays, Just Eat Takeaway.**
 
-## How you get alerted
+## What happens each run
 
-- **GitHub issue (on by default):** each batch of new jobs opens an issue in this repo,
-  with links straight to the application pages. GitHub emails you about it, and the
-  GitHub mobile app sends a push notification.
-- **Phone push (optional, instant):** install the free **ntfy** app (iOS/Android),
-  subscribe to a hard-to-guess topic name such as `arun-jobs-7f3k2`, and add that name as a
-  repository secret called `NTFY_TOPIC` (see step 3). Each new job then arrives as a tappable notification.
+1. Every company's careers site is searched (.NET, C#, Software Engineer, Software Developer, Full Stack).
+2. Jobs are kept only if they're in London, posted in the last 3 days, not too junior or too senior
+   (no lead, senior lead, quant or SVP roles), and not asking for more than 4 years.
+3. Each new job's description is read and scored against Arun's skills:
+   - **Strong:** asks for C#/.NET, matches 4+ of his skills, and isn't a step up in level
+   - **Possible:** asks for C#/.NET but is senior-titled or a thinner match, or matches 4+ skills without C#/.NET
+   - Stretch and Weak fits aren't reported (change `min_fit` in `config.toml`).
+4. A job is only ever reported once, and a **repost** (same company and title under a new job ID) counts as already reported.
+5. New matches go into a GitHub issue (all of them), and the **top 5** go to the phone via ntfy, each with:
+   fit, why, location, posting date, what to add to the CV, and two buttons: **Open job** and **✅ Applied: add to tracker**.
 
-The **first run** opens one issue listing every matching job that's open right now.
-After that, you only hear about jobs that are new.
+## Setup
 
-## Setup (about 5 minutes)
+### 1. Phone notifications (ntfy)
+Install the free **ntfy** app and subscribe to a hard-to-guess topic, e.g. `arun-jobs-7f3k2`.
 
-1. **Create a private repository** on GitHub (for example `job-alerts`) and upload every file
-   in this folder, including the hidden `.github` folder. A private repo keeps your search to yourself;
-   the free plan includes 2,000 Actions minutes a month, and checking every 30 minutes uses about 1,500.
-2. **Allow the workflow to write:** repo → Settings → Actions → General → Workflow permissions →
-   choose **Read and write permissions** → Save.
-3. **(Optional) phone push:** repo → Settings → Secrets and variables → Actions → New repository secret →
-   name `NTFY_TOPIC`, value = the topic you subscribed to in the ntfy app.
-4. **Run it once now:** repo → Actions → Job alerts → **Run workflow**. Within a minute or two you'll see the
-   first issue listing the jobs open right now. After that it runs on its own.
+### 2. Tracker connection (Google Apps Script)
+1. Open Arun's Job Tracker → **Extensions → Apps Script**. Delete what's there, paste in `apps-script/Tracker.gs`, save.
+2. **Project Settings (gear) → Script properties → Add**: name `TRACKER_KEY`, value = any long random password.
+3. **Deploy → New deployment →** type **Web app**, Execute as **Me**, Who has access **Anyone** → Deploy.
+   Google asks you to authorise the script the first time; it only touches this spreadsheet.
+4. Copy the **Web app URL**. Opening it in a browser should say "Job tracker endpoint is running."
 
-To make sure Arun gets the GitHub alerts too, add him as a collaborator on the repo,
-or have him subscribe to the same ntfy topic on his phone.
+### 3. GitHub secrets
+Repo → Settings → Secrets and variables → Actions → New repository secret, three times:
+
+| Name | Value |
+|---|---|
+| `NTFY_TOPIC` | the ntfy topic from step 1 |
+| `TRACKER_URL` | the web app URL from step 2 |
+| `TRACKER_KEY` | the same password as the Apps Script property |
+
+Also: Settings → Actions → General → Workflow permissions → **Read and write permissions**.
+
+### 4. Try it
+Actions → **Job alerts → Run workflow**, tick **Test: push the current best matches**, Run.
+Arun's phone should get the current top matches within a minute or two; tapping ✅ adds a row to the tracker.
+A test run saves nothing, so the same jobs can still be reported for real later.
 
 ## Changing what it looks for
-
-Everything is in `config.toml`:
-
-- `title_include` / `title_exclude`: which job titles count (Java-only, graduate, manager and director roles are skipped).
-- `locations`: places that count as a match. Workday sites often show office names rather than cities,
-  which is why JET's London office "Fleet Place" is listed.
-- `companies`: add or remove employers. The file explains how to find the details for Workday,
-  Greenhouse, Lever, Ashby and SmartRecruiters sites.
-
-Edit the file on GitHub and commit; the next run picks it up.
+All in `config.toml`: search terms, title filters, locations, `max_age_days`, how many go to the phone
+(`phone_top`), the lowest fit reported (`min_fit`), Arun's skills, and the "could add" skills.
 
 ## Good to know
-
-- **Scheduled runs can be late.** GitHub sometimes starts them a few minutes after the scheduled time, and
-  pauses schedules on repositories with no activity for 60 days. If that happens, Actions shows a
-  banner with a button to turn it back on.
-- **If a site changes or goes down,** that company is skipped for that run and the others still run.
-  The error shows in the Actions log.
-- **BNY:** its site number is looked up automatically. If BNY never shows any results, open BNY's job search,
-  copy the `CX_…` number from the address bar into `site_number` in `config.toml`.
-- **Test without sending anything:** `python monitor.py --dry-run` prints what it would alert on and doesn't save or notify.
-- **Tests:** `python -m unittest discover -s tests`
-
-It only reads public job listings, the same data the careers pages show, about once every
-30 minutes per site. It never applies for anything.
+- Scheduled runs can start a few minutes late, and GitHub pauses schedules on repositories with no activity for 60 days.
+- A broken or changed site is skipped for that run; the others still run.
+- The ntfy topic works like a password: anyone who knows it can read the alerts and their buttons. Keep it hard to guess.
+- Repost matching is by company and title, so a genuinely new role with exactly the same title as one already reported is skipped too.
+- Test locally without sending anything: `python monitor.py --dry-run`. Tests: `python -m unittest discover -s tests`.
