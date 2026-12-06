@@ -1,0 +1,92 @@
+# Job alerts for Arun — edit this file to change what gets watched.
+# Every run checks each company below and alerts on jobs that:
+#   1. match at least one title_include pattern,
+#   2. match no title_exclude pattern, and
+#   3. are in one of the locations listed.
+# Patterns are case-insensitive regular expressions.
+
+[filters]
+# Search terms sent to each careers site (Workday / Oracle search is fuzzy, so
+# the title filters below do the real filtering).
+search_terms = [".NET", "C#", "Software Engineer", "Software Developer", "Full Stack"]
+
+title_include = [
+  '\.net', 'dotnet', 'c#', 'csharp',
+  'software (engineer|developer)', 'full[- ]?stack', 'back[- ]?end',
+  'application developer', 'platform engineer',
+]
+
+title_exclude = [
+  'intern\b', 'internship', 'graduate', 'apprentice', 'placement', 'summer analyst',
+  'director', 'head of', 'manager', 'principal', 'staff engineer',
+  # Java-only roles are skipped, but "Java/.NET" roles are kept.
+  '\bjava\b(?!.*\.net)', 'android', '\bios\b', 'embedded', 'firmware',
+]
+
+# A job passes if any of its locations contains one of these (case-insensitive).
+# "Fleet Place" is JET's London office; Workday often shows office names, not cities.
+locations = ["London", "Canary Wharf", "Fleet Place", "Churchill Place", "Remote - UK", "UK Remote"]
+
+# Pages of results to read per search term (Workday: 20 jobs/page, Oracle: 25).
+max_pages = 5
+
+# ---------------------------------------------------------------------------
+# Companies. Supported types: workday, oracle, greenhouse, lever, ashby, smartrecruiters.
+# The ones below were checked live in December 2026.
+# ---------------------------------------------------------------------------
+
+[[companies]]
+name = "JPMorgan Chase"
+type = "oracle"
+host = "jpmc.fa.oraclecloud.com"
+site_number = "CX_1001"
+
+[[companies]]
+name = "BNY"
+type = "oracle"
+host = "eofe.fa.us2.oraclecloud.com"
+site = "BNY-Careers"          # site_number is looked up automatically from this
+
+[[companies]]
+name = "LSEG"
+type = "workday"
+host = "lseg.wd3.myworkdayjobs.com"
+tenant = "lseg"
+site = "Careers"
+
+[[companies]]
+name = "Lloyds Banking Group"
+type = "workday"
+host = "lbg.wd3.myworkdayjobs.com"
+tenant = "lbg"
+site = "LBG_Careers"
+
+[[companies]]
+name = "Barclays"
+type = "workday"
+host = "barclays.wd3.myworkdayjobs.com"
+tenant = "barclays"
+site = "External_Career_Site_Barclays"
+
+[[companies]]
+name = "Just Eat Takeaway"
+type = "workday"
+host = "wd3.myworkdaysite.com"
+tenant = "takeaway"
+site = "JET-ECS-R"
+job_url_base = "https://wd3.myworkdaysite.com/recruiting/takeaway/JET-ECS-R"
+
+# --- How to add more ---------------------------------------------------------
+# Workday: open the company's job search page. If the address looks like
+#   https://ACME.wd5.myworkdayjobs.com/en-US/Acme_Careers
+# then host = "acme.wd5.myworkdayjobs.com", tenant = "acme", site = "Acme_Careers".
+#
+# Greenhouse (boards.greenhouse.io/ACME):  type = "greenhouse", board = "acme"
+# Lever (jobs.lever.co/acme):              type = "lever", board = "acme"
+# Ashby (jobs.ashbyhq.com/acme):           type = "ashby", board = "acme"
+# SmartRecruiters (jobs.smartrecruiters.com/Acme): type = "smartrecruiters", board = "Acme"
+#
+# [[companies]]
+# name = "Example Fintech"
+# type = "greenhouse"
+# board = "examplefintech"
