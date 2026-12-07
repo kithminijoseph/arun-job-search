@@ -1,4 +1,8 @@
 {
+ "Amazon|10621831": {
+  "first_seen": "2026-12-07T13:21:23+00:00",
+  "title": "Senior Software Development Engineer, AWS CloudFront"
+ },
  "BNY|76026": {
   "first_seen": "2026-12-06T19:02:28+00:00",
   "title": "Senior Vice President, Full-Stack Engineer"
@@ -6,6 +10,11 @@
  "BNY|81000": {
   "first_seen": "2026-12-06T19:02:28+00:00",
   "title": "Senior Vice President, Full-Stack Engineer"
+ },
+ "Barclays|JR-0000095229": {
+  "first_seen": "2026-12-07T13:21:23+00:00",
+  "skipped": "posted 4 days ago",
+  "title": "AI Platform Engineer"
  },
  "Checkout.com|09c6b5a8-7842-4b16-9073-39b0f54024e5": {
   "first_seen": "2026-12-07T02:32:51+00:00",
@@ -116,6 +125,11 @@
   "first_seen": "2026-12-07T02:32:51+00:00",
   "skipped": "posted 26 days ago",
   "title": "Senior FullStack Engineer - TypeScript - Python"
+ },
+ "GSK|435679": {
+  "first_seen": "2026-12-07T13:21:23+00:00",
+  "skipped": "posted 30 days ago",
+  "title": "AIML Software Engineer, AI for Science"
  },
  "GSK|451035": {
   "first_seen": "2026-12-07T02:32:51+00:00",
