@@ -7,6 +7,121 @@
   "first_seen": "2026-12-06T19:02:28+00:00",
   "title": "Senior Vice President, Full-Stack Engineer"
  },
+ "Checkout.com|09c6b5a8-7842-4b16-9073-39b0f54024e5": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "stretch fit",
+  "title": "Senior Product Engineer, HumanOS"
+ },
+ "Deliveroo|8206057": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 80 days ago",
+  "title": "Senior Software Engineer, Event Streaming Systems"
+ },
+ "Deliveroo|8206463": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 80 days ago",
+  "title": "Software Engineer, Backend (BI Platform)"
+ },
+ "Deliveroo|8243077": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 68 days ago",
+  "title": "Senior Software Engineer, Backend - New Verticals"
+ },
+ "Deliveroo|8243100": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 68 days ago",
+  "title": "Software Engineer II - New Verticals "
+ },
+ "Deliveroo|8249733": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 66 days ago",
+  "title": "Senior Software Engineer, Full-Stack - New Verticals"
+ },
+ "Deliveroo|8266845": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 55 days ago",
+  "title": "Software Engineer II (Backend) - Home Page & Merchandising Platform"
+ },
+ "Deliveroo|8266851": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 55 days ago",
+  "title": "Software Engineer II (Backend) - Subscriptions"
+ },
+ "Deliveroo|8271399": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 55 days ago",
+  "title": "Software Engineer, Operational Excellence"
+ },
+ "Deliveroo|8276118": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 55 days ago",
+  "title": "Senior Software Engineer (Full-Stack) - Merchants "
+ },
+ "Deliveroo|8276259": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 55 days ago",
+  "title": "Senior Software Engineer (Backend)- Merchants "
+ },
+ "Deliveroo|8276280": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 55 days ago",
+  "title": "Senior Software Engineer (Full-Stack) - Home Page and Merchandising Platform"
+ },
+ "Deliveroo|8286801": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 19 days ago",
+  "title": "Software Engineer II (Full-Stack) - Growth"
+ },
+ "Deliveroo|8312275": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 34 days ago",
+  "title": "Software Engineer II - Code Context"
+ },
+ "Deliveroo|8334486": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 39 days ago",
+  "title": "Software Platform Engineer, EU Traffic"
+ },
+ "Deliveroo|8413856": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 13 days ago",
+  "title": "Senior Software Engineer (Full Stack) - EMEA Pricing and Affordability"
+ },
+ "Deliveroo|8416977": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 12 days ago",
+  "title": "Software Engineer - Global Memberships Platform"
+ },
+ "Deliveroo|8437737": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 5 days ago",
+  "title": "Software Engineer - AI Tooling Core + Applications"
+ },
+ "Ebury|4977263101": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 81 days ago",
+  "title": "Senior Software Engineer (Money Flows)"
+ },
+ "Ebury|5031180101": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 28 days ago",
+  "title": "Senior Software Engineer (Comms Platform)"
+ },
+ "Experian|744000161113082": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 26 days ago",
+  "title": "Senior Software Engineer - Python"
+ },
+ "Experian|744000161116159": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 26 days ago",
+  "title": "Senior FullStack Engineer - TypeScript - Python"
+ },
+ "GSK|451035": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 21 days ago",
+  "title": "Data Information Model Developer"
+ },
  "JPMorgan Chase|210591504": {
   "first_seen": "2026-12-06T19:02:28+00:00",
   "title": "Senior Lead Software Engineer-  Backend Engineer - Chase UK"
@@ -87,9 +202,284 @@
   "first_seen": "2026-12-06T19:02:28+00:00",
   "title": "Software Engineer"
  },
+ "Just Eat Takeaway|R_053803": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 26 days ago",
+  "title": "Senior Web Engineer"
+ },
  "Just Eat Takeaway|R_054113": {
   "first_seen": "2026-12-06T19:02:28+00:00",
   "title": "Senior Fullstack Software Engineer (oriented Backend)"
+ },
+ "Kraken Technologies|089fb82d-00a5-4e4e-bf5d-3a0ebde82bc5": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 59 days ago",
+  "title": "Senior Software Engineer - Comms"
+ },
+ "Kraken Technologies|28653f8c-bc4d-4159-a331-3fb6e27743ef": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 104 days ago",
+  "title": "Senior Software Engineer - AI Foundations"
+ },
+ "Kraken Technologies|5eb540e2-b407-4c3d-813f-de49fb0af5df": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 60 days ago",
+  "title": "Senior Software Engineer "
+ },
+ "Kraken Technologies|e4006a74-a986-42a1-ab26-3ad7fe36d048": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "same job listed twice",
+  "title": "Senior Software Engineer - Comms"
+ },
+ "Kraken Technologies|f22fceb6-224d-4c53-aa3a-21109ab3adc0": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 12 days ago",
+  "title": "Software Engineer II - Customer Entities"
+ },
+ "Lendable|0d070c3d-b06f-47d7-a703-0a0ba8054d82": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 94 days ago",
+  "title": "Senior Python Engineer (Full Stack)"
+ },
+ "Lendable|9456eab2-b8e6-4a33-823c-b87c553fabe4": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 94 days ago",
+  "title": "Senior Full Stack Engineer"
+ },
+ "Lendable|e80a5e5b-922d-4ce7-9837-3acf0b5f33b1": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 28 days ago",
+  "title": "Senior Product Engineer - Central Operations"
+ },
+ "Monzo|6036797": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 908 days ago",
+  "title": "Senior Staff Backend Engineer"
+ },
+ "Monzo|6635595": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 658 days ago",
+  "title": "Backend Engineer III "
+ },
+ "Monzo|8392368": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 12 days ago",
+  "title": "Senior Backend Engineer"
+ },
+ "Monzo|8392560": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 12 days ago",
+  "title": "Staff Backend Engineer"
+ },
+ "Morgan Stanley|PT-JR042927": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 12 days ago",
+  "title": "Structured and Exchange-Traded Product Market-Making Developer - VP"
+ },
+ "Morgan Stanley|PT-JR043526": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 4 days ago",
+  "title": "Developer (Python)"
+ },
+ "Morgan Stanley|PT-JR046068": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 5 days ago",
+  "title": "Full Stack Software Engineer - VP"
+ },
+ "Palantir|10dfc8bc-99ad-4ca2-ab76-853cb90a92c2": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 1001 days ago",
+  "title": "Backend Software Engineer - Application Development"
+ },
+ "Palantir|2cd25c0b-088d-4a5c-9b96-1165a33fe652": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 245 days ago",
+  "title": "Senior Backend Software Engineer - Infrastructure"
+ },
+ "Palantir|4056c8f6-0e6a-43f7-b387-4a97bd3dbb19": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 76 days ago",
+  "title": "Software Engineer \u2013 Query Engines"
+ },
+ "Palantir|4e7d0732-f477-4c7a-aac9-abd62f8c9987": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 852 days ago",
+  "title": "Senior Front End Software Engineer - Application Development"
+ },
+ "Palantir|5168e8fd-fec1-4fea-b7a1-81bdaea65850": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 6211 days ago",
+  "title": "Forward Deployed Software Engineer"
+ },
+ "Palantir|57a3f928-e7d3-4037-8196-b38e2f867152": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 1426 days ago",
+  "title": "Forward Deployed Software Engineer - UK Government"
+ },
+ "Palantir|a92b55d0-1d36-4884-8e65-f456450b3a74": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 245 days ago",
+  "title": "Senior Backend Software Engineer - Application Development"
+ },
+ "Palantir|aaee4d20-7f1b-48b1-ad23-d52ffbf42a49": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 256 days ago",
+  "title": "Backend Software Engineer - Infrastructure, Foundations"
+ },
+ "Palantir|b80d45be-7fe8-4a11-b159-65551320c61f": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 1014 days ago",
+  "title": "Senior Software Engineer, Substrate"
+ },
+ "Palantir|c44510a1-9537-4c52-ae81-51546979fe47": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 1019 days ago",
+  "title": "Full Stack Software Engineer - Application Development"
+ },
+ "Palantir|f70cdff7-c62f-4b73-a136-909e5e3d1891": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 1021 days ago",
+  "title": "Backend Software Engineer - Infrastructure"
+ },
+ "Palantir|f75cb0d2-6608-450b-848e-0f27937c930d": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 1575 days ago",
+  "title": "Software Engineer - Apollo Platform"
+ },
+ "PayPal|R0138325": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 27 days ago",
+  "title": "Senior Software Engineer, Ads Tech"
+ },
+ "Snyk|4f713b3d-469f-47fe-97f3-6ad6a93a84f8": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 13 days ago",
+  "title": "Senior Software Engineer "
+ },
+ "Spotify|1692fccc-29f4-4525-a683-b004c2ec62b9": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 129 days ago",
+  "title": "Senior Fullstack Engineer"
+ },
+ "Spotify|186b763a-2a61-4563-8813-ff6b40c9c8a7": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 70 days ago",
+  "title": "Backend Engineer - Data Platform"
+ },
+ "Spotify|926149ab-6999-4058-b35d-41e302b70e05": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "same job listed twice",
+  "title": "Backend Engineer - Data Platform"
+ },
+ "Spotify|9f66e598-8587-4a57-8552-2cdb8672014a": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 47 days ago",
+  "title": "Senior Backend Engineer - Content Platform"
+ },
+ "Spotify|bcd66391-12eb-4b15-b938-2b5b844e4f2b": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 19 days ago",
+  "title": "Backend Engineer - Subscriptions"
+ },
+ "Spotify|fb3f185c-961c-4b7b-a568-b42a37d66ead": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 18 days ago",
+  "title": "Senior Backend Engineer - Subscriptions"
+ },
+ "Stripe|7208537": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 411 days ago",
+  "title": "Software Engineer, Money Movement "
+ },
+ "Stripe|8226261": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 75 days ago",
+  "title": "Full Stack Engineer, Money Movement"
+ },
+ "Thought Machine|0d635da4-83c3-49d7-84ea-437045ab2eb6": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 38 days ago",
+  "title": "Senior Software Engineer (Infrastructure)"
+ },
+ "Thought Machine|4daeecd9-987e-4c21-9c78-282540c100c1": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 33 days ago",
+  "title": "Senior Software Engineer (Quality Engineering)"
+ },
+ "Thought Machine|8a5af367-976d-40a7-aa27-ea5e6cae3136": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 38 days ago",
+  "title": "Software Engineer (Infrastructure)"
+ },
+ "Thought Machine|d4e9fc69-e1e3-4881-a556-5496bcd59a80": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 144 days ago",
+  "title": "Senior Software Engineer II"
+ },
+ "Trainline|26bf3d2e-0ed4-4999-bdd1-555ead49f9f5": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 19 days ago",
+  "title": "Engineer - .NET Backend (London)"
+ },
+ "Trainline|6e8ba16f-7cc4-41e7-9c63-0115509e07ae": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 39 days ago",
+  "title": "Senior Platform Engineer"
+ },
+ "Trainline|8cd86ce9-f9d7-4247-947a-a7c42bcc9b8b": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "same job listed twice",
+  "title": "Engineer - .NET Backend (London)"
+ },
+ "Trainline|f55a4b9e-9a02-4da7-9095-7c2e159aacd6": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 46 days ago",
+  "title": "Senior Backend Engineer - .Net"
+ },
+ "Wayve|25e804f4-e223-4dd4-ae7a-a718c1bb17cd": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 63 days ago",
+  "title": "Senior Software Engineer - Runtime Platform, Robot Software"
+ },
+ "Wayve|288c7b75-731a-43ae-86e1-720d4f4f12e3": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 66 days ago",
+  "title": "Senior Software Engineer, Data and Orchestration"
+ },
+ "Wayve|61807813-98e4-4884-a002-b330a794ab73": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 66 days ago",
+  "title": "Software Engineer, Data Enrichment"
+ },
+ "Wayve|82f389e1-b856-4157-ab24-f83f467329e5": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 63 days ago",
+  "title": "Software Engineer, AI Libraries "
+ },
+ "Wayve|bdd7748b-d9d7-4c67-b798-617b345243ee": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 45 days ago",
+  "title": "Senior Software Engineer - Platform Integration, Robot Software"
+ },
+ "Wayve|be538c90-d409-4c02-b09e-c40627a0d06d": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 48 days ago",
+  "title": "Full Stack Software Engineer - Map & Route"
+ },
+ "Zopa|33ed6dc4-4578-4737-8409-d843e7847aad": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 90 days ago",
+  "title": "Senior Platform Engineer"
+ },
+ "Zopa|72384686-7e91-4a09-993f-08ca00ddb73b": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 68 days ago",
+  "title": "Database Platform Engineer"
+ },
+ "Zopa|d29493d5-149d-4353-a199-1733b9818026": {
+  "first_seen": "2026-12-07T02:32:51+00:00",
+  "skipped": "posted 292 days ago",
+  "title": "Senior C# Software Engineer \u2013 London"
  },
  "_meta": {
   "discovered": {
@@ -140,8 +530,7 @@
     "failed_at": "2026-12-06T22:21:14+00:00"
    },
    "Cera": {
-    "board": "cera",
-    "type": "smartrecruiters"
+    "failed_at": "2026-12-07T02:40:24+00:00"
    },
    "Checkout.com": {
     "board": "checkoutcom",
@@ -155,8 +544,7 @@
     "type": "ashby"
    },
    "ClearScore": {
-    "board": "clearscore",
-    "type": "smartrecruiters"
+    "failed_at": "2026-12-07T02:40:13+00:00"
    },
    "Cleo": {
     "board": "cleo",
@@ -170,8 +558,7 @@
     "failed_at": "2026-12-06T22:26:25+00:00"
    },
    "Curve": {
-    "board": "curve",
-    "type": "smartrecruiters"
+    "failed_at": "2026-12-07T02:40:14+00:00"
    },
    "Datadog": {
     "board": "datadog",
@@ -185,8 +572,7 @@
     "failed_at": "2026-12-06T22:24:56+00:00"
    },
    "Depop": {
-    "board": "depop",
-    "type": "smartrecruiters"
+    "failed_at": "2026-12-07T02:40:24+00:00"
    },
    "Deutsche Bank": {
     "failed_at": "2026-12-06T22:20:39+00:00"
@@ -230,8 +616,7 @@
     "type": "greenhouse"
    },
    "Google DeepMind": {
-    "board": "deepmind",
-    "type": "smartrecruiters"
+    "failed_at": "2026-12-07T02:40:23+00:00"
    },
    "HP": {
     "failed_at": "2026-12-06T22:25:17+00:00"
@@ -249,8 +634,7 @@
     "failed_at": "2026-12-06T22:26:35+00:00"
    },
    "Kainos": {
-    "board": "kainos",
-    "type": "smartrecruiters"
+    "failed_at": "2026-12-07T02:40:25+00:00"
    },
    "Kingfisher": {
     "failed_at": "2026-12-06T22:26:08+00:00"
@@ -340,12 +724,10 @@
     "failed_at": "2026-12-06T22:26:20+00:00"
    },
    "Octopus Energy": {
-    "board": "octopusenergy",
-    "type": "smartrecruiters"
+    "failed_at": "2026-12-07T02:40:20+00:00"
    },
    "Onfido": {
-    "board": "onfido",
-    "type": "smartrecruiters"
+    "failed_at": "2026-12-07T02:40:23+00:00"
    },
    "Paddle": {
     "board": "paddle",
@@ -401,8 +783,7 @@
     "type": "ashby"
    },
    "Softwire": {
-    "board": "softwire",
-    "type": "smartrecruiters"
+    "failed_at": "2026-12-07T02:40:25+00:00"
    },
    "Sony Interactive": {
     "failed_at": "2026-12-06T22:26:10+00:00"
@@ -415,8 +796,7 @@
     "failed_at": "2026-12-06T22:20:29+00:00"
    },
    "Starling Bank": {
-    "board": "starlingbank",
-    "type": "smartrecruiters"
+    "failed_at": "2026-12-07T02:40:07+00:00"
    },
    "State Street": {
     "failed_at": "2026-12-06T22:21:43+00:00"
@@ -486,6 +866,7 @@
    "abrdn": {
     "failed_at": "2026-12-06T22:22:23+00:00"
    }
-  }
+  },
+  "pay": {}
  }
 }
