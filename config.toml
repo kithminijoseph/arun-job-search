@@ -64,8 +64,27 @@ max_pages = 2
 [notify]
 # How many of the best-fitting new jobs to push to the phone each run (all of them go in the GitHub issue).
 phone_top = 5
+# Of those, at most this many senior roles (mid-level roles come first).
+max_senior_on_phone = 1
 # Lowest fit that gets reported at all: "Strong", "Possible" or "Stretch".
 min_fit = "Possible"
+
+# ---------------------------------------------------------------------------
+# Watchlist: besides the companies below, every week build_watchlist.py adds well-paying tech and
+# fintech employers that sponsor visas and hire software engineers in London (see watchlist.json and
+# watchlist-report.md). These settings decide who makes it.
+# ---------------------------------------------------------------------------
+[watchlist]
+min_open_jobs = 20             # stand-in for size: small firms rarely pay what a visa needs
+min_engineering_share = 0.25   # at least a quarter of their roles are tech roles
+min_london_software_jobs = 1   # hiring software engineers in London or UK remote right now
+max_companies = 300
+exclude_name_patterns = [
+  'care\b', 'health ?care', 'nhs', 'hospital', 'clinic', 'medical', 'dental', 'pharmacy', 'nursing', 'nursery',
+  'school', 'college', 'universit', 'academy', 'education', 'council', 'charit', 'foundation', 'church', 'trust\b',
+  'solicitor', '\blaw\b', 'legal', 'hotel', 'restaurant', 'catering', 'hospitality', 'construction', 'housing',
+  'property', 'estate', 'cleaning', 'security services', 'logistics', 'haulage', 'farm', 'church', 'ministr',
+]
 
 # ---------------------------------------------------------------------------
 # Visa: Arun is on a Skilled Worker visa, so a new job needs an employer with a sponsor
@@ -110,8 +129,11 @@ estimate_skip_below = 45000
 years_experience = 3
 # Skip jobs whose minimum experience bar is above this.
 max_years_asked = 4
-# Titles that are a step up at 3 years: reported, but marked as a stretch.
+# Senior-level titles. Arun targets mid-level roles; senior ones are only reported when they're a strong
+# C#/.NET match and don't ask for more than senior_max_years_asked, and are listed after the mid-level ones.
 stretch_titles = ['senior', '\bsr\b', 'vice president', '\bvp\b']
+senior_needs_strong_match = true
+senior_max_years_asked = 4
 # The job must mention at least one of these to count as Strong.
 core_skills = ["C#", ".NET"]
 

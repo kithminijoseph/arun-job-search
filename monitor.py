@@ -55,7 +55,8 @@ class Job:
     salary_max: int | None = None
     salary_est: bool = False         # the job board estimated the pay; the ad didn't state it
     sponsor: str = ""                # what we know about visa sponsorship, shown in the alert
-    levels_slug: str = ""            # levels.fyi company name, if it isn't just the company name
+    levels_slug: str = ""
+    level: str = "mid"               # "mid" or "senior" (from the title)            # levels.fyi company name, if it isn't just the company name
     from_board: bool = False         # found on a job board (employer must be checked) vs a company's own site
     detail: Callable[[], dict] | None = field(default=None, repr=False)  # lazy description lookup
 
@@ -364,7 +365,10 @@ def fetch_oracle(c: dict, f: dict, wanted) -> list[Job]:
 
 
 def fetch_greenhouse(c: dict, f: dict, wanted) -> list[Job]:
-    data = http("GET", f"https://boards-api.greenhouse.io/v1/boards/{c['board']}/jobs?content=true")
+    """light = true lists jobs without their descriptions (much smaller); a description is then fetched
+    only for a job that's new and passes the cheap checks."""
+    base = f"https://boards-api.greenhouse.io/v1/boards/{c['board']}/jobs"
+    data = http("GET", base if c.get("light") else base + "?content=true")
     if not isinstance(data, dict) or "jobs" not in data:
         raise ValueError("not a Greenhouse board")
     out = []
@@ -372,9 +376,13 @@ def fetch_greenhouse(c: dict, f: dict, wanted) -> list[Job]:
         if not wanted(j.get("title", "")):
             continue
         posted = j.get("first_published") or j.get("updated_at") or ""
+
+        def detail(jid=j["id"]):
+            d = http("GET", f"{base}/{jid}")
+            return {"description": strip_html(html.unescape(d.get("content", "")))}
         out.append(Job(c["name"], str(j["id"]), j["title"], [(j.get("location") or {}).get("name", "")],
                        j.get("absolute_url", ""), posted[:10], age_from_iso(posted),
-                       strip_html(html.unescape(j.get("content", "")))))
+                       strip_html(html.unescape(j.get("content", ""))), detail=detail if c.get("light") else None))
     return out
 
 
@@ -848,6 +856,19 @@ def evaluate(job: Job, profile: dict) -> str | None:
     else:
         job.fit = "Weak"
 
+    # Level: Arun (3 years) targets mid-level roles. Senior roles usually want 4-5+ years, so only the
+    # ones that are a strong C#/.NET match and don't ask for more than senior_max_years_asked get through.
+    job.level = "senior" if stretch_title else "mid"
+    if job.level == "senior":
+        strong_apart_from_title = core and n >= 4 and not partial and not stretch_years
+        if profile.get("senior_needs_strong_match", True) and not strong_apart_from_title:
+            return "senior role without a strong C#/.NET match"
+        cap = profile.get("senior_max_years_asked")
+        if cap is not None and job.years_asked is not None and job.years_asked > cap:
+            return f"senior role asking {job.years_asked}+ years"
+    mid_signal = re.search(r"\bmid[- ]?level\b|\bintermediate\b|\b(engineer|developer) (ii|2)\b", text, re.I) or \
+        (job.years_asked is not None and job.years_asked <= (exp or 3))
+
     why = []
     if core:
         why.append(f"Asks for {' and '.join(core)}")
@@ -860,7 +881,9 @@ def evaluate(job: Job, profile: dict) -> str | None:
     else:
         why.append("description not available, judged on the title")
     if stretch_title:
-        why.append("senior-level title, a step up at %s years" % exp if exp else "senior-level title")
+        why.append("senior role, a step up at %s years" % exp if exp else "senior role")
+    elif mid_signal:
+        why.append("pitched at his level")
     if job.years_asked is not None:
         why.append(f"asks {job.years_asked}+ years" + (" (more than he has)" if stretch_years else ""))
     pay = fmt_salary(job)
@@ -1000,6 +1023,23 @@ def notify_ntfy(jobs: list[Job], top: int) -> None:
 
 # ------------------------------------------------------------------ Main
 
+def load_config(config_path: Path) -> dict:
+    """config.toml plus the companies in watchlist.json (built weekly by build_watchlist.py), skipping any
+    already listed in config.toml."""
+    cfg = tomllib.loads(config_path.read_text())
+    wl = config_path.parent / "watchlist.json"
+    if wl.exists():
+        have = {norm_company(c["name"]) for c in cfg.get("companies", [])}
+        boards = {(c.get("type"), str(c.get("board", "")).lower()) for c in cfg.get("companies", []) if c.get("board")}
+        try:
+            extra = json.loads(wl.read_text()).get("companies", [])
+        except ValueError:
+            extra = []
+        cfg.setdefault("companies", []).extend(
+            c for c in extra if norm_company(c["name"]) not in have and (c.get("type"), str(c.get("board", "")).lower()) not in boards)
+    return cfg
+
+
 def board_due(meta: dict, name: str, hours: float, now: datetime) -> bool:
     last = (meta.get("boards") or {}).get(name)
     if not last:
@@ -1010,9 +1050,20 @@ def board_due(meta: dict, name: str, hours: float, now: datetime) -> bool:
         return True
 
 
+def phone_order(alerts: list[Job], top: int, max_senior: int) -> list[Job]:
+    """Mid-level roles first; at most max_senior senior roles among the ones pushed to the phone
+    (more only if there aren't enough mid-level ones)."""
+    mids = [j for j in alerts if j.level != "senior"]
+    seniors = [j for j in alerts if j.level == "senior"]
+    k = min(max_senior, len(seniors), top)
+    first = mids[:top - k] + seniors[:k]
+    first += seniors[k:k + max(0, top - len(first))]
+    return first + [j for j in alerts if j not in first]
+
+
 def run(config_path: Path, seen_path: Path, dry_run: bool = False, test_push: bool = False,
         register: SponsorRegister | None = None) -> int:
-    cfg = tomllib.loads(config_path.read_text())
+    cfg = load_config(config_path)
     f = {"max_pages": 5, **cfg["filters"]}
     profile = cfg.get("profile", {})
     visa = cfg.get("visa", {})
@@ -1131,7 +1182,9 @@ def run(config_path: Path, seen_path: Path, dry_run: bool = False, test_push: bo
         if not test_push:  # remember every new job, reported or not, so it's never re-checked
             seen[j.key] = {"title": j.title, "first_seen": now, **({"skipped": reason} if reason else {})}
 
-    alerts.sort(key=lambda j: (FIT_ORDER[j.fit], -len(j.skills), j.age_days if j.age_days is not None else 99))
+    alerts.sort(key=lambda j: (j.level == "senior", FIT_ORDER[j.fit], -len(j.skills),
+                               j.age_days if j.age_days is not None else 99))
+    alerts = phone_order(alerts, notify["phone_top"], notify.get("max_senior_on_phone", 1))
     print(f"{len(found)} matching title + location, {len(alerts)} to report"
           + (" (first run)" if baseline else "") + (" (test push)" if test_push else ""))
 
@@ -1158,7 +1211,7 @@ def check_companies(config_path: Path, seen_path: Path, report_path: Path) -> in
     """Try every company's careers feed once and write a report of which ones work."""
     global FORCE_DISCOVERY
     FORCE_DISCOVERY = True
-    cfg = tomllib.loads(config_path.read_text())
+    cfg = load_config(config_path)
     f = {"max_pages": 1, **cfg["filters"], "search_terms": ["software"]}
     wanted, in_location = build_filters(f)
     seen: dict = json.loads(seen_path.read_text()) if seen_path.exists() else {}

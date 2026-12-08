@@ -68,6 +68,29 @@ Actions → **Job alerts → Run workflow**, tick **Test: push the current best 
 Arun's phone should get the current top matches within a minute or two; tapping ✅ adds a row to the tracker.
 A test run saves nothing, so the same jobs can still be reported for real later.
 
+## Mid-level first
+Arun has about 3 years' experience, so mid-level roles come first. Senior roles (Senior, Sr, VP) are only
+reported when they're a strong C#/.NET match and don't ask for more than 4 years, and at most one senior role
+is pushed to the phone per check (`max_senior_on_phone`). Change these in `[profile]` and `[notify]`.
+
+## The watchlist: every well-paying tech and fintech sponsor
+Every Monday, **Build watchlist** (`build_watchlist.py`) adds employers on top of the hand-picked ones in
+`config.toml`. It takes career-ops' employer registry (about 49,000 companies matched to their careers feeds)
+and keeps only companies that:
+1. hold a Skilled Worker sponsor licence (gov.uk register),
+2. aren't in an unrelated sector by name (care, schools, councils, law firms, recruitment agencies and so on),
+3. have at least 20 open roles (small firms rarely pay enough for a visa),
+4. are mainly tech (at least a quarter of roles are engineering/tech), and
+5. are hiring software engineers in London right now.
+
+The result is `watchlist.json`, with the numbers behind each choice in `watchlist-report.md`. Tune it in the
+`[watchlist]` section of `config.toml`. To build it straight away: Actions → Build watchlist → Run workflow.
+Only Greenhouse, Lever and Ashby employers are added automatically; Workday employers rate-limit heavy use,
+so those stay hand-picked in `config.toml`.
+
+Company data: career-ops employer registry, https://github.com/career-ops-hq/career-ops (employers/boards),
+licensed CC BY 4.0.
+
 ## Phone alerts for more than one person
 Everyone who subscribes to the same topic in the ntfy app gets the same alerts. Arun and anyone helping him can all
 subscribe, and either person's ✅ tap adds the job to the tracker once (the script ignores a second tap).
