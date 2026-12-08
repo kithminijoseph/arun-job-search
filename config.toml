@@ -56,6 +56,8 @@ locations = ["London", "Canary Wharf", "Fleet Place", "Churchill Place", "Remote
 
 # Only report jobs posted in the last N days (jobs with no posting date still get through).
 max_age_days = 3
+# Workday careers sites rate-limit heavy use, so they're checked every this many hours (others every run).
+workday_every_hours = 2
 
 # Pages of results to read per search term (Workday: 20 jobs/page, Oracle: 25).
 # Oracle sites read newest-first and stop by themselves once jobs are older than max_age_days.

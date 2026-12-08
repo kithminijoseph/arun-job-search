@@ -71,6 +71,7 @@ class Job:
 # short gap, and "429 Too Many Requests" means wait and try again.
 _WORKDAY_LOCK = threading.Lock()
 _workday_last = [0.0]
+_WORKDAY_BLOCKED = [False]
 WORKDAY_GAP = 0.6
 
 
@@ -89,7 +90,9 @@ def _workday_wait() -> None:
 def http(method: str, url: str, body: dict | None = None, headers: dict | None = None):
     """Return parsed JSON (or text if not JSON). Retries on network errors and rate limits."""
     if _is_workday(url):
-        for wait in (0, 10, 30, 60):
+        if _WORKDAY_BLOCKED[0]:   # once Workday blocks us, stop asking for the rest of this run
+            raise RuntimeError("skipped: Workday is rate-limiting this run")
+        for wait in (0, 5, 15):
             time.sleep(wait)
             try:
                 _workday_wait()
@@ -97,6 +100,7 @@ def http(method: str, url: str, body: dict | None = None, headers: dict | None =
             except urllib.error.HTTPError as e:
                 if e.code != 429:
                     raise
+        _WORKDAY_BLOCKED[0] = True
         raise RuntimeError("Workday kept answering 429 Too Many Requests")
     return _http(method, url, body, headers)
 
@@ -1086,6 +1090,13 @@ def run(config_path: Path, seen_path: Path, dry_run: bool = False, test_push: bo
     found: list[Job] = []
     failures, attempted = [], 0
     companies = [c for c in cfg.get("companies", []) if FETCHERS.get(c.get("type", ""))]
+    # Workday sites are slow and rate-limited, so they're checked every few hours, not on every run.
+    wd_hours = f.get("workday_every_hours", 2)
+    workday_due = test_push or board_due(meta, "_workday", wd_hours, now_dt)
+    if not workday_due:
+        skipped = [c for c in companies if c["type"] == "workday"]
+        companies = [c for c in companies if c["type"] != "workday"]
+        print(f"Workday: {len(skipped)} sites not due yet (checked every {wd_hours} hours)")
     for c in cfg.get("companies", []):
         if c not in companies:
             print(f"! {c.get('name')}: unknown type {c.get('type')!r}", file=sys.stderr)
@@ -1112,6 +1123,8 @@ def run(config_path: Path, seen_path: Path, dry_run: bool = False, test_push: bo
                 failures.append(c["name"])
                 print(f"! {c['name']}: {type(e).__name__}: {str(e)[:200]}", file=sys.stderr)
     print(f"Checked {attempted} careers sites ({len(failures)} couldn't be read)")
+    if workday_due and not (dry_run or test_push) and any(c["type"] == "workday" for c in companies):
+        meta.setdefault("boards", {})["_workday"] = now
 
     for b in cfg.get("boards", []):
         name, fetch = b.get("name") or b.get("type", ""), BOARD_FETCHERS.get(b.get("type", ""))
