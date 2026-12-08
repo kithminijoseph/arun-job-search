@@ -1,0 +1,44 @@
+name: Build watchlist
+
+# Once a week, rebuild watchlist.json: tech and fintech employers that sponsor visas and hire
+# software engineers in London (see build_watchlist.py).
+on:
+  schedule:
+    - cron: "23 5 * * 1"   # Mondays 05:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: job-alerts       # don't run at the same time as the job alerts (both save to the repo)
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Get the career-ops employer registry (CC BY 4.0)
+        run: |
+          git clone --quiet --depth 1 --filter=blob:none --sparse https://github.com/career-ops-hq/career-ops.git career-ops
+          git -C career-ops sparse-checkout set employers/boards
+
+      - name: Build the watchlist
+        run: python build_watchlist.py --registry career-ops/employers/boards
+
+      - name: Save it
+        run: |
+          rm -rf career-ops
+          git config user.name "job-alerts-bot"
+          git config user.email "job-alerts-bot@users.noreply.github.com"
+          git add watchlist.json watchlist-report.md
+          git diff --cached --quiet || git commit -m "Update watchlist"
+          git pull --rebase --quiet
+          git push
