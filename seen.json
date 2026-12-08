@@ -16,6 +16,11 @@
   "skipped": "posted 4 days ago",
   "title": "AI Platform Engineer"
  },
+ "BlackRock|R267315": {
+  "first_seen": "2026-12-08T18:22:11+00:00",
+  "skipped": "posted 13 days ago",
+  "title": "VP, Senior Software Engineer (React & TypeScript)"
+ },
  "Checkout.com|09c6b5a8-7842-4b16-9073-39b0f54024e5": {
   "first_seen": "2026-12-07T02:32:51+00:00",
   "skipped": "stretch fit",
@@ -215,6 +220,14 @@
  "Just Eat Takeaway|R_052625": {
   "first_seen": "2026-12-06T19:02:28+00:00",
   "title": "Software Engineer"
+ },
+ "Just Eat Takeaway|R_053184": {
+  "first_seen": "2026-12-08T18:22:11+00:00",
+  "title": "Senior Full Stack Software Engineer"
+ },
+ "Just Eat Takeaway|R_053187": {
+  "first_seen": "2026-12-08T18:22:11+00:00",
+  "title": "Full Stack Software Engineer"
  },
  "Just Eat Takeaway|R_053189": {
   "first_seen": "2026-12-07T20:41:54+00:00",
@@ -449,10 +462,20 @@
   "skipped": "same job listed twice",
   "title": "Engineer - .NET Backend (London)"
  },
+ "Trainline|caa3dcda-39ef-4b38-9a37-412790708c3e": {
+  "first_seen": "2026-12-08T18:22:11+00:00",
+  "skipped": "repost of a job already reported",
+  "title": "Engineer - .NET Backend (London)"
+ },
  "Trainline|f55a4b9e-9a02-4da7-9095-7c2e159aacd6": {
   "first_seen": "2026-12-07T02:32:51+00:00",
   "skipped": "posted 46 days ago",
   "title": "Senior Backend Engineer - .Net"
+ },
+ "Warner Bros. Discovery|R000107418": {
+  "first_seen": "2026-12-08T18:22:11+00:00",
+  "skipped": "posted 30 days ago",
+  "title": "Senior Gameplay Programmer"
  },
  "Wayve|25e804f4-e223-4dd4-ae7a-a718c1bb17cd": {
   "first_seen": "2026-12-07T02:32:51+00:00",
