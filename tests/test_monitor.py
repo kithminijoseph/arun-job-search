@@ -533,3 +533,83 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual((job.salary_min, job.salary_max), (60000, 70000))
         self.assertEqual(len(calls), 1)        # second job reused the cached figure
         self.assertIn("company=Barclays", calls[0][1])
+
+
+class LevelTests(unittest.TestCase):
+    PROFILE = CFG["profile"]
+
+    def job(self, title, desc):
+        return monitor.Job("Acme", "1", title, ["London"], "u", description=desc)
+
+    def test_mid_level_kept_and_marked(self):
+        j = self.job("Software Engineer II", NET_DESC + " 2+ years of experience.")
+        self.assertIsNone(monitor.evaluate(j, self.PROFILE))
+        self.assertEqual(j.level, "mid")
+        self.assertIn("pitched at his level", j.why)
+
+    def test_senior_needs_strong_match(self):
+        weak = self.job("Senior Software Engineer", "We use Go and Kubernetes. " * 40)
+        self.assertEqual(monitor.evaluate(weak, self.PROFILE), "senior role without a strong C#/.NET match")
+        strong = self.job("Senior .NET Engineer", NET_DESC)
+        self.assertIsNone(monitor.evaluate(strong, self.PROFILE))
+        self.assertEqual(strong.level, "senior")
+        too_many = self.job("Senior .NET Engineer", NET_DESC.replace("2+ years", "5+ years"))
+        self.assertEqual(monitor.evaluate(too_many, self.PROFILE), "asks 5+ years")
+
+    def test_phone_order_caps_seniors(self):
+        mk = lambda t, lvl: monitor.Job("A", t, t, [], "u", level=lvl)
+        alerts = [mk("s1", "senior"), mk("s2", "senior"), mk("m1", "mid"), mk("m2", "mid"), mk("s3", "senior")]
+        order = monitor.phone_order(alerts, 3, 1)
+        self.assertEqual([j.title for j in order[:3]], ["m1", "m2", "s1"])
+        only_seniors = monitor.phone_order([mk("s1", "senior"), mk("s2", "senior")], 3, 1)
+        self.assertEqual(len(only_seniors), 2)   # filled with seniors when there are no mid-level roles
+
+
+class WatchlistTests(unittest.TestCase):
+    def test_build(self):
+        import build_watchlist
+        reg = Path(tempfile.mkdtemp())
+        for ats, rows in {
+            "greenhouse": [{"ats": "greenhouse", "board": "acmebank", "name": "Acme Bank"},
+                           {"ats": "greenhouse", "board": "tinyco", "name": "Tiny Startup Ltd"},
+                           {"ats": "greenhouse", "board": "bigshop", "name": "Big Shop"}],
+            "ashby": [{"ats": "ashby", "board": "carehome", "name": "Sunny Care Homes"},
+                      {"ats": "ashby", "board": "wise2", "name": "Wise Payments"},
+                      {"ats": "ashby", "board": "notsponsor", "name": "Unlicensed Tech"}],
+        }.items():
+            (reg / ats).mkdir()
+            (reg / ats / "a.ndjson").write_text("\n".join(json.dumps(r) for r in rows))
+
+        def gh_jobs(n_eng, n_other, london_sw):
+            jobs = [{"id": i, "title": "Software Engineer", "location": {"name": "London" if i < london_sw else "Berlin"}}
+                    for i in range(n_eng)]
+            jobs += [{"id": 100 + i, "title": "Store Assistant", "location": {"name": "London"}} for i in range(n_other)]
+            return {"jobs": jobs}
+        boards = {"greenhouse.io/v1/boards/acmebank": gh_jobs(30, 5, 4),
+                  "greenhouse.io/v1/boards/tinyco": gh_jobs(3, 0, 1),
+                  "greenhouse.io/v1/boards/bigshop": gh_jobs(2, 60, 2),
+                  "ashbyhq.com/posting-api/job-board/wise2": {"jobs": [
+                      {"id": str(i), "title": "Backend Engineer", "location": "London", "jobUrl": "u",
+                       "publishedAt": "2026-12-01T00:00:00Z", "descriptionPlain": ""} for i in range(25)]}}
+
+        def fake_http(method, url, body=None, headers=None):
+            for k, v in boards.items():
+                if k in url:
+                    return v
+            raise AssertionError(url)
+        register = monitor.SponsorRegister(rows=["Acme Bank Limited", "Tiny Startup Ltd", "Big Shop Plc",
+                                                 "Sunny Care Homes Ltd", "Wise Payments Limited"])
+        with mock.patch.object(monitor, "http", fake_http):
+            kept, log = build_watchlist.build(str(reg), ROOT / "config.toml", register=register, workers=2)
+        names = sorted(p["name"] for p in kept)
+        self.assertEqual(names, ["Acme Bank", "Wise Payments"])   # small, non-tech, care and unlicensed ones dropped
+        self.assertTrue(any("too small" in l for l in log))
+
+    def test_watchlist_companies_are_added_once(self):
+        d = Path(tempfile.mkdtemp())
+        (d / "config.toml").write_text('[filters]\nsearch_terms=[]\n[[companies]]\nname = "Monzo"\ntype = "greenhouse"\nboard = "monzo"\n')
+        (d / "watchlist.json").write_text(json.dumps({"companies": [
+            {"name": "Monzo Bank", "type": "greenhouse", "board": "monzo"},
+            {"name": "Acme Fintech", "type": "ashby", "board": "acme"}]}))
+        cfg = monitor.load_config(d / "config.toml")
+        self.assertEqual([c["name"] for c in cfg["companies"]], ["Monzo", "Acme Fintech"])
