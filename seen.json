@@ -643,6 +643,10 @@
   "first_seen": "2026-12-06T19:02:28+00:00",
   "title": "Lead Software Engineer - AI Engineering"
  },
+ "JPMorgan Chase|210787287": {
+  "first_seen": "2026-12-09T20:55:40+00:00",
+  "title": "Software Engineer III - Cloud Platform Engineering"
+ },
  "JPMorgan Chase|210789923": {
   "first_seen": "2026-12-06T19:02:28+00:00",
   "title": "Sr Lead Software Engineer - C++, Python,"
@@ -1112,6 +1116,11 @@
   "skipped": "posted 95 days ago",
   "title": "Member of Technical Staff (Software Engineer, Infrastructure & Platform)"
  },
+ "Perplexity|886f4ab3-e691-45ed-b2db-069edf6f5413": {
+  "first_seen": "2026-12-09T20:55:40+00:00",
+  "skipped": "posted 42 days ago",
+  "title": "Member of Technical Staff (Software Engineer, GPU Cluster Infrastructure)"
+ },
  "Perplexity|94ccf41e-d3e1-41aa-9569-c3bcbffc4184": {
   "first_seen": "2026-12-09T05:42:59+00:00",
   "skipped": "posted 499 days ago",
@@ -1261,6 +1270,11 @@
   "first_seen": "2026-12-09T05:42:59+00:00",
   "skipped": "posted 83 days ago",
   "title": "Data Platform Engineer \u2013 Inventory & Observability"
+ },
+ "Qube Research & Technologies|8826941002": {
+  "first_seen": "2026-12-09T20:55:40+00:00",
+  "skipped": "posted 79 days ago",
+  "title": "Energy Trading Full Stack Engineer \u2013 Spark"
  },
  "Qube Research & Technologies|8883144002": {
   "first_seen": "2026-12-09T05:42:59+00:00",
@@ -1679,7 +1693,7 @@
  },
  "_meta": {
   "boards": {
-   "_workday": "2026-12-09T05:42:59+00:00"
+   "_workday": "2026-12-09T20:55:40+00:00"
   },
   "discovered": {
    "ASOS": {
@@ -2097,6 +2111,11 @@
   "first_seen": "2026-12-09T05:42:59+00:00",
   "skipped": "posted 28 days ago",
   "title": "Senior Product Engineer"
+ },
+ "hyperexponential|e9b02c27-6f0f-42d8-8acc-36aa9f71321e": {
+  "first_seen": "2026-12-09T20:55:40+00:00",
+  "skipped": "senior role without a strong C#/.NET match",
+  "title": "Senior Model Developer"
  },
  "impact.com|8938959002": {
   "first_seen": "2026-12-09T05:42:59+00:00",
