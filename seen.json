@@ -181,6 +181,10 @@
   "skipped": "posted 147 days ago",
   "title": "Back-End Engineer, Trading"
  },
+ "Blockchain.com|8473655": {
+  "first_seen": "2026-12-10T23:56:55+00:00",
+  "title": "Low latency Back-End Engineer, Trading Execution"
+ },
  "Brain Co.|036ef874-49fc-4e6b-b162-7550d5616ca8": {
   "first_seen": "2026-12-09T05:42:59+00:00",
   "skipped": "posted 140 days ago",
@@ -370,6 +374,11 @@
   "first_seen": "2026-12-09T05:42:59+00:00",
   "skipped": "posted 66 days ago",
   "title": "Forward Deployed Engineer - Software Engineer - United Kingdom"
+ },
+ "ElevenLabs|3de30992-2ee2-442e-9f9d-67955eb1e104": {
+  "first_seen": "2026-12-10T23:56:55+00:00",
+  "skipped": "stretch fit",
+  "title": "Internal Developer Experience Engineer"
  },
  "Ema|8207a75e-2762-4f5f-bb40-1fa168b918e0": {
   "first_seen": "2026-12-09T05:42:59+00:00",
@@ -1693,7 +1702,7 @@
  },
  "_meta": {
   "boards": {
-   "_workday": "2026-12-10T09:34:48+00:00"
+   "_workday": "2026-12-10T23:56:55+00:00"
   },
   "discovered": {
    "ASOS": {
@@ -2191,5 +2200,10 @@
   "first_seen": "2026-12-09T05:42:59+00:00",
   "skipped": "posted 7 days ago",
   "title": "Software Engineer, Client Foundations"
+ },
+ "monday.com|ad41d520-8947-49e1-bb99-0cf431921684": {
+  "first_seen": "2026-12-10T23:56:55+00:00",
+  "skipped": "asks 6+ years",
+  "title": "Senior Software Engineer - Data Applications"
  }
 }
