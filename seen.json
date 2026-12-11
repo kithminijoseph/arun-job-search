@@ -14,6 +14,10 @@
   "skipped": "posted 141 days ago",
   "title": "Senior Product Engineer"
  },
+ "ASOS|744000166654939": {
+  "first_seen": "2026-12-11T23:28:10+00:00",
+  "title": "Senior Software Engineer (.NET)"
+ },
  "Addepar|8879315002": {
   "first_seen": "2026-12-09T05:42:59+00:00",
   "skipped": "posted 61 days ago",
@@ -47,6 +51,18 @@
  "Amazon|10621831": {
   "first_seen": "2026-12-07T13:21:23+00:00",
   "title": "Senior Software Development Engineer, AWS CloudFront"
+ },
+ "Amazon|10626726": {
+  "first_seen": "2026-12-11T23:28:10+00:00",
+  "title": "Software Development Engineer II"
+ },
+ "Amazon|10626727": {
+  "first_seen": "2026-12-11T23:28:10+00:00",
+  "title": "Software Development Engineer, Data Center Builder Tools"
+ },
+ "Amazon|10626867": {
+  "first_seen": "2026-12-11T23:28:10+00:00",
+  "title": "Software Development Engineer, Prime Video Commerce, Prime Video Commerce"
  },
  "Anduril Industries|5206672007": {
   "first_seen": "2026-12-09T05:42:59+00:00",
@@ -82,6 +98,11 @@
   "first_seen": "2026-12-09T05:42:59+00:00",
   "skipped": "posted 23 days ago",
   "title": "Staff+ Software Engineer, Deployment"
+ },
+ "Anthropic|5508560008": {
+  "first_seen": "2026-12-11T23:28:10+00:00",
+  "skipped": "asks 10+ years",
+  "title": "Staff+ Software Engineer, Multi-Agent Systems"
  },
  "Applied Intuition|3d90d408-7a14-4fe1-861c-571435d92d8a": {
   "first_seen": "2026-12-09T05:42:59+00:00",
@@ -350,6 +371,10 @@
   "skipped": "posted 5 days ago",
   "title": "Software Engineer - AI Tooling Core + Applications"
  },
+ "Deliveroo|8476426": {
+  "first_seen": "2026-12-11T23:28:10+00:00",
+  "title": "Software Engineer II - Full-Stack (User Data & Service team)"
+ },
  "Digital Asset|4371595009": {
   "first_seen": "2026-12-09T05:42:59+00:00",
   "skipped": "posted 114 days ago",
@@ -564,6 +589,11 @@
   "first_seen": "2026-12-09T05:42:59+00:00",
   "skipped": "posted 1366 days ago",
   "title": "Software Engineer - Backend"
+ },
+ "Intercom|4763765": {
+  "first_seen": "2026-12-11T23:28:10+00:00",
+  "skipped": "repost of a job already reported",
+  "title": "Senior Product Engineer"
  },
  "Intercom|5107681": {
   "first_seen": "2026-12-09T05:42:59+00:00",
@@ -889,6 +919,11 @@
   "first_seen": "2026-12-09T05:42:59+00:00",
   "skipped": "posted 54 days ago",
   "title": "Senior Software Engineer (Agentic Search) - Web Access Engineer"
+ },
+ "Nebius|5076691101": {
+  "first_seen": "2026-12-11T23:28:10+00:00",
+  "skipped": "senior role without a strong C#/.NET match",
+  "title": "Senior Software Developer: Inference Infrastructure\u00a0(Token Factory)\u00a0"
  },
  "Neo4j|4687941006": {
   "first_seen": "2026-12-09T05:42:59+00:00",
@@ -1705,9 +1740,14 @@
   "skipped": "posted 292 days ago",
   "title": "Senior C# Software Engineer \u2013 London"
  },
+ "Zopa|fa7fb06e-39e3-4327-a4e1-1a3cd537f1aa": {
+  "first_seen": "2026-12-11T23:28:10+00:00",
+  "skipped": "senior role without a strong C#/.NET match",
+  "title": "Senior Platform Engineer - DevX"
+ },
  "_meta": {
   "boards": {
-   "_workday": "2026-12-11T05:52:19+00:00"
+   "_workday": "2026-12-11T23:28:10+00:00"
   },
   "discovered": {
    "ASOS": {
@@ -1757,7 +1797,7 @@
     "failed_at": "2026-12-06T22:21:14+00:00"
    },
    "Cera": {
-    "failed_at": "2026-12-10T09:35:14+00:00"
+    "failed_at": "2026-12-11T23:28:36+00:00"
    },
    "Checkout.com": {
     "board": "checkoutcom",
@@ -1771,7 +1811,7 @@
     "type": "ashby"
    },
    "ClearScore": {
-    "failed_at": "2026-12-10T09:35:12+00:00"
+    "failed_at": "2026-12-11T23:28:34+00:00"
    },
    "Cleo": {
     "board": "cleo",
@@ -1785,7 +1825,7 @@
     "failed_at": "2026-12-06T22:26:25+00:00"
    },
    "Curve": {
-    "failed_at": "2026-12-10T09:35:22+00:00"
+    "failed_at": "2026-12-11T23:28:35+00:00"
    },
    "Datadog": {
     "board": "datadog",
@@ -1799,7 +1839,7 @@
     "failed_at": "2026-12-06T22:24:56+00:00"
    },
    "Depop": {
-    "failed_at": "2026-12-10T09:35:14+00:00"
+    "failed_at": "2026-12-11T23:28:36+00:00"
    },
    "Deutsche Bank": {
     "failed_at": "2026-12-06T22:20:39+00:00"
@@ -1843,7 +1883,7 @@
     "type": "greenhouse"
    },
    "Google DeepMind": {
-    "failed_at": "2026-12-10T09:35:14+00:00"
+    "failed_at": "2026-12-11T23:28:36+00:00"
    },
    "HP": {
     "failed_at": "2026-12-06T22:25:17+00:00"
@@ -1861,7 +1901,7 @@
     "failed_at": "2026-12-06T22:26:35+00:00"
    },
    "Kainos": {
-    "failed_at": "2026-12-10T09:35:22+00:00"
+    "failed_at": "2026-12-11T23:28:36+00:00"
    },
    "Kingfisher": {
     "failed_at": "2026-12-06T22:26:08+00:00"
@@ -1951,10 +1991,10 @@
     "failed_at": "2026-12-06T22:26:20+00:00"
    },
    "Octopus Energy": {
-    "failed_at": "2026-12-10T09:35:14+00:00"
+    "failed_at": "2026-12-11T23:28:36+00:00"
    },
    "Onfido": {
-    "failed_at": "2026-12-10T09:35:14+00:00"
+    "failed_at": "2026-12-11T23:28:37+00:00"
    },
    "Paddle": {
     "board": "paddle",
@@ -2010,7 +2050,7 @@
     "type": "ashby"
    },
    "Softwire": {
-    "failed_at": "2026-12-10T09:35:15+00:00"
+    "failed_at": "2026-12-11T23:28:36+00:00"
    },
    "Sony Interactive": {
     "failed_at": "2026-12-06T22:26:10+00:00"
@@ -2023,7 +2063,7 @@
     "failed_at": "2026-12-06T22:20:29+00:00"
    },
    "Starling Bank": {
-    "failed_at": "2026-12-10T09:35:12+00:00"
+    "failed_at": "2026-12-11T23:28:34+00:00"
    },
    "State Street": {
     "failed_at": "2026-12-06T22:21:43+00:00"
