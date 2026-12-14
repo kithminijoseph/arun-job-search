@@ -1,5 +1,5 @@
 {
- "built": "08 Dec 2026 23:19 UTC",
+ "built": "14 Dec 2026 22:52 UTC",
  "source": "career-ops employer registry (github.com/career-ops-hq/career-ops, employers/boards), CC BY 4.0; gov.uk register of licensed sponsors",
  "companies": [
   {
@@ -7,20 +7,6 @@
    "sector": "Tech (watchlist)",
    "type": "ashby",
    "board": "iwoca.co.uk"
-  },
-  {
-   "name": "Qube Research & Technologies",
-   "sector": "Tech (watchlist)",
-   "type": "greenhouse",
-   "board": "quberesearchandtechnologies",
-   "light": true
-  },
-  {
-   "name": "Squarepoint Capital",
-   "sector": "Tech (watchlist)",
-   "type": "greenhouse",
-   "board": "squarepointcapital",
-   "light": true
   },
   {
    "name": "OpenAI",
@@ -41,17 +27,16 @@
    "board": "faculty"
   },
   {
-   "name": "Neo4j",
-   "sector": "Tech (watchlist)",
-   "type": "greenhouse",
-   "board": "neo4j",
-   "light": true
-  },
-  {
    "name": "Sierra",
    "sector": "Tech (watchlist)",
    "type": "ashby",
    "board": "Sierra"
+  },
+  {
+   "name": "hyperexponential",
+   "sector": "Tech (watchlist)",
+   "type": "ashby",
+   "board": "hyperexponential"
   },
   {
    "name": "Anthropic",
@@ -74,50 +59,16 @@
    "light": true
   },
   {
-   "name": "hyperexponential",
-   "sector": "Tech (watchlist)",
-   "type": "ashby",
-   "board": "hyperexponential"
-  },
-  {
-   "name": "Nebius",
-   "sector": "Tech (watchlist)",
-   "type": "greenhouse",
-   "board": "nebius",
-   "light": true
-  },
-  {
    "name": "Applied Intuition",
    "sector": "Tech (watchlist)",
    "type": "ashby",
    "board": "applied"
   },
   {
-   "name": "Intercom",
-   "sector": "Tech (watchlist)",
-   "type": "greenhouse",
-   "board": "intercom",
-   "light": true
-  },
-  {
    "name": "Quantexa",
    "sector": "Tech (watchlist)",
    "type": "ashby",
    "board": "quantexa"
-  },
-  {
-   "name": "Jane Street",
-   "sector": "Tech (watchlist)",
-   "type": "greenhouse",
-   "board": "janestreet",
-   "light": true
-  },
-  {
-   "name": "Ripple",
-   "sector": "Tech (watchlist)",
-   "type": "greenhouse",
-   "board": "ripple",
-   "light": true
   },
   {
    "name": "Capital on Tap",
@@ -151,17 +102,23 @@
    "board": "mistral.ai"
   },
   {
-   "name": "Scale AI",
-   "sector": "Tech (watchlist)",
-   "type": "greenhouse",
-   "board": "scaleai",
-   "light": true
-  },
-  {
    "name": "Pigment",
    "sector": "Tech (watchlist)",
    "type": "lever",
    "board": "pigment"
+  },
+  {
+   "name": "Epic Games",
+   "sector": "Tech (watchlist)",
+   "type": "greenhouse",
+   "board": "epicgames",
+   "light": true
+  },
+  {
+   "name": "ElevenLabs",
+   "sector": "Tech (watchlist)",
+   "type": "ashby",
+   "board": "elevenlabs"
   },
   {
    "name": "Omnea",
@@ -176,10 +133,10 @@
    "board": "uforce"
   },
   {
-   "name": "Proton",
+   "name": "Blockchain.com",
    "sector": "Tech (watchlist)",
    "type": "greenhouse",
-   "board": "proton",
+   "board": "blockchain",
    "light": true
   },
   {
@@ -201,18 +158,10 @@
    "board": "legora"
   },
   {
-   "name": "Robinhood",
+   "name": "monday.com",
    "sector": "Tech (watchlist)",
-   "type": "greenhouse",
-   "board": "robinhood",
-   "light": true
-  },
-  {
-   "name": "The Trade Desk",
-   "sector": "Tech (watchlist)",
-   "type": "greenhouse",
-   "board": "thetradedesk",
-   "light": true
+   "type": "ashby",
+   "board": "monday.com"
   },
   {
    "name": "Graphcore",
@@ -222,38 +171,10 @@
    "light": true
   },
   {
-   "name": "Optiver",
-   "sector": "Tech (watchlist)",
-   "type": "greenhouse",
-   "board": "optiverus",
-   "light": true
-  },
-  {
-   "name": "Addepar",
-   "sector": "Tech (watchlist)",
-   "type": "greenhouse",
-   "board": "addepar1",
-   "light": true
-  },
-  {
-   "name": "Epic Games",
-   "sector": "Tech (watchlist)",
-   "type": "greenhouse",
-   "board": "epicgames",
-   "light": true
-  },
-  {
    "name": "Sensor Tower",
    "sector": "Tech (watchlist)",
    "type": "ashby",
    "board": "sensor-tower"
-  },
-  {
-   "name": "Eucalyptus",
-   "sector": "Tech (watchlist)",
-   "type": "greenhouse",
-   "board": "eucalyptus",
-   "light": true
   },
   {
    "name": "Ashby",
@@ -262,44 +183,16 @@
    "board": "ashby"
   },
   {
-   "name": "Schonfeld",
-   "sector": "Tech (watchlist)",
-   "type": "greenhouse",
-   "board": "schonfeld",
-   "light": true
-  },
-  {
    "name": "WRITER",
    "sector": "Tech (watchlist)",
    "type": "ashby",
    "board": "writer"
   },
   {
-   "name": "Isomorphic Labs",
-   "sector": "Tech (watchlist)",
-   "type": "greenhouse",
-   "board": "isomorphiclabs",
-   "light": true
-  },
-  {
-   "name": "Blockchain.com",
-   "sector": "Tech (watchlist)",
-   "type": "greenhouse",
-   "board": "blockchain",
-   "light": true
-  },
-  {
    "name": "Beam",
    "sector": "Tech (watchlist)",
    "type": "ashby",
    "board": "beam-up"
-  },
-  {
-   "name": "Maven",
-   "sector": "Tech (watchlist)",
-   "type": "greenhouse",
-   "board": "mavensecuritiesholdingltd",
-   "light": true
   },
   {
    "name": "Conduct",
@@ -314,11 +207,10 @@
    "board": "granola"
   },
   {
-   "name": "Digital Asset",
+   "name": "Sparta Commodities",
    "sector": "Tech (watchlist)",
-   "type": "greenhouse",
-   "board": "digitalassetcorp",
-   "light": true
+   "type": "ashby",
+   "board": "sparta-commodities"
   },
   {
    "name": "Wintermute",
@@ -338,20 +230,6 @@
    "sector": "Tech (watchlist)",
    "type": "greenhouse",
    "board": "databricks",
-   "light": true
-  },
-  {
-   "name": "CoreWeave",
-   "sector": "Tech (watchlist)",
-   "type": "greenhouse",
-   "board": "coreweave",
-   "light": true
-  },
-  {
-   "name": "Nscale",
-   "sector": "Tech (watchlist)",
-   "type": "greenhouse",
-   "board": "nscaleoperationsukltd",
    "light": true
   },
   {
@@ -375,23 +253,10 @@
    "light": true
   },
   {
-   "name": "monday.com",
-   "sector": "Tech (watchlist)",
-   "type": "ashby",
-   "board": "monday.com"
-  },
-  {
    "name": "Theodo",
    "sector": "Tech (watchlist)",
    "type": "lever",
    "board": "theodo"
-  },
-  {
-   "name": "Klaviyo",
-   "sector": "Tech (watchlist)",
-   "type": "greenhouse",
-   "board": "klaviyo",
-   "light": true
   },
   {
    "name": "Aircall",
@@ -401,18 +266,6 @@
    "light": true
   },
   {
-   "name": "Decagon",
-   "sector": "Tech (watchlist)",
-   "type": "ashby",
-   "board": "decagon"
-  },
-  {
-   "name": "ElevenLabs",
-   "sector": "Tech (watchlist)",
-   "type": "ashby",
-   "board": "elevenlabs"
-  },
-  {
    "name": "Ensono",
    "sector": "Tech (watchlist)",
    "type": "greenhouse",
@@ -420,23 +273,16 @@
    "light": true
   },
   {
-   "name": "Lovable",
+   "name": "Decagon",
    "sector": "Tech (watchlist)",
    "type": "ashby",
-   "board": "lovable"
+   "board": "decagon"
   },
   {
    "name": "ConnectWise",
    "sector": "Tech (watchlist)",
    "type": "greenhouse",
    "board": "connectwise",
-   "light": true
-  },
-  {
-   "name": "Ocado Group",
-   "sector": "Tech (watchlist)",
-   "type": "greenhouse",
-   "board": "ocadogroup",
    "light": true
   },
   {
@@ -447,11 +293,10 @@
    "light": true
   },
   {
-   "name": "impact.com",
+   "name": "Kaluza",
    "sector": "Tech (watchlist)",
-   "type": "greenhouse",
-   "board": "impact",
-   "light": true
+   "type": "ashby",
+   "board": "kaluza"
   },
   {
    "name": "MARGO",
@@ -460,10 +305,10 @@
    "board": "margo-group"
   },
   {
-   "name": "Kaluza",
+   "name": "Volta",
    "sector": "Tech (watchlist)",
    "type": "ashby",
-   "board": "kaluza"
+   "board": "volta"
   },
   {
    "name": "Contentful",
@@ -485,23 +330,10 @@
    "board": "trustly"
   },
   {
-   "name": "PhysicsX",
-   "sector": "Tech (watchlist)",
-   "type": "greenhouse",
-   "board": "physicsx",
-   "light": true
-  },
-  {
-   "name": "Volta",
+   "name": "Ema",
    "sector": "Tech (watchlist)",
    "type": "ashby",
-   "board": "volta"
-  },
-  {
-   "name": "Brain Co.",
-   "sector": "Tech (watchlist)",
-   "type": "ashby",
-   "board": "brainco"
+   "board": "ema"
   },
   {
    "name": "Trading 212",
@@ -510,17 +342,23 @@
    "board": "trading212"
   },
   {
-   "name": "Ema",
+   "name": "XYZ Reality",
    "sector": "Tech (watchlist)",
    "type": "ashby",
-   "board": "ema"
+   "board": "xyz-reality"
   },
   {
-   "name": "Genius Sports",
+   "name": "Global Relay",
    "sector": "Tech (watchlist)",
    "type": "greenhouse",
-   "board": "geniussports",
+   "board": "globalrelay",
    "light": true
+  },
+  {
+   "name": "Brain Co.",
+   "sector": "Tech (watchlist)",
+   "type": "ashby",
+   "board": "brainco"
   },
   {
    "name": "Sanity",
@@ -535,17 +373,17 @@
    "board": "wordsmith"
   },
   {
+   "name": "Genius Sports",
+   "sector": "Tech (watchlist)",
+   "type": "greenhouse",
+   "board": "geniussports",
+   "light": true
+  },
+  {
    "name": "Partly",
    "sector": "Tech (watchlist)",
    "type": "ashby",
    "board": "partly.com"
-  },
-  {
-   "name": "Flatiron Health",
-   "sector": "Tech (watchlist)",
-   "type": "greenhouse",
-   "board": "flatironhealth",
-   "light": true
   },
   {
    "name": "Nevis",
@@ -558,13 +396,6 @@
    "sector": "Tech (watchlist)",
    "type": "greenhouse",
    "board": "fiveringsllc",
-   "light": true
-  },
-  {
-   "name": "Red Badger",
-   "sector": "Tech (watchlist)",
-   "type": "greenhouse",
-   "board": "redbadger",
    "light": true
   },
   {
