@@ -18,6 +18,11 @@
   "first_seen": "2026-12-11T23:28:10+00:00",
   "title": "Senior Software Engineer (.NET)"
  },
+ "ASOS|744000166978411": {
+  "first_seen": "2026-12-15T03:28:05+00:00",
+  "skipped": "repost of a job already reported",
+  "title": "Senior Software Engineer (.NET)"
+ },
  "Addepar|8879315002": {
   "first_seen": "2026-12-09T05:42:59+00:00",
   "skipped": "posted 61 days ago",
@@ -405,6 +410,11 @@
   "skipped": "stretch fit",
   "title": "Internal Developer Experience Engineer"
  },
+ "ElevenLabs|5f83c6ff-bc79-4199-ba59-6abab6d69567": {
+  "first_seen": "2026-12-15T03:28:05+00:00",
+  "skipped": "stretch fit",
+  "title": "Full-Stack Engineer (Frontend Leaning) - ElevenAI"
+ },
  "Ema|8207a75e-2762-4f5f-bb40-1fa168b918e0": {
   "first_seen": "2026-12-09T05:42:59+00:00",
   "skipped": "posted 34 days ago",
@@ -429,6 +439,11 @@
   "first_seen": "2026-12-09T05:42:59+00:00",
   "skipped": "posted 15 days ago",
   "title": "Senior Engine Programmer, Verse Framework"
+ },
+ "Epic Games|6291555004": {
+  "first_seen": "2026-12-15T03:28:05+00:00",
+  "skipped": "senior role without a strong C#/.NET match",
+  "title": "Senior Backend Engineer, Dedicated Server Platform"
  },
  "Eucalyptus|4580282005": {
   "first_seen": "2026-12-09T05:42:59+00:00",
@@ -564,6 +579,11 @@
   "first_seen": "2026-12-09T05:42:59+00:00",
   "skipped": "posted 7 days ago",
   "title": "Software Engineer III"
+ },
+ "Global Relay|6267202004": {
+  "first_seen": "2026-12-15T03:28:05+00:00",
+  "skipped": "ad says no visa sponsorship",
+  "title": "Cloud Platform Engineer "
  },
  "Granola|beb98f7b-a6c8-4949-a0c1-1ac963dfa449": {
   "first_seen": "2026-12-09T05:42:59+00:00",
@@ -1110,6 +1130,11 @@
   "skipped": "posted 1019 days ago",
   "title": "Full Stack Software Engineer - Application Development"
  },
+ "Palantir|ed33f634-71ca-47d4-89c0-9bb1eaea1878": {
+  "first_seen": "2026-12-15T03:28:05+00:00",
+  "skipped": "stretch fit",
+  "title": "Full Stack Software Engineer - Sovereign AI Platform"
+ },
  "Palantir|f70cdff7-c62f-4b73-a136-909e5e3d1891": {
   "first_seen": "2026-12-07T02:32:51+00:00",
   "skipped": "posted 1021 days ago",
@@ -1455,6 +1480,16 @@
   "skipped": "posted 13 days ago",
   "title": "Senior Software Engineer "
  },
+ "Sparta Commodities|1c36e2f4-ded9-42c6-9a62-ec26679abacf": {
+  "first_seen": "2026-12-15T03:28:05+00:00",
+  "skipped": "posted 27 days ago",
+  "title": "Full Stack Developer"
+ },
+ "Sparta Commodities|d33ba28d-3457-4602-b156-f7599e3020fa": {
+  "first_seen": "2026-12-15T03:28:05+00:00",
+  "skipped": "posted 27 days ago",
+  "title": "Developer Experience Engineer - AI SDLC"
+ },
  "Spotify|1692fccc-29f4-4525-a683-b004c2ec62b9": {
   "first_seen": "2026-12-07T02:32:51+00:00",
   "skipped": "posted 129 days ago",
@@ -1725,6 +1760,11 @@
   "skipped": "posted 54 days ago",
   "title": "Software Engineer - Data Infrastructure"
  },
+ "XYZ Reality|c4107d99-f800-4c0a-8c51-33ad7afe87e0": {
+  "first_seen": "2026-12-15T03:28:05+00:00",
+  "skipped": "posted 20 days ago",
+  "title": "Product Engineer"
+ },
  "Zopa|33ed6dc4-4578-4737-8409-d843e7847aad": {
   "first_seen": "2026-12-07T02:32:51+00:00",
   "skipped": "posted 90 days ago",
@@ -1747,7 +1787,7 @@
  },
  "_meta": {
   "boards": {
-   "_workday": "2026-12-14T14:00:44+00:00"
+   "_workday": "2026-12-15T03:28:05+00:00"
   },
   "discovered": {
    "ASOS": {
