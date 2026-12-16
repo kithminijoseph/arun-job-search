@@ -726,6 +726,10 @@
   "first_seen": "2026-12-06T19:02:28+00:00",
   "title": "Software Engineer II"
  },
+ "JPMorgan Chase|210810775": {
+  "first_seen": "2026-12-16T02:53:38+00:00",
+  "title": "Software Engineer III - Rates Technology"
+ },
  "JPMorgan Chase|210812499": {
   "first_seen": "2026-12-06T19:02:28+00:00",
   "title": "Senior Lead Software Engineer - Quant Investment Strategies - Cross Asset - Front Office"
@@ -1475,6 +1479,10 @@
   "skipped": "posted 370 days ago",
   "title": "Software Engineer, Agent (Arabic speaking)"
  },
+ "Snyk|229a9513-3eb6-4549-a0a0-05cd4bf3359d": {
+  "first_seen": "2026-12-16T02:53:38+00:00",
+  "title": "Platform Engineer"
+ },
  "Snyk|4f713b3d-469f-47fe-97f3-6ad6a93a84f8": {
   "first_seen": "2026-12-07T02:32:51+00:00",
   "skipped": "posted 13 days ago",
@@ -1787,7 +1795,7 @@
  },
  "_meta": {
   "boards": {
-   "_workday": "2026-12-15T12:00:35+00:00"
+   "_workday": "2026-12-16T02:53:38+00:00"
   },
   "discovered": {
    "ASOS": {
@@ -1837,7 +1845,7 @@
     "failed_at": "2026-12-06T22:21:14+00:00"
    },
    "Cera": {
-    "failed_at": "2026-12-14T14:01:13+00:00"
+    "failed_at": "2026-12-16T02:54:08+00:00"
    },
    "Checkout.com": {
     "board": "checkoutcom",
@@ -1851,7 +1859,7 @@
     "type": "ashby"
    },
    "ClearScore": {
-    "failed_at": "2026-12-14T14:01:11+00:00"
+    "failed_at": "2026-12-16T02:54:06+00:00"
    },
    "Cleo": {
     "board": "cleo",
@@ -1865,7 +1873,7 @@
     "failed_at": "2026-12-06T22:26:25+00:00"
    },
    "Curve": {
-    "failed_at": "2026-12-14T14:01:13+00:00"
+    "failed_at": "2026-12-16T02:54:07+00:00"
    },
    "Datadog": {
     "board": "datadog",
@@ -1879,7 +1887,7 @@
     "failed_at": "2026-12-06T22:24:56+00:00"
    },
    "Depop": {
-    "failed_at": "2026-12-14T14:01:13+00:00"
+    "failed_at": "2026-12-16T02:54:08+00:00"
    },
    "Deutsche Bank": {
     "failed_at": "2026-12-06T22:20:39+00:00"
@@ -1923,7 +1931,7 @@
     "type": "greenhouse"
    },
    "Google DeepMind": {
-    "failed_at": "2026-12-14T14:01:12+00:00"
+    "failed_at": "2026-12-16T02:54:08+00:00"
    },
    "HP": {
     "failed_at": "2026-12-06T22:25:17+00:00"
@@ -1941,7 +1949,7 @@
     "failed_at": "2026-12-06T22:26:35+00:00"
    },
    "Kainos": {
-    "failed_at": "2026-12-14T14:01:13+00:00"
+    "failed_at": "2026-12-16T02:54:09+00:00"
    },
    "Kingfisher": {
     "failed_at": "2026-12-06T22:26:08+00:00"
@@ -2031,10 +2039,10 @@
     "failed_at": "2026-12-06T22:26:20+00:00"
    },
    "Octopus Energy": {
-    "failed_at": "2026-12-14T14:01:13+00:00"
+    "failed_at": "2026-12-16T02:54:08+00:00"
    },
    "Onfido": {
-    "failed_at": "2026-12-14T14:01:14+00:00"
+    "failed_at": "2026-12-16T02:54:11+00:00"
    },
    "Paddle": {
     "board": "paddle",
@@ -2090,7 +2098,7 @@
     "type": "ashby"
    },
    "Softwire": {
-    "failed_at": "2026-12-14T14:01:13+00:00"
+    "failed_at": "2026-12-16T02:54:08+00:00"
    },
    "Sony Interactive": {
     "failed_at": "2026-12-06T22:26:10+00:00"
@@ -2103,7 +2111,7 @@
     "failed_at": "2026-12-06T22:20:29+00:00"
    },
    "Starling Bank": {
-    "failed_at": "2026-12-14T14:01:10+00:00"
+    "failed_at": "2026-12-16T02:54:06+00:00"
    },
    "State Street": {
     "failed_at": "2026-12-06T22:21:43+00:00"
