@@ -177,6 +177,15 @@
   "first_seen": "2026-12-06T19:02:28+00:00",
   "title": "Senior Vice President, Full-Stack Engineer"
  },
+ "BNY|83053": {
+  "first_seen": "2026-12-16T17:53:37+00:00",
+  "title": "Full-Stack Engineer"
+ },
+ "BNY|83064": {
+  "first_seen": "2026-12-16T17:53:37+00:00",
+  "skipped": "asks 5+ years",
+  "title": "Vice President, Full-Stack Engineer"
+ },
  "Barclays|JR-0000095229": {
   "first_seen": "2026-12-07T13:21:23+00:00",
   "skipped": "posted 4 days ago",
@@ -1033,6 +1042,11 @@
   "first_seen": "2026-12-09T05:42:59+00:00",
   "skipped": "posted 320 days ago",
   "title": "Software Engineer, Platform Systems"
+ },
+ "OpenAI|46703db4-6023-4ac6-93a8-22dc95009945": {
+  "first_seen": "2026-12-16T17:53:37+00:00",
+  "skipped": "weak fit",
+  "title": "Software Engineer, Integrity Foundations - London"
  },
  "OpenAI|621bb104-9daa-4c9e-949a-03d5730334e8": {
   "first_seen": "2026-12-09T05:42:59+00:00",
