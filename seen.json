@@ -1223,6 +1223,11 @@
   "skipped": "posted 26 days ago",
   "title": "Member of Technical Staff (Software Engineer, Cybersecurity Products)"
  },
+ "Perplexity|b36dddf5-83e6-465a-8009-01c32e284c44": {
+  "first_seen": "2026-12-18T17:42:42+00:00",
+  "skipped": "posted 15 days ago",
+  "title": "Member of Technical Staff (Software Engineer, Privacy)"
+ },
  "Perplexity|daafcaba-cc39-487a-b941-d7a407753788": {
   "first_seen": "2026-12-09T05:42:59+00:00",
   "skipped": "posted 177 days ago",
@@ -1809,7 +1814,7 @@
  },
  "_meta": {
   "boards": {
-   "_workday": "2026-12-18T13:44:48+00:00"
+   "_workday": "2026-12-18T17:42:42+00:00"
   },
   "discovered": {
    "ASOS": {
