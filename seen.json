@@ -579,6 +579,16 @@
   "skipped": "posted 26 days ago",
   "title": "Senior Software Engineer - Healthcare Data Products"
  },
+ "Formlabs|8500579": {
+  "first_seen": "2026-12-21T15:15:44+00:00",
+  "skipped": "weak fit",
+  "title": "Field Application Engineer - UK Remote"
+ },
+ "GRAIL|42cb139f-e35c-4fd9-a134-c59854ca9db1": {
+  "first_seen": "2026-12-21T15:15:44+00:00",
+  "skipped": "asks 8+ years",
+  "title": "Staff Software Development Engineer - Enterprise AI Platform #5069"
+ },
  "GSK|435679": {
   "first_seen": "2026-12-07T13:21:23+00:00",
   "skipped": "posted 30 days ago",
@@ -658,6 +668,26 @@
   "first_seen": "2026-12-09T05:42:59+00:00",
   "skipped": "posted 391 days ago",
   "title": "Staff Product Engineer, AI"
+ },
+ "Isembard|2f3a366c-4abf-4a71-a4f7-5dc3f4b36f8c": {
+  "first_seen": "2026-12-21T15:15:44+00:00",
+  "skipped": "posted 53 days ago",
+  "title": "CAM Programmer"
+ },
+ "Isembard|a4711746-6c61-4fb5-91ba-4657b19f9373": {
+  "first_seen": "2026-12-21T15:15:44+00:00",
+  "skipped": "posted 53 days ago",
+  "title": "Software Engineer"
+ },
+ "Isembard|ad2790cb-46c9-409f-8f05-9f36afcdd597": {
+  "first_seen": "2026-12-21T15:15:44+00:00",
+  "skipped": "posted 53 days ago",
+  "title": "CMM Programmer"
+ },
+ "Isembard|edd462db-a5f6-48d3-871f-43fe41a4a7ac": {
+  "first_seen": "2026-12-21T15:15:44+00:00",
+  "skipped": "posted 53 days ago",
+  "title": "Robotics Software Engineer"
  },
  "Isomorphic Labs|5539669004": {
   "first_seen": "2026-12-09T05:42:59+00:00",
@@ -1824,7 +1854,7 @@
  },
  "_meta": {
   "boards": {
-   "_workday": "2026-12-21T05:37:51+00:00"
+   "_workday": "2026-12-21T15:15:44+00:00"
   },
   "discovered": {
    "ASOS": {
@@ -1874,7 +1904,7 @@
     "failed_at": "2026-12-06T22:21:14+00:00"
    },
    "Cera": {
-    "failed_at": "2026-12-20T12:12:57+00:00"
+    "failed_at": "2026-12-21T15:16:15+00:00"
    },
    "Checkout.com": {
     "board": "checkoutcom",
@@ -1888,7 +1918,7 @@
     "type": "ashby"
    },
    "ClearScore": {
-    "failed_at": "2026-12-20T12:12:56+00:00"
+    "failed_at": "2026-12-21T15:16:10+00:00"
    },
    "Cleo": {
     "board": "cleo",
@@ -1902,7 +1932,7 @@
     "failed_at": "2026-12-06T22:26:25+00:00"
    },
    "Curve": {
-    "failed_at": "2026-12-20T12:12:56+00:00"
+    "failed_at": "2026-12-21T15:16:10+00:00"
    },
    "Datadog": {
     "board": "datadog",
@@ -1916,7 +1946,7 @@
     "failed_at": "2026-12-06T22:24:56+00:00"
    },
    "Depop": {
-    "failed_at": "2026-12-20T12:12:57+00:00"
+    "failed_at": "2026-12-21T15:16:13+00:00"
    },
    "Deutsche Bank": {
     "failed_at": "2026-12-06T22:20:39+00:00"
@@ -1960,7 +1990,7 @@
     "type": "greenhouse"
    },
    "Google DeepMind": {
-    "failed_at": "2026-12-20T12:12:57+00:00"
+    "failed_at": "2026-12-21T15:16:11+00:00"
    },
    "HP": {
     "failed_at": "2026-12-06T22:25:17+00:00"
@@ -1978,7 +2008,7 @@
     "failed_at": "2026-12-06T22:26:35+00:00"
    },
    "Kainos": {
-    "failed_at": "2026-12-20T12:12:58+00:00"
+    "failed_at": "2026-12-21T15:16:13+00:00"
    },
    "Kingfisher": {
     "failed_at": "2026-12-06T22:26:08+00:00"
@@ -2068,10 +2098,10 @@
     "failed_at": "2026-12-06T22:26:20+00:00"
    },
    "Octopus Energy": {
-    "failed_at": "2026-12-20T12:12:58+00:00"
+    "failed_at": "2026-12-21T15:16:12+00:00"
    },
    "Onfido": {
-    "failed_at": "2026-12-20T12:12:57+00:00"
+    "failed_at": "2026-12-21T15:16:12+00:00"
    },
    "Paddle": {
     "board": "paddle",
@@ -2127,7 +2157,7 @@
     "type": "ashby"
    },
    "Softwire": {
-    "failed_at": "2026-12-20T12:12:58+00:00"
+    "failed_at": "2026-12-21T15:16:12+00:00"
    },
    "Sony Interactive": {
     "failed_at": "2026-12-06T22:26:10+00:00"
@@ -2140,7 +2170,7 @@
     "failed_at": "2026-12-06T22:20:29+00:00"
    },
    "Starling Bank": {
-    "failed_at": "2026-12-20T12:12:55+00:00"
+    "failed_at": "2026-12-21T15:16:14+00:00"
    },
    "State Street": {
     "failed_at": "2026-12-06T22:21:43+00:00"
