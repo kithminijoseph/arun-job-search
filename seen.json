@@ -69,6 +69,10 @@
   "first_seen": "2026-12-11T23:28:10+00:00",
   "title": "Software Development Engineer, Prime Video Commerce, Prime Video Commerce"
  },
+ "Amazon|10635084": {
+  "first_seen": "2026-12-22T14:53:45+00:00",
+  "title": "Software Development Engineer in Test, Device Partnerships, Prime Video"
+ },
  "Anduril Industries|5206672007": {
   "first_seen": "2026-12-09T05:42:59+00:00",
   "skipped": "posted 119 days ago",
@@ -638,6 +642,11 @@
   "first_seen": "2026-12-09T05:42:59+00:00",
   "skipped": "posted 1366 days ago",
   "title": "Software Engineer - Backend"
+ },
+ "Helsing|5047139101": {
+  "first_seen": "2026-12-22T14:53:45+00:00",
+  "skipped": "posted 28 days ago",
+  "title": "Simulation Backend Engineer"
  },
  "Intercom|4763765": {
   "first_seen": "2026-12-11T23:28:10+00:00",
@@ -1854,7 +1863,7 @@
  },
  "_meta": {
   "boards": {
-   "_workday": "2026-12-22T06:42:33+00:00"
+   "_workday": "2026-12-22T14:53:45+00:00"
   },
   "discovered": {
    "ASOS": {
