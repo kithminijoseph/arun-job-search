@@ -190,6 +190,11 @@
   "skipped": "asks 5+ years",
   "title": "Vice President, Full-Stack Engineer"
  },
+ "BNY|84437": {
+  "first_seen": "2026-12-22T16:44:27+00:00",
+  "skipped": "asks 10+ years",
+  "title": "Senior Product Developer - BNY Investments"
+ },
  "Barclays|JR-0000095229": {
   "first_seen": "2026-12-07T13:21:23+00:00",
   "skipped": "posted 4 days ago",
@@ -1863,7 +1868,7 @@
  },
  "_meta": {
   "boards": {
-   "_workday": "2026-12-22T14:53:45+00:00"
+   "_workday": "2026-12-22T16:44:27+00:00"
   },
   "discovered": {
    "ASOS": {
@@ -1913,7 +1918,7 @@
     "failed_at": "2026-12-06T22:21:14+00:00"
    },
    "Cera": {
-    "failed_at": "2026-12-21T15:16:15+00:00"
+    "failed_at": "2026-12-22T16:44:57+00:00"
    },
    "Checkout.com": {
     "board": "checkoutcom",
@@ -1927,7 +1932,7 @@
     "type": "ashby"
    },
    "ClearScore": {
-    "failed_at": "2026-12-21T15:16:10+00:00"
+    "failed_at": "2026-12-22T16:44:59+00:00"
    },
    "Cleo": {
     "board": "cleo",
@@ -1941,7 +1946,7 @@
     "failed_at": "2026-12-06T22:26:25+00:00"
    },
    "Curve": {
-    "failed_at": "2026-12-21T15:16:10+00:00"
+    "failed_at": "2026-12-22T16:44:56+00:00"
    },
    "Datadog": {
     "board": "datadog",
@@ -1955,7 +1960,7 @@
     "failed_at": "2026-12-06T22:24:56+00:00"
    },
    "Depop": {
-    "failed_at": "2026-12-21T15:16:13+00:00"
+    "failed_at": "2026-12-22T16:44:57+00:00"
    },
    "Deutsche Bank": {
     "failed_at": "2026-12-06T22:20:39+00:00"
@@ -1999,7 +2004,7 @@
     "type": "greenhouse"
    },
    "Google DeepMind": {
-    "failed_at": "2026-12-21T15:16:11+00:00"
+    "failed_at": "2026-12-22T16:44:57+00:00"
    },
    "HP": {
     "failed_at": "2026-12-06T22:25:17+00:00"
@@ -2017,7 +2022,7 @@
     "failed_at": "2026-12-06T22:26:35+00:00"
    },
    "Kainos": {
-    "failed_at": "2026-12-21T15:16:13+00:00"
+    "failed_at": "2026-12-22T16:44:57+00:00"
    },
    "Kingfisher": {
     "failed_at": "2026-12-06T22:26:08+00:00"
@@ -2107,10 +2112,10 @@
     "failed_at": "2026-12-06T22:26:20+00:00"
    },
    "Octopus Energy": {
-    "failed_at": "2026-12-21T15:16:12+00:00"
+    "failed_at": "2026-12-22T16:44:57+00:00"
    },
    "Onfido": {
-    "failed_at": "2026-12-21T15:16:12+00:00"
+    "failed_at": "2026-12-22T16:44:57+00:00"
    },
    "Paddle": {
     "board": "paddle",
@@ -2166,7 +2171,7 @@
     "type": "ashby"
    },
    "Softwire": {
-    "failed_at": "2026-12-21T15:16:12+00:00"
+    "failed_at": "2026-12-22T16:44:57+00:00"
    },
    "Sony Interactive": {
     "failed_at": "2026-12-06T22:26:10+00:00"
@@ -2179,7 +2184,7 @@
     "failed_at": "2026-12-06T22:20:29+00:00"
    },
    "Starling Bank": {
-    "failed_at": "2026-12-21T15:16:14+00:00"
+    "failed_at": "2026-12-22T16:44:55+00:00"
    },
    "State Street": {
     "failed_at": "2026-12-06T22:21:43+00:00"
