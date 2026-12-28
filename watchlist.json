@@ -1,5 +1,5 @@
 {
- "built": "21 Dec 2026 13:09 UTC",
+ "built": "28 Dec 2026 14:29 UTC",
  "source": "career-ops employer registry (github.com/career-ops-hq/career-ops, employers/boards), CC BY 4.0; gov.uk register of licensed sponsors",
  "companies": [
   {
@@ -39,10 +39,10 @@
    "board": "hyperexponential"
   },
   {
-   "name": "Preply",
+   "name": "Applied Intuition",
    "sector": "Tech (watchlist)",
    "type": "ashby",
-   "board": "preply"
+   "board": "applied"
   },
   {
    "name": "Fanatics",
@@ -50,12 +50,6 @@
    "type": "greenhouse",
    "board": "fanaticsfbg",
    "light": true
-  },
-  {
-   "name": "Applied Intuition",
-   "sector": "Tech (watchlist)",
-   "type": "ashby",
-   "board": "applied"
   },
   {
    "name": "Quantexa",
@@ -69,6 +63,12 @@
    "type": "greenhouse",
    "board": "anthropic",
    "light": true
+  },
+  {
+   "name": "Preply",
+   "sector": "Tech (watchlist)",
+   "type": "ashby",
+   "board": "preply"
   },
   {
    "name": "Isembard",
@@ -87,6 +87,12 @@
    "sector": "Tech (watchlist)",
    "type": "ashby",
    "board": "attio"
+  },
+  {
+   "name": "Solve Intelligence",
+   "sector": "Tech (watchlist)",
+   "type": "ashby",
+   "board": "solveintelligence"
   },
   {
    "name": "Airwallex",
@@ -139,12 +145,6 @@
    "board": "9fin"
   },
   {
-   "name": "CuspAI",
-   "sector": "Tech (watchlist)",
-   "type": "ashby",
-   "board": "cuspai"
-  },
-  {
    "name": "Legora",
    "sector": "Tech (watchlist)",
    "type": "ashby",
@@ -157,10 +157,11 @@
    "board": "monday.com"
   },
   {
-   "name": "ElevenLabs",
+   "name": "Helsing",
    "sector": "Tech (watchlist)",
-   "type": "ashby",
-   "board": "elevenlabs"
+   "type": "greenhouse",
+   "board": "helsing",
+   "light": true
   },
   {
    "name": "Ashby",
@@ -193,16 +194,22 @@
    "board": "granola"
   },
   {
-   "name": "Sparta Commodities",
+   "name": "Spruce",
    "sector": "Tech (watchlist)",
    "type": "ashby",
-   "board": "sparta-commodities"
+   "board": "spruce"
   },
   {
    "name": "Wintermute",
    "sector": "Tech (watchlist)",
    "type": "lever",
    "board": "wintermute-trading"
+  },
+  {
+   "name": "Sparta Commodities",
+   "sector": "Tech (watchlist)",
+   "type": "ashby",
+   "board": "sparta-commodities"
   },
   {
    "name": "Anduril Industries",
@@ -239,13 +246,6 @@
    "light": true
   },
   {
-   "name": "Helsing",
-   "sector": "Tech (watchlist)",
-   "type": "greenhouse",
-   "board": "helsing",
-   "light": true
-  },
-  {
    "name": "Theodo",
    "sector": "Tech (watchlist)",
    "type": "lever",
@@ -266,6 +266,12 @@
    "light": true
   },
   {
+   "name": "Decagon",
+   "sector": "Tech (watchlist)",
+   "type": "ashby",
+   "board": "decagon"
+  },
+  {
    "name": "Ensono",
    "sector": "Tech (watchlist)",
    "type": "greenhouse",
@@ -273,16 +279,22 @@
    "light": true
   },
   {
-   "name": "Decagon",
-   "sector": "Tech (watchlist)",
-   "type": "ashby",
-   "board": "decagon"
-  },
-  {
    "name": "Sensor Tower",
    "sector": "Tech (watchlist)",
    "type": "ashby",
    "board": "sensor-tower"
+  },
+  {
+   "name": "ElevenLabs",
+   "sector": "Tech (watchlist)",
+   "type": "ashby",
+   "board": "elevenlabs"
+  },
+  {
+   "name": "Volta",
+   "sector": "Tech (watchlist)",
+   "type": "ashby",
+   "board": "volta"
   },
   {
    "name": "Galaxy",
@@ -292,12 +304,6 @@
    "light": true
   },
   {
-   "name": "Volta",
-   "sector": "Tech (watchlist)",
-   "type": "ashby",
-   "board": "volta"
-  },
-  {
    "name": "ConnectWise",
    "sector": "Tech (watchlist)",
    "type": "greenhouse",
@@ -305,22 +311,16 @@
    "light": true
   },
   {
-   "name": "MARGO",
+   "name": "Aptura",
    "sector": "Tech (watchlist)",
-   "type": "lever",
-   "board": "margo-group"
+   "type": "ashby",
+   "board": "aptura"
   },
   {
    "name": "Kaluza",
    "sector": "Tech (watchlist)",
    "type": "ashby",
    "board": "kaluza"
-  },
-  {
-   "name": "Aptura",
-   "sector": "Tech (watchlist)",
-   "type": "ashby",
-   "board": "aptura"
   },
   {
    "name": "XYZ Reality",
@@ -336,22 +336,16 @@
    "light": true
   },
   {
-   "name": "Trustly",
-   "sector": "Tech (watchlist)",
-   "type": "ashby",
-   "board": "trustly"
-  },
-  {
    "name": "Trading 212",
    "sector": "Tech (watchlist)",
    "type": "ashby",
    "board": "trading212"
   },
   {
-   "name": "Ema",
+   "name": "Brain Co.",
    "sector": "Tech (watchlist)",
    "type": "ashby",
-   "board": "ema"
+   "board": "brainco"
   },
   {
    "name": "Flatiron Health",
@@ -361,10 +355,16 @@
    "light": true
   },
   {
-   "name": "Brain Co.",
+   "name": "Trustly",
    "sector": "Tech (watchlist)",
    "type": "ashby",
-   "board": "brainco"
+   "board": "trustly"
+  },
+  {
+   "name": "Ema",
+   "sector": "Tech (watchlist)",
+   "type": "ashby",
+   "board": "ema"
   },
   {
    "name": "Sanity",
@@ -373,10 +373,10 @@
    "board": "sanity"
   },
   {
-   "name": "Wordsmith AI",
+   "name": "GRAIL",
    "sector": "Tech (watchlist)",
-   "type": "ashby",
-   "board": "wordsmith"
+   "type": "lever",
+   "board": "grailbio"
   },
   {
    "name": "Genius Sports",
@@ -386,16 +386,28 @@
    "light": true
   },
   {
+   "name": "Wordsmith AI",
+   "sector": "Tech (watchlist)",
+   "type": "ashby",
+   "board": "wordsmith"
+  },
+  {
+   "name": "Odyssey",
+   "sector": "Tech (watchlist)",
+   "type": "ashby",
+   "board": "odysseyml"
+  },
+  {
    "name": "Partly",
    "sector": "Tech (watchlist)",
    "type": "ashby",
    "board": "partly.com"
   },
   {
-   "name": "GRAIL",
+   "name": "CuspAI",
    "sector": "Tech (watchlist)",
-   "type": "lever",
-   "board": "grailbio"
+   "type": "ashby",
+   "board": "cuspai"
   },
   {
    "name": "Nevis",
@@ -404,11 +416,30 @@
    "board": "nevis"
   },
   {
+   "name": "Capital on Tap",
+   "sector": "Tech (watchlist)",
+   "type": "greenhouse",
+   "board": "capitalontap",
+   "light": true
+  },
+  {
    "name": "Five Rings",
    "sector": "Tech (watchlist)",
    "type": "greenhouse",
    "board": "fiveringsllc",
    "light": true
+  },
+  {
+   "name": "tonies",
+   "sector": "Tech (watchlist)",
+   "type": "ashby",
+   "board": "tonies"
+  },
+  {
+   "name": "Lawhive",
+   "sector": "Tech (watchlist)",
+   "type": "ashby",
+   "board": "lawhive"
   },
   {
    "name": "Motorway",
